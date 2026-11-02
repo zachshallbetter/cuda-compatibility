@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 165,
-    "includedBytes": 1020961,
+    "includedBytes": 1021363,
     "excludedCounts": {
       "excluded-directory": 1,
       "excluded-path": 1,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "4570360804d1d6f010dda4c6a90215c6932daf5b",
+        "commit": "79174de42976695090e9c3ae2e6c23952cdc5910",
         "branch": "codex/site-docs-pages-hardening",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "7c7ef6b1b19ccac7c799327ac81213020331b4daf59b95269d384c5d5263a142",
+  "aggregateSourceDigest": "6b6d8876c2873f67abb8a1741cb9545e7b53bb3194f4ec2c49c9de245347dadc",
   "sources": [
     {
       "path": ".agents/rules/ci.md",
@@ -60,8 +60,8 @@
     },
     {
       "path": ".agents/rules/workflow.md",
-      "bytes": 7628,
-      "sha256": "9501faa117508987020e741e479662af04e986f0714aa52b889c3f648e5b3c69"
+      "bytes": 7923,
+      "sha256": "c8cb25c9c1285f4de258264e2616f788fe90879f4834679c9266d8d574cdbafb"
     },
     {
       "path": ".agents/skills/authorize-protected-effect/SKILL.md",
@@ -405,8 +405,8 @@
     },
     {
       "path": "docs/WORK_ITEMS.md",
-      "bytes": 94537,
-      "sha256": "76fbb55fa2d0d9d264a51188bd418f6817fb37e5dac8d34e92bef362b3608eb5"
+      "bytes": 94644,
+      "sha256": "43da06ed696f20b2f86aee6efaa4d19373b1e3c1a7057719c3d8f3f7a7922ba2"
     },
     {
       "path": "docs/architecture.md",

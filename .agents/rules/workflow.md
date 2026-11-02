@@ -94,6 +94,11 @@ To maintain pristine, professional issue threads and commit history, follow this
   ```
 - Ensure zero merge conflicts and that the proposed change integrates seamlessly with newly landed upstream commits.
 
+### Rule 2.5: Use Task-Named Branches
+- Name new branches for the work they contain, using concise descriptive names such as `site-docs-pages-hardening`.
+- Never prepend new branch names with `codex/`.
+- Keep existing published branch names intact unless a separate branch rename is requested.
+
 ---
 
 ## 3. Pull Request Standards
