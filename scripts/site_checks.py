@@ -12,6 +12,7 @@ from xml.etree import ElementTree
 
 # Update with the repository's default branch whenever its published ref changes.
 PROJECT_SOURCE_REF = "codex/cuda-compat-publication"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 class PageParser(HTMLParser):
@@ -130,6 +131,13 @@ def audit_site(site_root: Path) -> list[str]:
         return ["site has no HTML pages"]
 
     parsed: dict[Path, tuple[PageParser, str]] = {page: _parse(page) for page in pages}
+    package_metadata = (PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    package_init = (PROJECT_ROOT / "src" / "cuda_legacy_compat" / "__init__.py").read_text(encoding="utf-8")
+    metadata_version = re.search(r'(?m)^version\s*=\s*["\']([^"\']+)', package_metadata)
+    package_version = re.search(r'(?m)^__version__\s*=\s*["\']([^"\']+)', package_init)
+    if not metadata_version or not package_version or metadata_version.group(1) != package_version.group(1):
+        errors.append("package metadata and __version__ must declare the same product version")
+    privacy_page = site_root / "docs" / "privacy.html"
     analytics_path = site_root / "analytics.js"
     try:
         analytics_source = analytics_path.read_text(encoding="utf-8")
@@ -138,12 +146,54 @@ def audit_site(site_root: Path) -> list[str]:
         errors.append(f"analytics.js is missing or unreadable: {exc}")
     if not re.search(r'const measurementId = "G-[A-Z0-9]+";', analytics_source):
         errors.append("analytics.js: expected a configured GA4 measurement ID")
-    if 'if (choice === "accepted") loadAnalytics();' not in analytics_source:
-        errors.append("analytics.js: existing analytics consent must be required before loading")
-    if 'if (!hasConsent() || !initialized) return;' not in analytics_source:
-        errors.append("analytics.js: link events must require affirmative consent")
-    if 'else if (choice !== "rejected") showBanner();' not in analytics_source:
-        errors.append("analytics.js: visitors without a saved choice must receive a consent prompt")
+    if 'window.gtag("event", "page_view"' not in analytics_source or 'tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;' not in analytics_source:
+        errors.append("analytics.js: GA4 must load automatically and send a page view")
+    if 'if (location.origin !== productionOrigin || !location.pathname.startsWith("/cuda-compatibility/")) return;' not in analytics_source:
+        errors.append("analytics.js: analytics must be restricted to the published site origin and path")
+    if 'if (!allowedEvents.has(name)) return;' not in analytics_source:
+        errors.append("analytics.js: named link events must use the documented allowlist")
+    if re.search(r'consent|localStorage|analytics-banner|data-analytics-choice|data-analytics-revoke', analytics_source, re.IGNORECASE):
+        errors.append("analytics.js: analytics gating and consent controls must be absent")
+    author_event_routes = {
+        "project_background_click": 'path.endsWith("/project-background.html")) return "project_background_click"',
+        "author_website_click": 'url.hostname === "zachshallbetter.com" || url.hostname === "www.zachshallbetter.com") return "author_website_click"',
+        "author_github_profile_click": 'path === "/zachshallbetter") return "author_github_profile_click"',
+        "author_linkedin_profile_click": 'path === "/in/zachshallbetter") return "author_linkedin_profile_click"',
+    }
+    for event, route in author_event_routes.items():
+        if f'"{event}"' not in analytics_source:
+            errors.append(f"analytics.js: missing author discovery event {event!r}")
+        if route not in analytics_source:
+            errors.append(f"analytics.js: author event {event!r} is not connected to its intended route")
+        if privacy_page in parsed and f"<code>{event}</code>" not in parsed[privacy_page][1]:
+            errors.append(f"docs/privacy.html: missing disclosure for author event {event!r}")
+    product_page_events = {
+        "feature_page_click": 'path.endsWith("/features.html")) return "feature_page_click"',
+        "architecture_page_click": 'path.endsWith("/how-it-works.html")) return "architecture_page_click"',
+        "hardware_page_click": 'path.endsWith("/hardware.html")) return "hardware_page_click"',
+        "get_started_page_click": 'path.endsWith("/get-started.html")) return "get_started_page_click"',
+    }
+    for event, route in product_page_events.items():
+        if f'"{event}"' not in analytics_source or route not in analytics_source:
+            errors.append(f"analytics.js: product page event {event!r} is not connected to its intended route")
+        if privacy_page in parsed and f"<code>{event}</code>" not in parsed[privacy_page][1]:
+            errors.append(f"docs/privacy.html: missing disclosure for product event {event!r}")
+    for page, (_, source) in parsed.items():
+        if re.search(r'analytics-banner|data-analytics-choice|data-analytics-settings|data-analytics-revoke|allow analytics|reject analytics', source, re.IGNORECASE):
+            errors.append(f"{page.relative_to(site_root)}: analytics prompt or preference controls must be absent")
+
+    docs_home = site_root / "docs" / "index.html"
+    if docs_home in parsed:
+        source = parsed[docs_home][1].lower()
+        for concept in ("operating system", "driver", "runtime", "compiler", "device code image", "libraries", "application workload"):
+            if concept not in source:
+                errors.append(f"docs/index.html: missing compatibility layer concept {concept!r}")
+    diagnostics_page = site_root / "docs" / "diagnostics.html"
+    if diagnostics_page in parsed:
+        source = parsed[diagnostics_page][1].lower()
+        for symptom in ("no kernel image is available", "cublas_status_arch_mismatch", "cuDNN", "PTX"):
+            if symptom.lower() not in source:
+                errors.append(f"docs/diagnostics.html: missing troubleshooting case {symptom!r}")
 
     homepage_meta = parsed[home][0].meta
     for name in ("google-site-verification", "msvalidate.01"):
@@ -156,6 +206,10 @@ def audit_site(site_root: Path) -> list[str]:
         privacy_source = parsed[privacy_page][1].lower()
         if "live deployment has not yet been updated" in privacy_source or "no measurement id" in privacy_source:
             errors.append("docs/privacy.html: stale claim says configured analytics is inactive")
+        if "loads automatically" not in privacy_source or "there is no analytics consent banner" not in privacy_source:
+            errors.append("docs/privacy.html: must disclose automatic GA4 loading without an in-page consent banner")
+        if "has not been verified after deployment" not in privacy_source:
+            errors.append("docs/privacy.html: must distinguish local automatic measurement from verified live behavior")
 
     discovery_page = site_root / "docs" / "discovery.html"
     if discovery_page in parsed:
@@ -168,6 +222,8 @@ def audit_site(site_root: Path) -> list[str]:
             errors.append("docs/discovery.html: missing the exact hosted site URL-prefix property")
         if "site has no ga4 measurement id" in discovery_source or "ga4 remains inactive" in discovery_source:
             errors.append("docs/discovery.html: stale claim says GA4 is unconfigured")
+        if "automatic-measurement source change is local" not in discovery_source:
+            errors.append("docs/discovery.html: must distinguish the local analytics change from deployed behavior")
     home_parser, _ = parsed[home]
     if len(home_parser.canonicals) != 1:
         return ["homepage must have exactly one canonical URL"]
@@ -228,8 +284,23 @@ def audit_site(site_root: Path) -> list[str]:
             errors.append(f"{label}: indexable page declares noindex")
         if not re.search(r'<main\b', source, re.I) or not re.search(r'<a\b[^>]*class="skip-link"', source, re.I):
             errors.append(f"{label}: missing semantic main or skip link")
+        if "compatibility-mark.svg" not in source:
+            errors.append(f"{label}: missing the project compatibility mark")
+        if not re.search(
+            r'<a\b[^>]*class="top-link github-icon-link"[^>]*href="https://github\.com/zachshallbetter/cuda-compatibility"[^>]*aria-label="[^"]+"[^>]*>\s*<svg\b[^>]*class="github-icon"',
+            source,
+        ):
+            errors.append(f"{label}: repository link must be an accessible GitHub icon")
         if not any("privacy.html" in href for href in parser.links):
             errors.append(f"{label}: missing privacy and measurement link")
+        footer_match = re.search(r'<footer\b[^>]*>(.*?)</footer>', source, re.I | re.S)
+        if footer_match and ('class="brand"' in footer_match.group(1) or "project-background.html" in footer_match.group(1)):
+            errors.append(f"{label}: shared footer must omit the brand and project-background link")
+        if rel.as_posix() == "index.html":
+            if "project-background.html" not in parser.links:
+                errors.append("homepage: missing project-background link")
+        elif rel.as_posix() != "project-background.html" and any("project-background.html" in href for href in parser.links):
+            errors.append(f"{label}: project-background page should only be linked from the homepage")
         if not parser.jsonld:
             errors.append(f"{label}: missing JSON-LD")
         for raw in parser.jsonld:
@@ -259,6 +330,34 @@ def audit_site(site_root: Path) -> list[str]:
                     }[node["@type"]]
                     if node.get("@id") != expected_id:
                         errors.append(f"homepage: {node['@type']} must use stable id {expected_id}")
+
+        if rel.as_posix() == "project-background.html":
+            author_source = source
+            required_profiles = {
+                "https://zachshallbetter.com/",
+                "https://github.com/zachshallbetter",
+                "https://www.linkedin.com/in/zachshallbetter/",
+            }
+            if not required_profiles.issubset(set(re.findall(r'href="(https://[^"]+)"', author_source))):
+                errors.append("project-background.html: must link the author's website, GitHub, and LinkedIn profiles")
+            about_parser = parser
+            canonical = about_parser.canonicals[0] if len(about_parser.canonicals) == 1 else ""
+            author_id = f"{origin}{prefix}#author"
+            page_id = f"{canonical}#aboutpage"
+            people: list[dict[str, object]] = []
+            about_nodes: list[dict[str, object]] = []
+            for raw in about_parser.jsonld:
+                try:
+                    graph = json.loads(raw)
+                except json.JSONDecodeError:
+                    continue
+                nodes = graph.get("@graph", [graph]) if isinstance(graph, dict) else []
+                people.extend(node for node in nodes if isinstance(node, dict) and node.get("@type") == "Person" and node.get("@id") == author_id)
+                about_nodes.extend(node for node in nodes if isinstance(node, dict) and node.get("@type") == "AboutPage" and node.get("@id") == page_id)
+            if not people or not required_profiles.issubset(set(people[0].get("sameAs", []))):
+                errors.append("project-background.html: Person JSON-LD must reconcile all three public profiles to the stable author ID")
+            if not about_nodes:
+                errors.append("project-background.html: missing canonical AboutPage JSON-LD")
         for key, nav in parser.navs.items():
             if key == "Main navigation":
                 if primary_nav is None:
@@ -340,8 +439,38 @@ def audit_site(site_root: Path) -> list[str]:
         errors.append(f"llms.txt is missing: {exc}")
 
     css = site_root / "styles.css"
-    if css.is_file() and re.search(r"(?:@import\s+|url\()\s*['\"]?https?://", css.read_text(encoding="utf-8"), re.I):
+    css_source = css.read_text(encoding="utf-8") if css.is_file() else ""
+    if css.is_file() and re.search(r"(?:@import\s+|url\()\s*['\"]?https?://", css_source, re.I):
         errors.append("styles.css declares an external page-load resource")
+    for token in ("--content-width:100vw;", "--body-size:17px;", "--page-title-size:clamp(42px,5vw,68px);", ".docs-main { max-width:var(--content-width)", ".catalog-main { max-width:var(--content-width)"):
+        if token not in css_source:
+            errors.append(f"styles.css is missing the shared visual-system rule {token!r}")
+    if ".topbar.docs-topbar {" in css_source or ".footer.docs-footer {" in css_source:
+        errors.append("styles.css must not give documentation pages separate header/footer container widths")
+    expected_primary_nav = ["Features", "How it works", "Hardware", "Get started", "Releases", "Docs"]
+    expected_primary_routes = {
+        "Features": "features.html",
+        "How it works": "how-it-works.html",
+        "Hardware": "hardware.html",
+        "Get started": "get-started.html",
+        "Releases": "docs/releases.html",
+        "Docs": "docs/index.html",
+    }
+    expected_docs_nav = ["Documentation home", "Install and run", "Troubleshooting", "Support matrix", "Architecture", "CLI reference", "Research and evidence", "Search and AI discovery", "Privacy and measurement", "Releases and versioning"]
+    for page, (parser, _) in parsed.items():
+        if parser.navs.get("Main navigation") != expected_primary_nav:
+            errors.append(f"{page.relative_to(site_root).as_posix()}: primary navigation must end with Releases, Docs")
+        prefix = "../" if page.parent == site_root / "docs" else ""
+        for label, route in expected_primary_routes.items():
+            if prefix + route not in parser.links:
+                errors.append(f"{page.relative_to(site_root).as_posix()}: primary navigation is missing {label!r} route {route!r}")
+        if page.parent == site_root / "docs" and parser.navs.get("Documentation pages") != expected_docs_nav:
+            errors.append(f"{page.relative_to(site_root).as_posix()}: documentation navigation must use the shared task-first sequence")
+    release_page = site_root / "docs" / "releases.html"
+    if release_page in parsed and metadata_version:
+        release_source = parsed[release_page][1]
+        if metadata_version.group(1) not in release_source or "DEVELOPMENT SNAPSHOT" not in release_source:
+            errors.append("docs/releases.html must show the current package version as a development snapshot")
     return errors
 
 

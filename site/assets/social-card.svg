@@ -12,7 +12,7 @@
   <rect width="1200" height="630" fill="url(#grid)" opacity=".42"/>
   <rect x="66" y="68" width="1068" height="494" rx="22" fill="url(#glow)" stroke="#34434b" stroke-width="2"/>
   <rect x="100" y="104" width="52" height="52" rx="13" fill="#a5f2c4"/>
-  <text x="126" y="141" text-anchor="middle" fill="#0b1017" font-family="Arial,sans-serif" font-size="31" font-weight="700">C</text>
+  <path d="M133 116H121a9 9 0 1 0 0 18h12M133 122h-9a3 3 0 1 0 0 6h9" fill="none" stroke="#0b1017" stroke-linecap="round" stroke-width="3.3"/><circle cx="136" cy="125" r="2.4" fill="#0b1017"/>
   <text x="174" y="139" fill="#dfe7e2" font-family="Arial,sans-serif" font-size="22" font-weight="700">CUDA COMPATIBILITY</text>
   <text x="102" y="284" fill="#f1f3ef" font-family="Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-4">CUDA 13</text>
   <text x="102" y="376" fill="#a5f2c4" font-family="Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-4">Older GPUs</text>

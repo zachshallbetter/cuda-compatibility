@@ -416,7 +416,69 @@ The first work item is being executed under the user's explicit request to creat
 
 **Latest site deployment and source-branch update (2026-11-01):** GitHub Pages run [41313898493](https://github.com/zachshallbetter/cuda-compatibility/actions/runs/41313898493) completed successfully for deployed site commit `bbcb5f74b55f183f9e5dd702352341f26a7b65b4`, following exact push and deploy `ALLOW` decisions with verified capabilities. The post-deploy HTTPS audit returned HTTP 200 for all 10 sitemap pages, the sitemap, `robots.txt`, `llms.txt`, and three supporting assets; all 10 descriptions were unique and 141–167 characters. A source update from `f31d06e79439353a0da42a5f50c7f02e85d13579` to `5f54600c54f1a131101e1232e069ad7943c9f117` received exact ACP `ALLOW` request `404c5e16d4a5859f`, passed capability verification, and was observed on the remote. It published the merged research charter, product contract, milestone plan, and reconciled release record. The source-only update changes no site files, so the latest site deployment remains `bbcb5f7`. Google still reports the homepage unknown to its index and sitemap fetch failure; Bing reports sitemap Success with 10 URLs. No indexing or search-performance outcome is inferred. Evidence: `CLC-027-google-url-inspection`, `CLC-027-bing-sitemap-success`, `CLC-027-pages-release`, `CLC-027-live-route-audit`, `CLC-022-push-ref-moved`, `CLC-022-source-push-53da246`, `CLC-022-source-tip-f31d06e`, `CLC-022-source-push-5f54600`.
 
-**CI reproducibility correction (2026-11-02):** PR #48 exposed that generated context had included ignored local `*.egg-info` metadata, so its digest failed on a clean GitHub runner. Context generation now enumerates Git-tracked and non-ignored untracked sources, omitting machine-local build artifacts, and a regression test verifies both inclusion and exclusion behavior. The PR workflow now runs `make context` before `make check` because its generated `llms` files are intentionally ignored. `make check` passed in the development checkout and a clean PR worktree; `make test` passed all 45 tests in both. The corrected branch update `4570360804d1d6f010dda4c6a90215c6932daf5b` was authorized with ACP request `6d60c57e33420f86`, pushed to the PR branch, and passed GitHub Actions run [41371547230](https://github.com/zachshallbetter/cuda-compatibility/actions/runs/41371547230), including context generation, release checks, and all tests. Evidence: `CLC-022-context-ci-reproducibility`, `CLC-022-context-ci-clean-checkout`.
+**CI reproducibility correction (2026-11-02):** PR #48 exposed that generated context had included ignored local `*.egg-info` metadata, so its digest failed on a clean GitHub runner. Context generation now enumerates Git-tracked and non-ignored untracked sources, omitting machine-local build artifacts, and a regression test verifies both inclusion and exclusion behavior. The PR workflow now runs `make context` before `make check` because its generated `llms` files are intentionally ignored. `make check` passed in the development checkout and a clean PR worktree; `make test` passed all 45 tests in both. The PR branch now points to `79174de42976695090e9c3ae2e6c23952cdc5910`, authorized with ACP request `07c0225e7a670017`; GitHub Actions run [41371652070](https://github.com/zachshallbetter/cuda-compatibility/actions/runs/41371652070) passed context generation, release checks, and all tests. Contributor guidance now requires task-named branches and prohibits the `codex/` prefix for newly created branches. Evidence: `CLC-022-context-ci-reproducibility`, `CLC-022-context-ci-clean-checkout`, `CLC-022-context-ci-hosted-pass`.
+## CLC-029 — Establish product identity and release information on the site
+
+- **Intent:** Make the public project site identifiable, navigable, and clear about the software version and release state.
+- **Parent:** CLC-015 GitHub Pages site; CLC-020 user-facing documentation; CLC-022 repository publication.
+- **Status:** Done
+- **Objective:** Add a distinctive project mark, put documentation last in the primary navigation, replace the repository text link with an accessible GitHub icon, and publish an accurate release/version/changelog surface.
+- **Scope:** `CHANGELOG.md`; `VERSIONING.md`; `site/**`; `pyproject.toml` and `src/cuda_legacy_compat/__init__.py` only for version-consistency checks; `scripts/site_checks.py`; `tests/test_site_checks.py`; `docs/WORK_ITEMS.md`; `records/evidence.jsonl`; generated context.
+- **Exclusions:** Creating a Git tag or GitHub Release; publishing a Python package; changing the current package version or compatibility claims; changing analytics account settings; deploying the site or modifying GitHub settings.
+- **Dependencies:** Current package version `0.1.0`; repository release/tag state; current site metadata, navigation, analytics, sitemap, and agent index.
+- **Acceptance:** The site uses a project-authored vector mark and favicon; the repository link is a recognizable, keyboard-accessible GitHub icon; Docs is the final primary-nav item on every page; a release page states the exact current version and honestly distinguishes development state from published artifacts; root changelog and version policy are linked and consistent with package metadata; the release page has unique canonical/social metadata, structured data, internal navigation, sitemap and agent-index entries; local site checks enforce navigation order, logo/icon presence, and version synchronization; all project checks and tests pass.
+- **Evidence required:** Read-only GitHub release/tag inventory; static checks for metadata, links, navigation, logo, sitemap and agent index; package-version consistency check; `make check` and `make test`; local HTTP and browser preview; final Git status and diff review.
+- **Evaluator:** Site release checks, package metadata comparison, project checks and tests, and rendered local preview.
+- **Permissions:** E0 repository and release-state reads; E1 local site, source, documentation, test and evidence edits with local preview only. No GitHub write, push, deployment, tag, or package publication.
+- **Effect class:** E1.
+- **Target:** `site/` and project release documentation.
+- **Budget:** No spend; one bounded branding, navigation, and release-documentation pass.
+- **Stop conditions:** Package release state cannot be verified; the logo or icon fails accessibility or local asset checks; the release page would imply an unpublished package or compatibility level.
+
+
+**Verification (2026-11-01):** The site now uses the project-authored circuit mark across headers, footers, favicon, and social card; all primary navs end with Releases then Docs, and documentation sidebars include the release page. The GitHub header control is an accessible icon-only link. The release page distinguishes package version `0.1.0` from the framework `VERSION`, states that no tag, GitHub Release, or PyPI package exists, and links the changelog and versioning policy. Release status was checked with `git tag --list`, `gh release list`, and `python3 -m pip index versions cuda-legacy-compat`. `make context`, `make check`, and all 48 tests passed. Local HTTP preview returned 200 for the homepage, release page, logo, favicon, and sitemap; the release page was reviewed in the browser. No deployment or GitHub settings were changed. Evidence: `CLC-029-site-release-branding`.
+## CLC-031 — Squash the published default-branch history
+
+- **Intent:** Keep the public default branch to one cohesive source snapshot while preserving the current tree.
+- **Parent:** CLC-022 repository publication.
+- **Status:** In Progress
+- **Objective:** Replace the entire history reachable from the published default branch with one root commit whose tree matches the current default-branch source tree.
+- **Scope:** Only `refs/heads/codex/cuda-compat-publication`; local candidate refs; `docs/WORK_ITEMS.md`; `records/evidence.jsonl`; generated context.
+- **Exclusions:** Renaming the default branch; rewriting or deleting other refs, tags, pull requests, releases, workflow records, or issue activity; deploying Pages; including unpushed site edits from CLC-029 or CLC-030.
+- **Dependencies:** Exact live remote old SHA; verified candidate tree; current ACP policy and a one-time recovery authorization for the exact old/new SHA transition.
+- **Acceptance:** The candidate is one parentless commit, its project source tree matches the published default tree byte-for-byte, the remote default ref moves once to that exact SHA under ACP recovery authorization, and the observed final ref matches the decision.
+- **Evidence required:** Remote ref and branch-protection read; commit count and author inventory; candidate tree comparison; `make context`, `make check`, and `make test`; exact ACP recovery decision and capability verification; post-update remote SHA.
+- **Evaluator:** ACP exact-transition decision and Git ref/tree inspection.
+- **Permissions:** E0 repository reads; E1 isolated local candidate preparation; E4 `git.history.rewrite` for the one exact default ref transition only after ACP issues a one-time recovery authorization. No inferred or substitute authority.
+- **Effect class:** E4.
+- **Target:** `zachshallbetter/cuda-compatibility`, `refs/heads/codex/cuda-compat-publication`.
+- **Budget:** No spend; one candidate and one authorized ref transition.
+- **Stop conditions:** The live old SHA changes, the candidate tree differs from the remote tree, or ACP does not issue a valid one-time recovery authorization for the exact transition.
+
+
+**Authorization checkpoint (2026-11-01):** The one-commit candidate `3bcdeedc65409c2711067a2aaa5c86d3b2236eef` preserves the remote tree at old SHA `0c325e86bd44329040d22c4ade532a4685845130`. ACP request `07de0fb11db0989b` returned `DENY / RECOVERY_AUTHORIZATION_REQUIRED` because no recovery authorization naming this exact ref was presented. The candidate and local backup ref `default-history-backup` remain available; the remote branch is unchanged. The rewrite is parked until ACP issues a one-time grant for this exact old/new SHA pair.
+
+**Disposition (2026-11-02):** The remote default branch is now `main` at `850ccad2328512c390b52377835c13fabc885fcb`; the prior denial authorized no transition and applied only to the old `codex/cuda-compat-publication` ref and candidate SHA. No default-branch rewrite was performed. The original candidate and backup refs remain local; any future history consolidation needs a new work item and exact recovery authorization for the current `main` ref and SHA.
+## CLC-030 — Widen and align documentation layout
+
+- **Intent:** Keep documentation headers, navigation sidebar, and article content aligned across desktop widths.
+- **Parent:** CLC-029 product identity and site release information.
+- **Status:** Done
+- **Objective:** Give the documentation hero and article grid one shared wider content boundary and reduce unnecessary line wrapping.
+- **Scope:** `site/styles.css`; `docs/WORK_ITEMS.md`; `records/evidence.jsonl`; generated context.
+- **Exclusions:** Changing page copy, navigation, metadata, release information, or deployment settings.
+- **Dependencies:** Existing responsive documentation grid and local preview.
+- **Acceptance:** The docs hero and layout share a 1,440px maximum width; the heading and article content use wider bounds; existing mobile grid breakpoints and site checks remain valid.
+- **Evidence required:** CSS width inspection; local browser preview; `make check`; final diff review.
+- **Evaluator:** Rendered documentation page and site checks.
+- **Permissions:** E1 local stylesheet and evidence edits with local preview only. No push or deployment.
+- **Effect class:** E1.
+- **Target:** `site/styles.css` and documentation page layout.
+- **Budget:** No spend; one bounded layout correction.
+- **Stop conditions:** Wider columns create horizontal overflow or break responsive navigation.
+
+**Verification (2026-11-01):** The documentation hero and grid now share a 1,440px maximum width; heading and article bounds are 1,360px and 1,100px. The responsive single-column breakpoint remains unchanged. `make check` and local browser review pass. Evidence: `CLC-030-doc-layout-width`.
+
 ## CLC-023 — Remove third-party font requests from site page loads
 
 - **Intent:** Keep the static site readable and lightweight without contacting a font host before a visitor chooses to follow an external link or opts into analytics.
@@ -525,3 +587,169 @@ The first work item is being executed under the user's explicit request to creat
 - **Budget:** No spend; sequential, small-shape probes under available VRAM; retain the existing 64 MiB fallback bound unless separately evidenced and documented. Stop a run before allocation if broker capacity does not meet its declared floor.
 - **Stop conditions:** A route cannot preserve PyTorch's stream, alias, mutation, numerical, or gradient semantics; a proprietary path requires unsupported hardware instructions with no verified replacement; memory/resource limits prevent a safe run; candidate changes invalidate existing evidence; or any change requires protected external effects.
 - **Progress (2026-11-01):** On broker-selected physical GPUs 1 and 2 (GTX TITAN X GM200, `sm_52`; driver 580.178.04; GPU 2 had 974 MiB free at the post-run snapshot), the official `torch 2.14.0+cu130` wheel continues to reproduce stock `mm` `CUBLAS_STATUS_ARCH_MISMATCH` and ReLU missing-image failures. All 11 registered CPU fallback routes matched CPU references. Cross-stream allocator-churn checks passed for float16/float32/int32 add, strided float32 mm, ReLU, and layer norm; arange and embedding passed on a non-default stream (embedding retains an observed synchronization). Float16 addition passed exact edge-value comparison; strided mm and float32 in-place scaled add passed. First-order gradients and final weights for a 2×2 float32 linear→ReLU→sum model matched CPU over seven `SGD(foreach=False)` steps. Seven end-to-end measured steps had median wall latency 2.360 ms on GPU 2 and 7.296 ms on GPU 1, with 67,180,032 bytes peak allocated on both; the tiny workload and explicit sync make this diagnostic only. A bounded `/proc/self/maps` probe after matrix/convolution operations observed the wheel's CUDA Runtime, cuBLAS/cuBLASLt, NVRTC, cuDNN, NCCL, `libtorch_cuda`, adapter bridge/facade, and system `libcuda.so.580.178.04`; this inventories mapped libraries, not all API calls. Layer norm's larger positive-offset test had max absolute error `3.34e-5` and uses `atol=5e-5`; its ordinary fixture remains at `atol=1e-6`. New dtype/layout/training probes passed on GPUs 1 and 2; the library-map probe ran on GPU 2 only. GPU 0 was not tested because it was below the 700 MiB free-memory floor. Other optimizers/foreach, higher-order gradients, AMP, broader training, API symbol tracing, and representative performance remain unverified. The 64 MiB per-operation fallback caps are unchanged. Publication work is now tracked on ACP-bound board #44; CLC-025 remains active in this local work ledger.
+
+## CLC-032 — Remove the analytics prompt and align documentation shell
+
+- **Intent:** Keep the documentation pages visually aligned and remove the site's unwanted analytics decision banner.
+- **Parent:** CLC-021 analytics/privacy; CLC-027 analytics configuration; CLC-030 documentation layout.
+- **Status:** Done
+- **Objective:** Remove all in-page analytics gating and preference controls, load the configured GA4 tag automatically with the existing event allowlist and data minimization, disclose the actual collection clearly, and align docs navigation/footer with the widened documentation grid.
+- **Scope:** `site/analytics.js`; `site/styles.css`; `site/docs/**`; `site/llms.txt`; `scripts/site_checks.py`; `tests/test_site_checks.py`; `docs/DPP_IMPLEMENTATION.md`; `docs/WORK_ITEMS.md`; `records/evidence.jsonl`; generated context.
+- **Exclusions:** Changing GA4 property settings, changing retention/redaction, creating analytics events beyond the existing allowlist, claiming legal compliance, changing search properties, publishing, pushing, or deploying.
+- **Dependencies:** Existing GA4 property and stream settings; DPP privacy minimization and consent/legal-basis requirements where applicable; CLC-030 documentation grid.
+- **Acceptance:** No analytics banner, prompt, consent storage, or revoke controls remain in the site source; GA4 initializes automatically only on the published site origin (never local previews), and link events remain allowlisted; URL paths omit query and fragment data and external events contain only destination host; privacy page accurately explains automatic measurement, data Google may receive, limits, retention, browser blocking options, and the unverified deployment state; discovery/research/DPP records distinguish prior live evidence from the new local source; docs header, content, and footer share the widened desktop alignment with mobile layouts preserved; site checks and project checks pass.
+- **Evidence required:** Static scan for removed prompt/gate, source and privacy review, responsive local browser preview, `make context`, `make check`, `make test`, `git diff --check`, worktree and diff review. Keep the production-origin guard in place so local verification does not send analytics requests.
+- **Evaluator:** Project owner reviews visitor-facing disclosure and rendered layout; local checks validate implementation and consistency.
+- **Permissions:** E1 local site, documentation, evidence, tests, and generated-context edits only. No external property mutation or publication/deployment.
+- **Target:** Repository `zachshallbetter/cuda-compatibility`; local preview only.
+- **Stop conditions:** A material privacy/legal requirement cannot be determined from project configuration or DPP guidance; analytics scope expands beyond the existing allowlist; publishing requires an ACP decision.
+- **Disposition (2026-11-02):** Removed the banner, consent persistence, and preference/revoke controls; GA4 now initializes automatically while preserving the configured privacy settings, path/referrer minimization, and named event allowlist. Updated visitor disclosures and DPP status to distinguish the currently deployed gated implementation from the new local behavior. Aligned documentation shell edges with its 1,440px grid. Static checks and the rendered local preview passed; a local preview opened once before the production-origin guard was added, so one local page view may have reached GA4; subsequent local initialization is disabled by the guard. Evidence: `CLC-032-automatic-analytics-and-docs-layout`.
+
+## CLC-033 — Make user documentation diagnostic and task-oriented
+
+- **Intent:** Help CUDA users find the failing part of their software/hardware stack and understand exactly what this tool does for it.
+- **Parent:** CLC-019 implementation coverage; CLC-020 public user documentation; CLC-030 documentation layout.
+- **Status:** Done
+- **Objective:** Replace the docs index’s unstructured card directory with a guided path, explain compatibility across the complete execution stack, and add actionable error-to-layer troubleshooting based on observed project failure modes.
+- **Scope:** `site/docs/**`; `site/styles.css`; `site/sitemap.xml`; `site/llms.txt`; `docs/user-guide.md`; `docs/architecture.md`; `scripts/site_checks.py`; `tests/test_site_checks.py`; `docs/WORK_ITEMS.md`; `records/evidence.jsonl`; generated context.
+- **Exclusions:** Expanding runtime/operator support, changing hardware or product claims, claiming all CUDA 13 applications are compatible, altering analytics or other external properties, or publishing/deploying.
+- **Dependencies:** Existing CLI, compatibility matrix, architecture contract, research evidence, and documented errors in the PyTorch adapter.
+- **Acceptance:** New readers can choose setup, failure diagnosis, or exact operation support immediately; docs explain OS/process ABI, driver, runtime/API, compiler/PTX/image, GPU architecture, vendor/framework libraries, and workload semantics as distinct layers; troubleshooting points from common observed errors to concrete checks and existing authoritative pages; secondary navigation is identical across docs pages; metadata, sitemap, `llms.txt`, local links, desktop/mobile layout, and project checks stay valid; markdown and public HTML explain the same compatibility model.
+- **Evidence required:** Compare all technical claims with source/docs/research; render the docs home and troubleshooting pages locally; inspect accessibility structure; validate metadata, navigation, sitemap, and links; run `make context`, `make check`, `make test`, and `git diff --check`; record worktree and diff review.
+- **Evaluator:** Project owner reviews task direction and readability; local static checks and browser preview validate structure and navigation.
+- **Permissions:** E1 local documentation, layout, checker/test, evidence, and generated-context edits. No push or deployment.
+- **Target:** Local site preview and repository documentation.
+- **Stop conditions:** A proposed explanation exceeds available evidence or requires a new product behavior claim; protected publication requires a separate current ACP decision.
+- **Disposition (2026-11-02):** Reworked the docs landing page into a three-step journey and added a complete compatibility-stack explanation separating OS/process ABI, NVIDIA driver, CUDA runtime/API, compiler/PTX/device images, GPU architecture, libraries/framework kernels, and workload behavior. Added a troubleshooting page mapping missing kernel images, cuBLAS architecture mismatch, cuDNN engine failure, runtime/driver errors, PTX/compiler failures, profile-only success, and fallback cost to next checks. Aligned documentation navigation across all pages, reduced oversized hero typography and long article lines, improved action-card reading order, and added the page to sitemap and agent index. Matched the public guidance in the Markdown user guide and architecture record. `make context`, `make check`, all 53 tests, and `git diff --check` passed; local browser accessibility review confirmed the three-step route and full layer table. Evidence: `CLC-033-layered-user-documentation`.
+
+## CLC-034 — Unify shared site layout and typography
+
+- **Intent:** Remove visual drift between the homepage, GPU catalog, and documentation pages so users experience one site system.
+- **Parent:** CLC-029 identity/release site; CLC-030 docs width; CLC-033 task-oriented documentation.
+- **Status:** Done
+- **Objective:** Use a shared full-width desktop shell, consistent gutters, typography, header, and footer across public pages while retaining readable article measures and content-specific diagrams.
+- **Scope:** `site/styles.css`; `site/docs/**`; `scripts/site_checks.py`; `tests/test_site_checks.py`; `docs/WORK_ITEMS.md`; `records/evidence.jsonl`; generated context.
+- **Exclusions:** Rewriting page content, changing analytics behavior, changing SEO claims, or publishing/deploying.
+- **Dependencies:** Existing dark visual identity, page-specific content components, and responsive breakpoints.
+- **Acceptance:** Homepage, catalog, and docs use a shared full-width desktop shell with modest gutters; article prose retains a readable line measure; major page titles, body fonts, code font, header, and footer are consistent; mobile gutters remain usable; site checks reject regressions.
+- **Evidence required:** Compare CSS tokens and page selectors; review homepage/catalog/docs local preview; inspect mobile breakpoints; run `make context`, `make check`, `make test`, and `git diff --check`; record final worktree and diff review.
+- **Evaluator:** Project owner reviews cross-page visual alignment; automated site checks and local preview evaluate consistency and responsive behavior.
+- **Permissions:** E1 local CSS/docs, checker/test, evidence, and generated-context changes only. No push or deployment.
+- **Target:** Local GitHub Pages source.
+- **Stop conditions:** A page-specific layout must break the shared shell to meet a documented functional requirement; capture that exception in the existing design contract before proceeding.
+- **Disposition (2026-11-02):** Standardized the homepage, GPU catalog, and documentation on a 1,200px content shell, shared 32px desktop gutter, 17px base font, 18px documentation text, shared responsive h1 scale, Avenir Next with system fallbacks, and a single monospace token. Removed docs-only header/footer widths; docs body now fits the shared shell. Unified page-title spacing and increased footer readability; the privacy page now has the same footer columns as other docs pages. Added a regression check for shared visual tokens. `make context`, `make check`, all 54 tests, and `git diff --check` passed; desktop and mobile breakpoints were reviewed in the stylesheet and local pages were opened in the browser. Evidence: `CLC-034-shared-site-visual-system`.
+
+## CLC-035 — Publish the project author identity and provenance page
+
+- **Intent:** Give users a clear account of who built CUDA Compatibility, why it exists, how it is used, and which test system supports the published evidence.
+- **Parent:** CLC-024 DPP implementation; CLC-029 public site identity; CLC-033 user-facing documentation.
+- **Status:** Done
+- **Objective:** Add an accessible, crawlable project-background page linked from the homepage only, reconcile public identity links in visible content and structured data, and instrument its page/profile links with documented, privacy-bounded events.
+- **Scope:** `site/project-background.html`; `site/index.html`; `site/docs/privacy.html`; all site footers; `site/analytics.js`; `site/styles.css`; `site/sitemap.xml`; `site/llms.txt`; `scripts/site_checks.py`; `tests/test_site_checks.py`; `docs/DPP_IMPLEMENTATION.md`; this work item; `records/evidence.jsonl`; generated context.
+- **Exclusions:** Publishing or deploying; changing third-party profiles; claiming search rankings, indexing, reach, or independent verification of author-supplied biography; changing product support scope.
+- **Dependencies:** Author-provided biography and profile URLs; documented test configuration, feature boundaries, and evidence pages; DPP 0.3.0 and RPP 1.0.0 claim/provenance rules.
+- **Acceptance:** A distinct author page includes the supplied biography, project purpose and implementation distinction, documented Linux/Maxwell test setup, evidence links, and direct website/GitHub/LinkedIn links. Metadata includes unique title/description, canonical, Open Graph/Twitter cards, crawl policy, and a valid `AboutPage`/stable `Person` relationship whose `sameAs` values match visible links. The homepage links to the project-background page; shared footers omit brand and author-page links; sitemap and agent index include the page. Author/page/profile clicks are allowlisted and disclosed in privacy documentation without sending full external URLs. Automated checks reject missing identity/profile reconciliation and broken internal links.
+- **Evidence required:** DPP claim/surface register; RPP claim provenance; profile URL reconciliation; metadata/schema/nav/link/sitemap/agent-index/event checks; accessibility and local preview review; `make context`, `make check`, `make test`, and `git diff --check`; final `git status` and diff review.
+- **Evaluator:** Project owner reviews personal representation; static checks validate technical metadata, page graph, and links.
+- **Permissions:** E1 local site/docs/checks/evidence updates. No push, external profile edits, analytics property changes, or publication.
+- **Target:** `https://zachshallbetter.github.io/cuda-compatibility/project-background.html` as the intended canonical page; current work is local source only.
+- **Stop conditions:** A biographical or system claim cannot be reconciled to author-provided text or project evidence; an external state is necessary to claim a publication or search outcome.
+- **Disposition (2026-11-02):** The initial `/about-zach.html` route was renamed to `/project-background.html` with a neutral title and linked from the homepage only. The common footer no longer carries the brand or author link. The profile identity, test-system details, and evidence boundaries remain visible; the page route and event name are reflected in the sitemap, agent index, and privacy disclosure. CLC-036 records the current page and gap-roadmap changes.
+
+
+## CLC-036 — Make compatibility coverage navigable and track open support gaps (epic)
+
+- **Intent:** `PROJECT_INTENT.md`; machine-wide practical CUDA 13 compatibility through truthful, evidence-backed interposition.
+- **Parent:** CLC-025; public-site work under CLC-033, CLC-034, and CLC-035.
+- **Status:** Local implementation complete; remote board creation pending ACP authorization.
+- **Objective:** Give users independent product pages for features, architecture, hardware, and first-run setup; widen the public page shell at large resolutions; keep long reading measures controlled; remove repeated footer branding and author links; rename the personal provenance page to a neutral project-background route linked only from the homepage; and turn experimental or missing compatibility into explicit, actionable work items.
+- **Scope:** `site/features.html`, `site/how-it-works.html`, `site/hardware.html`, `site/get-started.html`, `site/project-background.html`, shared site navigation/footer/styles, sitemap, `llms.txt`, privacy event disclosure, site checks/tests, and child work items CLC-037 through CLC-042.
+- **Exclusions:** Claiming universal CUDA support, publishing or deployment, GitHub issue/board mutations without a current ACP decision, changing the GPU support gate, or changing implementation behavior outside the published evidence.
+- **Acceptance:** The four requested routes are independent and linked consistently from every primary navigation; product-background is linked only from the homepage; page footers omit the logo and author-page link; wide layouts use nearly full viewport width with modest gutters and readable body line lengths; feature states and hardware status distinguish verified, experimental, and unverified; all pages are canonical, crawlable, agent-indexed, accessible, and internally linked; unresolved compatibility gaps have scoped child tickets.
+- **Evidence required:** Site metadata/schema/link/nav/sitemap/agent-index checks; accessible desktop and mobile browser review; project checks; exact ACP decision before any remote issue or project-board mutation.
+- **Evaluator:** Project owner reviews visual hierarchy and claims; site checks and project gates verify consistency.
+- **Permissions:** E1 local source, content, docs, check, work-ledger, and evidence changes. Remote GitHub issue/board creation requires a fresh ACP decision for the exact operation; the local action map currently has no work-graph write operation.
+- **Target:** Local GitHub Pages source and local `docs/WORK_ITEMS.md`; intended public site is `https://zachshallbetter.github.io/cuda-compatibility/`.
+- **Stop conditions:** A support claim lacks matching evidence; an exact hardware or workload limit is unknown; ACP is unreachable or does not authorize the precise remote mutation.
+- **Disposition (2026-11-02):** Added independent feature, architecture, hardware, and get-started pages; routed the shared navigation to them; widened desktop shells and full-width documentation tables while constraining prose; removed the brand and personal link from all shared footers; renamed the author route to `project-background.html` and linked it from the homepage only; refreshed the sitemap, agent index, and privacy event route. The four child tickets below capture the remaining compatibility gaps. ACP board read returned `ACP unreachable: no configured ACP endpoint reports PostgreSQL readiness (checked: vercel)`, and `contracts/acp-protected-effects.yaml` does not map issue/board creation, so remote ticket creation was not attempted.
+
+### CLC-037 — Qualify stream ordering, tensor lifetime, and error behavior for every registered operator
+
+- **Parent:** CLC-036 (epic); CLC-025.
+- **Status:** Backlog
+- **Objective:** Establish operator-by-operator conformance for current native kernels and CPU fallback routes, including current-stream ordering, cross-stream dependencies, allocator churn, tensor/module lifetime, asynchronous error propagation, and fail-closed cases.
+- **Scope:** `src/cuda_legacy_compat/torch_adapter.py`, `src/cuda_legacy_compat/compat/**`, deterministic operator probes, support matrix, research records, and evidence ledger.
+- **Acceptance:** Every registered route has a positive and negative test with documented device/dtype/shape/layout/alias constraints; stream/event ordering and allocator churn pass on each reference GPU with exact PyTorch/driver/compiler versions; asynchronous errors surface at documented boundaries; failure paths identify the unsupported property; all probes compare against CPU/PyTorch references.
+- **Dependencies:** CLC-025; official PyTorch CUDA 13 environment; three reference GM200 GPUs.
+- **Stop conditions:** A route cannot preserve semantics or the necessary GPU capacity is unavailable; retain explicit unsupported behavior rather than weaken checks.
+
+### CLC-038 — Expand native Maxwell kernels and dtype/layout coverage
+
+- **Parent:** CLC-036 (epic); CLC-025.
+- **Status:** Backlog
+- **Objective:** Add high-value GPU implementations and supported dtype/layout combinations where a real `sm_52` kernel can preserve PyTorch semantics and outperform or materially reduce fallback cost.
+- **Scope:** Operator registry, LLVM/PTX sources, dispatcher, deterministic comparisons, compatibility matrix, and research evidence.
+- **Acceptance:** Each added case names exact dtype, shape, strides/layout, device count, mutation/alias behavior, and size limits; passes edge, empty, overflow/precision, non-default-stream, allocator-lifetime, and unsupported-input checks against CPU references on all three reference cards; PTX target and compiler/runtime versions are recorded.
+- **Dependencies:** CLC-037 conformance harness and CLC-025.
+- **Stop conditions:** Unsupported Maxwell instructions, numerical behavior outside documented tolerance, unsafe launch/lifetime behavior, or no meaningful use-case value.
+
+### CLC-039 — Extend autograd and training beyond the verified SGD slice
+
+- **Parent:** CLC-036 (epic); CLC-025.
+- **Status:** Backlog
+- **Objective:** Expand differentiable forward/backward and optimizer coverage from the verified float32 linear→ReLU→sum and seven-step SGD case, preserving stream, alias, and numerical semantics.
+- **Scope:** Autograd formulas or differentiable fallback paths, optimizer/operator registrations, bounded training probes, support matrix, and measured evidence.
+- **Acceptance:** Each training slice documents graph operations, forward/backward reference tolerances, optimizer and options, seed/input rules, device and memory bounds; gradients, updated parameters, and repeated-step behavior match CPU references; unsupported higher-order, AMP, optimizer, and foreach paths fail explicitly until separately covered.
+- **Dependencies:** CLC-037; CLC-038 where native kernels are used; bounded GPU availability.
+- **Stop conditions:** Gradient/optimizer semantics cannot be reproduced or CPU fallback resource cost is unreasonable for the declared workload.
+
+### CLC-040 — Map and qualify runtime API and proprietary library paths used by real workloads
+
+- **Parent:** CLC-036 (epic); CLC-025.
+- **Status:** Backlog
+- **Objective:** Identify the exact CUDA Runtime/Driver, cuBLAS/cuDNN, NCCL, NVRTC, and framework-library calls reached by declared workloads, then implement only bounded compatible replacements with evidence.
+- **Scope:** Workload-scoped API tracing, compatibility shims, replacement implementations, failure taxonomy, user documentation, and licensing/provenance notes.
+- **Acceptance:** For each declared workload, capture library versions, symbols/call paths and first failing boundary; distinguish an observed loaded library from an observed API call; every replacement has input/stream/error semantics and CPU or trusted implementation comparison; unsupported proprietary paths remain clearly listed.
+- **Dependencies:** CLC-037; representative public/reproducible workloads; installed user-owned NVIDIA libraries.
+- **Stop conditions:** A replacement would redistribute proprietary components, requires unsupported hardware instructions without a compatible implementation, or cannot meet semantic requirements.
+
+### CLC-041 — Qualify representative models, GPU variants, memory limits, and performance
+
+- **Parent:** CLC-036 (epic); CLC-025.
+- **Status:** Backlog
+- **Objective:** Move from selected operators and two narrow inference paths to a reproducible workload matrix covering public model families, input properties, per-card results, resource cost, and practical performance.
+- **Scope:** Public reproducible workload suite, multi-GPU probes, hardware matrix, memory/latency/throughput methodology, compatibility documentation, and release gates.
+- **Acceptance:** Every supported workload publishes model/version, software stack, exact GPU, shapes/dtypes/layouts, fallback/kernel routes, CPU-reference correctness, peak memory, latency and throughput; results are repeated on all reference cards and separately qualified candidate models; CPU fallback cost and limits are disclosed; no model family or card is called compatible by inference from architecture alone.
+- **Dependencies:** CLC-037 through CLC-040 where relevant; public checkpoints/datasets with compatible licenses; broker capacity.
+- **Stop conditions:** Required artifacts cannot be redistributed, measurements are not reproducible, or test resources do not meet the recorded capacity floor.
+
+### CLC-042 — Publish the current site release and register its work items
+
+- **Parent:** CLC-036.
+- **Status:** Blocked on ACP availability and a mapped work-graph write action.
+- **Objective:** Publish the reviewed product pages and documentation from a branch based on current `main`, then register CLC-036 and its child tickets on the bound project board.
+- **Scope:** Site-release branch, repository checks, GitHub pull request and squash merge, GitHub Pages workflow, public route audit, and remote issue/board registration.
+- **Acceptance:** A fresh exact ACP `ALLOW` is obtained and verified for each governed push, protected-ref update, and production deployment; the pull request merges as one commit without rewriting prior default-branch history; Pages completes successfully; every canonical route in `sitemap.xml` returns HTTP 200 and matches the reviewed source; the epic and child tickets appear on board #44; evidence records exact SHAs and workflow results.
+- **Dependencies:** Current ACP endpoint reports PostgreSQL readiness; action map defines the requested work-graph writes or project policy documents the exact authorization path; CLC-036 source checks pass.
+- **Stop conditions:** ACP is unavailable or refuses an exact effect; work-graph writes remain unmapped; a project check fails; public route content differs from the reviewed commit.
+
+### CLC-043 — Reconcile stale publication refs and temporary worktrees
+
+- **Parent:** CLC-022; CLC-042.
+- **Status:** Complete; both former remote `codex/` refs are absent on the latest remote read.
+- **Objective:** Keep only useful, ticketed local branches and worktrees; preserve unique evidence and changes; retire obsolete local `codex/` refs and temporary deployment/test worktrees; remove stale remote branch refs after authorization.
+- **Scope:** Local branches, linked worktrees, their tracked/untracked diffs, `CLC-022` publication evidence, `records/evidence.jsonl`, and the remote `codex/cuda-compat-publication` and `codex/site-docs-pages-hardening` refs.
+- **Acceptance:** Every non-clean worktree change is either preserved in a named commit or verified present in the current source; discarded worktrees are clean or their diffs are demonstrably redundant; no new branch uses the `codex/` prefix; local obsolete refs/worktrees are removed; remote ref state is verified without claiming an unobserved deletion action; remaining release and research worktrees each have a live work item.
+- **Dependencies:** CLC-042 publication candidate; ACP availability for remote ref deletion; review of the pending ACP client changes tracked by CLC-044.
+- **Stop conditions:** A worktree contains unique uncommitted changes, a commit is not preserved elsewhere, or ACP refuses/unavailable for a remote ref update.
+- **Disposition (2026-11-02):** Removed six stale `/private/tmp` test/deployment worktrees after confirming the context/Pages fixes were represented in `main` and copying the two uncommitted CLC-022 deployment authorization records into the site release candidate. Removed the merged local `codex/cuda-compat-publication` and `codex/site-docs-pages-hardening` refs, cleared the old upstream, and pruned their remote-tracking refs. The remaining worktrees are the CLC-042 site release candidate and the CLC-044 ACP client review checkout; the history-consolidation and backup refs remain under CLC-031. A fresh `git ls-remote` confirmed that `main` is the remote default and neither former remote `codex/` branch currently exists; this session did not delete those remote refs.
+
+### CLC-044 — Review and qualify the pending ACP endpoint client changes
+
+- **Parent:** CLC-043.
+- **Status:** Uncommitted in `site-release-branding`; security review and dedicated tests required.
+- **Objective:** Reconcile the machine endpoint registry, Keychain lookup, repository identity validation, override behavior, and ACP client/health-check changes with the fail-closed authorization contract before committing or publishing them.
+- **Scope:** `scripts/acp.py`, `scripts/acp-check.py`, `scripts/acp_endpoint_registry.py`, `scripts/acp_override.py`, ACP bindings/profile and integration docs, bootstrap validation, and associated tests/evidence.
+- **Acceptance:** Endpoint selection is deterministic and never falls back to an unapproved endpoint; bearer values remain outside repository files and logs; identity conflicts fail closed; no override can authorize a protected effect or bypass a missing provider decision; tests cover ready/unready endpoints, auth/transport/schema errors, retry/idempotency rules, and override expiry/scope; `make check` and the dedicated ACP test suite pass; exact behavior matches the documented ACP contract.
+- **Dependencies:** ACP provider available for contract verification; review of the exact pending diff and machine-local configuration.
+- **Stop conditions:** Any change weakens fail-closed behavior, depends on undocumented gateway semantics, exposes credentials, or lacks deterministic tests.

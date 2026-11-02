@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://zachshallbetter.github.io/cuda-compatibility/</loc></url>
-  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/gpu-catalog.html</loc></url>
   <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/</loc></url>
-  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/getting-started.html</loc></url>
-  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/compatibility.html</loc></url>
   <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/architecture.html</loc></url>
   <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/cli.html</loc></url>
-  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/research.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/compatibility.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/diagnostics.html</loc></url>
   <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/discovery.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/getting-started.html</loc></url>
   <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/privacy.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/releases.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/research.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/features.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/get-started.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/gpu-catalog.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/hardware.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/how-it-works.html</loc></url>
+  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/project-background.html</loc></url>
 </urlset>

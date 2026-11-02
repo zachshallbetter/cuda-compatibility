@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">CUDA Compatibility mark</title>
+  <rect width="48" height="48" rx="12" fill="#a5f2c4"/>
+  <path d="M31 13H21a10 10 0 1 0 0 20h10M31 20H22a3 3 0 1 0 0 6h9" fill="none" stroke="#0b1017" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="34" cy="23" r="3" fill="#0b1017"/>
+</svg>

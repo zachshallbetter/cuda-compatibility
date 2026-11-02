@@ -31,17 +31,45 @@ class SiteDiscoveryChecksTests(unittest.TestCase):
             )
             self.assertTrue(any("configured GA4 measurement ID" in error for error in audit_site(site)))
 
-    def test_rejects_analytics_without_consent_gates(self) -> None:
+    def test_rejects_analytics_gating(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            analytics = site / "analytics.js"
+            analytics.write_text(analytics.read_text(encoding="utf-8") + '\n// consent banner restored\n', encoding="utf-8")
+            self.assertTrue(any("analytics gating and consent controls must be absent" in error for error in audit_site(site)))
+
+    def test_rejects_analytics_without_production_origin_guard(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             site = self.copy_site(directory)
             analytics = site / "analytics.js"
             source = analytics.read_text(encoding="utf-8").replace(
-                'if (!hasConsent() || !initialized) return;',
-                'if (!initialized) return;',
+                'if (location.origin !== productionOrigin || !location.pathname.startsWith("/cuda-compatibility/")) return;',
+                "",
                 1,
             )
             analytics.write_text(source, encoding="utf-8")
-            self.assertTrue(any("link events must require affirmative consent" in error for error in audit_site(site)))
+            self.assertTrue(any("restricted to the published site origin" in error for error in audit_site(site)))
+
+    def test_rejects_analytics_prompt_markup(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            privacy = site / "docs" / "privacy.html"
+            privacy.write_text(privacy.read_text(encoding="utf-8").replace("</body>", '<button data-analytics-settings>Analytics</button></body>', 1), encoding="utf-8")
+            self.assertTrue(any("analytics prompt or preference controls must be absent" in error for error in audit_site(site)))
+
+    def test_rejects_docs_home_without_full_stack_guidance(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            page = site / "docs" / "index.html"
+            page.write_text(page.read_text(encoding="utf-8").replace("device code image", "", 1), encoding="utf-8")
+            self.assertTrue(any("missing compatibility layer concept 'device code image'" in error for error in audit_site(site)))
+
+    def test_rejects_troubleshooting_page_without_known_errors(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            page = site / "docs" / "diagnostics.html"
+            page.write_text(page.read_text(encoding="utf-8").replace("CUBLAS_STATUS_ARCH_MISMATCH", "library error", 1), encoding="utf-8")
+            self.assertTrue(any("missing troubleshooting case 'cublas_status_arch_mismatch'" in error for error in audit_site(site)))
 
     def test_rejects_missing_webmaster_verification_tags(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -55,17 +83,13 @@ class SiteDiscoveryChecksTests(unittest.TestCase):
             self.assertTrue(any("google-site-verification" in error for error in errors))
             self.assertTrue(any("msvalidate.01" in error for error in errors))
 
-    def test_rejects_stale_analytics_configuration_copy(self) -> None:
+    def test_rejects_privacy_page_that_omits_automatic_measurement(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             site = self.copy_site(directory)
             privacy = site / "docs" / "privacy.html"
-            source = privacy.read_text(encoding="utf-8").replace(
-                "The configured tag is deployed; requests to Google measurement services begin only after opt-in.",
-                "The live deployment has not yet been updated.",
-                1,
-            )
+            source = privacy.read_text(encoding="utf-8").replace("loads automatically", "may load", 1)
             privacy.write_text(source, encoding="utf-8")
-            self.assertTrue(any("stale claim says configured analytics is inactive" in error for error in audit_site(site)))
+            self.assertTrue(any("must disclose automatic GA4 loading" in error for error in audit_site(site)))
 
     def test_rejects_stale_publication_status(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -87,12 +111,97 @@ class SiteDiscoveryChecksTests(unittest.TestCase):
             page.write_text(source, encoding="utf-8")
             self.assertTrue(any("missing Bing Webmaster Tools" in error for error in audit_site(site)))
 
+    def test_rejects_page_specific_document_container_widths(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            css = site / "styles.css"
+            css.write_text(css.read_text(encoding="utf-8").replace(".docs-main { max-width:var(--content-width)", ".docs-main { max-width:1360px", 1), encoding="utf-8")
+            self.assertTrue(any("shared visual-system rule" in error for error in audit_site(site)))
+
     def test_rejects_a_broken_local_link(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             site = self.copy_site(directory)
             page = site / "index.html"
             page.write_text(page.read_text(encoding="utf-8").replace('href="docs/index.html"', 'href="missing.html"', 1), encoding="utf-8")
             self.assertTrue(any("broken local link" in error for error in audit_site(site)))
+
+    def test_project_background_page_reconciles_profiles_and_is_homepage_linked(self) -> None:
+        self.assertEqual(audit_site(SITE_ROOT), [])
+        about = (SITE_ROOT / "project-background.html").read_text(encoding="utf-8")
+        self.assertIn("https://www.linkedin.com/in/zachshallbetter/", about)
+        self.assertIn("https://github.com/zachshallbetter", about)
+        self.assertIn("https://zachshallbetter.com/", about)
+        self.assertIn('href="project-background.html"', (SITE_ROOT / "index.html").read_text(encoding="utf-8"))
+        for page in [*SITE_ROOT.glob("*.html"), * (SITE_ROOT / "docs").glob("*.html")]:
+            footer = page.read_text(encoding="utf-8").split("<footer", 1)[1].split("</footer>", 1)[0]
+            self.assertNotIn('class="brand"', footer)
+            self.assertNotIn("project-background.html", footer)
+
+    def test_rejects_author_page_without_linkedin_identity(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            about = site / "project-background.html"
+            about.write_text(
+                about.read_text(encoding="utf-8").replace("https://www.linkedin.com/in/zachshallbetter/", "https://example.org/", 1),
+                encoding="utf-8",
+            )
+            self.assertTrue(any("Person JSON-LD must reconcile all three public profiles" in error for error in audit_site(site)))
+
+    def test_rejects_author_events_missing_from_privacy_disclosure(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            privacy = site / "docs" / "privacy.html"
+            privacy.write_text(
+                privacy.read_text(encoding="utf-8").replace("<code>author_linkedin_profile_click</code>, ", "", 1),
+                encoding="utf-8",
+            )
+            self.assertTrue(any("missing disclosure for author event 'author_linkedin_profile_click'" in error for error in audit_site(site)))
+
+    def test_rejects_author_event_without_route_classification(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            analytics = site / "analytics.js"
+            source = analytics.read_text(encoding="utf-8").replace(
+                'return "author_linkedin_profile_click"',
+                'return "external_reference_click"',
+                1,
+            )
+            analytics.write_text(source, encoding="utf-8")
+            self.assertTrue(any("author event 'author_linkedin_profile_click' is not connected" in error for error in audit_site(site)))
+
+    def test_rejects_inconsistent_documentation_navigation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            page = site / "docs" / "architecture.html"
+            page.write_text(page.read_text(encoding="utf-8").replace('<a href="diagnostics.html">Troubleshooting</a>', "", 1), encoding="utf-8")
+            self.assertTrue(any("documentation navigation must use the shared task-first sequence" in error for error in audit_site(site)))
+
+    def test_rejects_primary_navigation_with_docs_out_of_position(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            page = site / "index.html"
+            source = page.read_text(encoding="utf-8").replace(
+                '<a href="docs/index.html">Docs</a>',
+                '<a href="docs/index.html">Docs</a><a href="docs/releases.html">Releases</a>',
+                1,
+            )
+            page.write_text(source, encoding="utf-8")
+            self.assertTrue(any("primary navigation must end with Releases, Docs" in error for error in audit_site(site)))
+
+    def test_rejects_repository_link_without_accessible_github_icon(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            page = site / "index.html"
+            source = page.read_text(encoding="utf-8").replace('class="top-link github-icon-link"', 'class="top-link"', 1)
+            page.write_text(source, encoding="utf-8")
+            self.assertTrue(any("accessible GitHub icon" in error for error in audit_site(site)))
+
+    def test_rejects_release_page_without_current_package_version(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            site = self.copy_site(directory)
+            page = site / "docs" / "releases.html"
+            page.write_text(page.read_text(encoding="utf-8").replace("0.1.0", "0.0.0"), encoding="utf-8")
+            self.assertTrue(any("current package version as a development snapshot" in error for error in audit_site(site)))
 
     def test_rejects_directory_links_that_show_file_indexes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

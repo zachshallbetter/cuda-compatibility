@@ -33,6 +33,24 @@ flowchart LR
     Run --> Result[Review output and fallback limits]
 ```
 
+## Compatibility is a stack, not a compute-capability check
+
+A workload passes through several separate boundaries. Record and diagnose each one independently:
+
+| Layer | What must work | Example failure |
+|---|---|---|
+| OS/process ABI | Linux architecture, dynamic loader, Python/native extension ABI, shared libraries | Import or shared-library load failure |
+| Driver | Installed NVIDIA kernel driver and user-space Driver API | Device initialization or runtime/driver incompatibility |
+| CUDA runtime/API | Runtime ABI and the functions the application actually calls | Version query, missing symbol, or runtime initialization failure |
+| Compiler/device code | Compiler target, PTX ISA, assembler and driver JIT | Compiler target rejection, PTX JIT failure, or missing image |
+| GPU architecture | Required instructions, execution/memory semantics, and compute capability | Unsupported instruction or hardware feature |
+| Framework/vendor libraries | PyTorch operator kernels and library-selected algorithms | No kernel image, cuBLAS architecture mismatch, or no cuDNN engine |
+| Application workload | Operator combination, dtype, layout, streams, gradients, memory, correctness, and speed | A model fails or runs correctly but impractically slowly |
+
+The CUDA Toolkit, CUDA Runtime, CUDA Driver API, NVIDIA kernel driver, and framework wheel are related but distinct pieces. This project uses LLVM to compile selected kernels for the real `sm_52` target, the installed driver to load them, a process-local facade for one Runtime version query, and PyTorch dispatch/fallback routes for a small registered set. It does not supply a general CUDA 13 runtime, translate arbitrary binaries, or fix every library path.
+
+For a decision path, use the [public troubleshooting guide](../site/docs/diagnostics.html). For the exact tested cases, use the [operation support matrix](../site/docs/compatibility.html).
+
 ## 2. Check the machine and available targets
 
 ```sh

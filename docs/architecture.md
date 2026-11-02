@@ -58,3 +58,7 @@ The project code is dual-licensed MIT OR Apache-2.0. Do not include NVIDIA drive
 - Profile loading and auditing: [`profiles.py`](../src/cuda_legacy_compat/profiles.py).
 - Build and child-process launch: [`launch.py`](../src/cuda_legacy_compat/launch.py), especially `build_adapter` and `launch`.
 - Process-start hook and operator dispatch: [`sitecustomize.py`](../src/cuda_legacy_compat/compat/sitecustomize.py) and [`torch_adapter.py`](../src/cuda_legacy_compat/torch_adapter.py).
+
+## Compatibility boundaries
+
+A usable CUDA workload depends on more than GPU compute capability: host process ABI, driver, runtime/API, compiler and code image, framework kernels, vendor libraries, and workload semantics must all line up. See the [compatibility stack](../site/docs/architecture.html#the-complete-compatibility-stack) and [diagnostic guide](../site/docs/diagnostics.html).

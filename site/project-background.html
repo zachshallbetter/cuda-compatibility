@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1017">
+<meta name="description" content="Read the background behind CUDA Compatibility: project goals, practical use, the documented Maxwell test system, and its evidence boundaries.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Project background | CUDA Compatibility</title>
+<link rel="canonical" href="https://zachshallbetter.github.io/cuda-compatibility/project-background.html">
+<meta name="author" content="Zach Shallbetter">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Zach">
+<meta property="profile:last_name" content="Shallbetter">
+<meta property="profile:username" content="zachshallbetter">
+<meta property="og:title" content="Project background | CUDA Compatibility">
+<meta property="og:description" content="Read the background behind CUDA Compatibility: project goals, practical use, the documented Maxwell test system, and its evidence boundaries.">
+<meta property="og:url" content="https://zachshallbetter.github.io/cuda-compatibility/project-background.html">
+<meta property="og:site_name" content="CUDA Compatibility">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://zachshallbetter.github.io/cuda-compatibility/assets/social-card.png">
+<meta property="og:image:secure_url" content="https://zachshallbetter.github.io/cuda-compatibility/assets/social-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CUDA Compatibility, an independent project by Zach Shallbetter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Project background | CUDA Compatibility">
+<meta name="twitter:description" content="Read the background behind CUDA Compatibility: project goals, practical use, the documented Maxwell test system, and its evidence boundaries.">
+<meta name="twitter:image" content="https://zachshallbetter.github.io/cuda-compatibility/assets/social-card.png">
+<meta name="twitter:image:alt" content="CUDA Compatibility, an independent project by Zach Shallbetter">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"AboutPage","@id":"https://zachshallbetter.github.io/cuda-compatibility/project-background.html#aboutpage","url":"https://zachshallbetter.github.io/cuda-compatibility/project-background.html","name":"Project background | CUDA Compatibility","description":"Read the background behind CUDA Compatibility: project goals, practical use, the documented Maxwell test system, and its evidence boundaries.","inLanguage":"en-US","isPartOf":{"@id":"https://zachshallbetter.github.io/cuda-compatibility/#website"},"mainEntity":{"@id":"https://zachshallbetter.github.io/cuda-compatibility/#author"}},
+    {"@type":"Person","@id":"https://zachshallbetter.github.io/cuda-compatibility/#author","name":"Zach Shallbetter","url":"https://zachshallbetter.com/","description":"Zach Shallbetter is a systems engineer and independent researcher based in Spokane, Washington. His work spans applied AI, computer vision, embedded systems, and developer tooling. Through Snack Studio, he builds software that connects modern workflows with existing hardware, with an emphasis on compatibility, performance, and keeping useful systems operational.","jobTitle":"Systems Engineer and Independent Researcher","homeLocation":{"@type":"Place","name":"Spokane, Washington, United States"},"knowsAbout":["Applied AI","Computer vision","Embedded systems","Developer tooling","CUDA compatibility"],"sameAs":["https://zachshallbetter.com/","https://github.com/zachshallbetter","https://www.linkedin.com/in/zachshallbetter/"]}
+  ]
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="index.html#top" aria-label="CUDA Compatibility home"><img class="brand-mark" src="assets/compatibility-mark.svg" alt="" aria-hidden="true"><span>CUDA Compatibility</span></a>
+<nav aria-label="Main navigation"><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="hardware.html">Hardware</a><a href="get-started.html">Get started</a><a href="docs/releases.html">Releases</a><a href="docs/index.html">Docs</a></nav>
+<a class="top-link github-icon-link" href="https://github.com/zachshallbetter/cuda-compatibility" aria-label="Open the CUDA Compatibility source repository on GitHub" title="Source repository on GitHub" target="_blank" rel="noreferrer"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.5 3.3 1.78.1-.73.4-1.22.7-1.5-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.3-2.61 5.24-5.1 5.52.4.35.75 1.02.75 2.07v3.06c0 .3.2.64.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+</header>
+<main id="main" class="about-main">
+<section class="docs-hero" id="top"><p class="eyebrow">Project background · scope · reference system</p><h1>Project background</h1><p>Systems engineering, independent research, and practical compatibility work for keeping capable hardware useful.</p></section>
+<section class="about-bio" aria-labelledby="bio-heading"><div><p class="eyebrow">The person behind the project</p><h2 id="bio-heading">Modern software should meet real systems where they are.</h2></div><div class="about-copy"><p>Zach Shallbetter is a systems engineer and independent researcher based in Spokane, Washington. His work spans applied AI, computer vision, embedded systems, and developer tooling. Through Snack Studio, he builds software that connects modern workflows with existing hardware, with an emphasis on compatibility, performance, and keeping useful systems operational.</p><p>CUDA Compatibility grew from that practical interest: software requirements move forward, while useful hardware remains in service. The project investigates which modern PyTorch CUDA paths can be made to work on older NVIDIA GPUs, and documents the exact boundary between a verified path and an unsupported one.</p></div></section>
+<section class="about-grid" aria-label="Project purpose and working system">
+<article class="about-card"><p class="eyebrow">Why this tool exists</p><h2>Compatibility with evidence</h2><p>A version string cannot create missing GPU code or make an unsupported instruction run. This tool combines a process-local CUDA version facade, LLVM-generated Maxwell kernels, operator routing, and bounded software fallbacks. It keeps the actual device identity visible and reports unsupported cases clearly.</p><p><a href="docs/architecture.html">Read the architecture and boundaries →</a></p></article>
+<article class="about-card"><p class="eyebrow">How I use it</p><h2>Test real workloads on the cards I have</h2><p>I use the toolset to exercise the official PyTorch CUDA 13 build against Maxwell hardware: checking operator results against CPU references, probing stream and tensor-lifetime behavior, and validating a small training path. Each result is tied to a workload and test scope; it is not a claim of universal CUDA compatibility.</p><p><a href="docs/research.html">Review the test evidence →</a></p></article>
+<article class="about-card about-system"><p class="eyebrow">Documented reference system</p><h2>Linux x86_64 · NVIDIA Maxwell</h2><ul><li>Three GM200 GPUs, compute capability <code>sm_52</code></li><li>NVIDIA R580 driver</li><li>Python 3.10.12 and PyTorch 2.14.0 with CUDA 13.0</li><li>LLVM/Clang 23.1.4 and CUDA 12.4 development headers</li></ul><p>This is the project’s documented test configuration. Coverage differs by GPU and workload; the <a href="docs/compatibility.html">support matrix</a> identifies what has actually been exercised.</p></article>
+<article class="about-card about-links"><p class="eyebrow">Find me and my work</p><h2>Elsewhere on the web</h2><a href="https://zachshallbetter.com/" target="_blank" rel="me noreferrer">Personal website <span aria-hidden="true">↗</span></a><a href="https://github.com/zachshallbetter" target="_blank" rel="me noreferrer">GitHub profile <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/zachshallbetter/" target="_blank" rel="me noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a></article>
+</section>
+<section class="about-sources"><h2>Claims, scope, and project records</h2><p>The biography above is first-party information supplied by Zach. Project implementation and test statements link to the project’s architecture, research, and compatibility records. Those records distinguish documented, implemented, tested, and independently validated claims; CUDA Compatibility is an independent project and is not affiliated with NVIDIA.</p><p><a href="https://github.com/zachshallbetter/cuda-compatibility" target="_blank" rel="noreferrer">Inspect the public source repository ↗</a></p></section>
+</main>
+<footer class="footer"><span>Independent research · Evidence first · Hardware identity stays real</span><a href="docs/privacy.html">Privacy &amp; analytics</a></footer>
+<script src="analytics.js" defer></script>
+</body>
+</html>

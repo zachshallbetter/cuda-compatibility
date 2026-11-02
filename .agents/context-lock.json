@@ -5,12 +5,12 @@
   "validityBasis": "aggregate-source-digest",
   "selectedPaths": [],
   "sourceSelection": {
-    "includedCount": 165,
-    "includedBytes": 1020961,
+    "includedCount": 174,
+    "includedBytes": 1161540,
     "excludedCounts": {
       "excluded-directory": 1,
       "excluded-path": 1,
-      "extension": 23
+      "extension": 24
     }
   },
   "repositoryState": {
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "4570360804d1d6f010dda4c6a90215c6932daf5b",
-        "branch": "codex/site-docs-pages-hardening",
+        "commit": "5ef49e1329ecfd6f5e998b379065e15d957cf0f8",
+        "branch": "site-content-live",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "7c7ef6b1b19ccac7c799327ac81213020331b4daf59b95269d384c5d5263a142",
+  "aggregateSourceDigest": "9f137f1c81a0ca6fbbec5a444ab6bd44b8450d0de5c5b8f266d290e39e9395b2",
   "sources": [
     {
       "path": ".agents/rules/ci.md",
@@ -239,6 +239,11 @@
       "sha256": "182e41c8930f44191e83577b7cae3aaa0924a63939b9eea51984b832b86f4b18"
     },
     {
+      "path": "CHANGELOG.md",
+      "bytes": 1418,
+      "sha256": "ab071cac6af5f535769f2c4f3aaca596161320d62f53a7e20c53e55f7f72a3f1"
+    },
+    {
       "path": "CONTEXT_SOURCES.json",
       "bytes": 1233,
       "sha256": "81b3395d7d79202ba9eb3b523514a523003a9152469ef5c04505dd269ba6da42"
@@ -265,13 +270,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 9113,
-      "sha256": "200b40ba99c143b0ba9edea2ee3b102d835b7bf7243d3a0ad59eb4746d07a35c"
+      "bytes": 9151,
+      "sha256": "ed21d4ccef2cdc3fee1bc163c5ac8154e42fb1914e6fb262699238437d185c68"
     },
     {
       "path": "VERSION",
       "bytes": 6,
       "sha256": "97a5d6e540a6120d09c39ddb667e0e8e2bac7fcc2ffef813b82e08fd60365bce"
+    },
+    {
+      "path": "VERSIONING.md",
+      "bytes": 2195,
+      "sha256": "83f13a62d2575a847cb88efbc296a2e2e252528d8c40724f3122ccc9db16868b"
     },
     {
       "path": "bindings/PROJECT_BINDINGS.yaml",
@@ -325,8 +335,8 @@
     },
     {
       "path": "docs/DPP_IMPLEMENTATION.md",
-      "bytes": 25850,
-      "sha256": "9dc9d711b93ddcf06cd2441028d1216847f704522fd1728d3e28fbe08c6275c5"
+      "bytes": 29127,
+      "sha256": "6fff916df6634339e5b22674d948725b8fc0f05c925636b495996301a5cc0fc7"
     },
     {
       "path": "docs/EVIDENCE_METHOD.md",
@@ -405,13 +415,13 @@
     },
     {
       "path": "docs/WORK_ITEMS.md",
-      "bytes": 94537,
-      "sha256": "76fbb55fa2d0d9d264a51188bd418f6817fb37e5dac8d34e92bef362b3608eb5"
+      "bytes": 131074,
+      "sha256": "1b0212f52a1d490d02173ab95cf6cb7fe47d330b4f87125bf0228366c3f591ce"
     },
     {
       "path": "docs/architecture.md",
-      "bytes": 6166,
-      "sha256": "290c451fac47d5048f588cce75bdb9b2563143c0f29f9078e84529e26bcfe994"
+      "bytes": 6556,
+      "sha256": "d36e55046a299a42550b90bf9ae1cfa572b8fb3a0e530b9c974a7306bad6dfa2"
     },
     {
       "path": "docs/architecture/investigation-toolchain.md",
@@ -490,8 +500,8 @@
     },
     {
       "path": "docs/user-guide.md",
-      "bytes": 10257,
-      "sha256": "f54f88521c900ccb608cd147ccaf5bc89a4907eecd988da5760d84cca59b2853"
+      "bytes": 12168,
+      "sha256": "dd5818c9a357edf1b0c6e3c1735e6e0fc5e6eb64974c1a222d38331b3b01ecec"
     },
     {
       "path": "experiments/llvm-nvptx/run_vector_add.sh",
@@ -675,8 +685,8 @@
     },
     {
       "path": "scripts/site_checks.py",
-      "bytes": 17230,
-      "sha256": "5c7df862643cb7560d0690912d8b4acd2538efb9ba3ca549d583f30ee83886b1"
+      "bytes": 27329,
+      "sha256": "2e9b51456b2ae85f328961ac4b0e003ea3f5b1a058438e4609ca8e98f54c446f"
     },
     {
       "path": "scripts/upgrade-project.py",
@@ -710,63 +720,98 @@
     },
     {
       "path": "site/analytics.js",
-      "bytes": 6290,
-      "sha256": "61b89f0534921e8bd1419e115b61737a5a50e1cb65e7af4bbdd49dc1d64dc3f6"
+      "bytes": 4041,
+      "sha256": "51ddaf5676e7c0dbb0c8aa3ce1364883848ee3d81df1ce644bc89df506b87166"
     },
     {
       "path": "site/docs/architecture.html",
-      "bytes": 10310,
-      "sha256": "4620de141facc5b6195bece38c65f9afad9964c745e44a82674f5fe84a8ce464"
+      "bytes": 13596,
+      "sha256": "0179fc643da6d4e4272a859bba7d5055121d9bbb4e646033a2849725103ec03c"
     },
     {
       "path": "site/docs/cli.html",
-      "bytes": 8937,
-      "sha256": "65e03dc4a0e53d60a81cee738b2c07b0cc620c1a583fd33c2d235081b9887d01"
+      "bytes": 9523,
+      "sha256": "f984fb2d5eb7b95d4ccf9696c4be79af6431089fc047feda466f4b38edd76b80"
     },
     {
       "path": "site/docs/compatibility.html",
-      "bytes": 11188,
-      "sha256": "4e4d2b283235d9a367809501beb84e030634cf83a9ead42b8372691309d2b23b"
+      "bytes": 11774,
+      "sha256": "aa683104fa916c44938e64c01493f673e5dfd3e5f1f0b71f0f4f506968ffcd4a"
+    },
+    {
+      "path": "site/docs/diagnostics.html",
+      "bytes": 12274,
+      "sha256": "4c781668ac246b0df1a69af56005e07ac25d78e1237543a8984cbd6e958e846b"
     },
     {
       "path": "site/docs/discovery.html",
-      "bytes": 12110,
-      "sha256": "81ec9d887481893dad92293a11c69d8be9ff16be650de85b516e42d46a2baa08"
+      "bytes": 12864,
+      "sha256": "965a5d4184349c34cef259c6df70e04e902dbfc7671829edd577a7f0d973f8af"
     },
     {
       "path": "site/docs/getting-started.html",
-      "bytes": 8999,
-      "sha256": "b6a9cafc8d969850b15b877c78d7f83dea48926370829b6b1a908c8ed7578944"
+      "bytes": 9585,
+      "sha256": "20f7b88179ba39c259e9a0dc3aede70148510ebe16498c6a985df8e218887aee"
     },
     {
       "path": "site/docs/index.html",
-      "bytes": 9374,
-      "sha256": "df228d5809a876a1e3f83c4c54dc5b71e6c21d9d488c59a1045545d66ec375ee"
+      "bytes": 12550,
+      "sha256": "da8ed0fab6e45b3cb7c140ff954189bbe5927999d4d498c87af310a0babfaf30"
     },
     {
       "path": "site/docs/privacy.html",
-      "bytes": 14010,
-      "sha256": "d286c9bd8a30e61f4f7fb9db046f238a67ecf80a8e23b9645bca8fdea6a84976"
+      "bytes": 13478,
+      "sha256": "4a58c5c2cd86846611aa796137795173ffedd81147db201e54921fe6f6583621"
+    },
+    {
+      "path": "site/docs/releases.html",
+      "bytes": 10143,
+      "sha256": "e1ac4a853e07d0b6de6b982154c327beaed4fe33a7a22fdf480e4992a028fc8b"
     },
     {
       "path": "site/docs/research.html",
-      "bytes": 10817,
-      "sha256": "5bded3ac5615263d6d15ae5147a2c81b344a94be51f54d50113695ba7c58f649"
+      "bytes": 11516,
+      "sha256": "7558d85ab8021c7509b61df3997a590f423fa61f4e3c86f7c7c6795243b432a0"
+    },
+    {
+      "path": "site/features.html",
+      "bytes": 7707,
+      "sha256": "f8d2708417326893ec56fa4c1dd820c68491e4c9287abfd488315e4ed53d700a"
+    },
+    {
+      "path": "site/get-started.html",
+      "bytes": 7599,
+      "sha256": "c650e08a0701d5f2d397bb1022968d7fc18e4f4a1097094705e7acdf2bc1870a"
     },
     {
       "path": "site/gpu-catalog.html",
-      "bytes": 16763,
-      "sha256": "33711f6ff970e9167b32471fcb2f147b509e2474d033b2c36e3c081effc33668"
+      "bytes": 17253,
+      "sha256": "8991f483f6d0d5e81d18c7d464de81d08e0c13fc10b01188e203c051565fb2aa"
+    },
+    {
+      "path": "site/hardware.html",
+      "bytes": 7114,
+      "sha256": "05c29d83936b6aa2e4b19da4d118d9e15802e89768021005c4920da5a1b113f9"
+    },
+    {
+      "path": "site/how-it-works.html",
+      "bytes": 7849,
+      "sha256": "2ea7b5bd8b98744554c3c3b637a7b4d2fb4e3fb02dee56802ee547908151365e"
     },
     {
       "path": "site/index.html",
-      "bytes": 27159,
-      "sha256": "8e6e3e8c518b6071939ee3e5f3605666c52c105b41646fb0fc71e55ae3f4da4f"
+      "bytes": 27857,
+      "sha256": "54254d3ab20683292cf4f7326fa64bd32282c89b6d8f75f2df842c72cfbe37e6"
     },
     {
       "path": "site/llms.txt",
-      "bytes": 2472,
-      "sha256": "0863c4e094786a37abbd9da041563c7189cc8d5db3b97d4cda4e7641275d8f01"
+      "bytes": 3757,
+      "sha256": "e0ae37d600bb85c9f0d0a7a5f803e385ea622281c07a8df94a7205b04db4107d"
+    },
+    {
+      "path": "site/project-background.html",
+      "bytes": 9883,
+      "sha256": "feb419b343dccf6bfce06b1cc5c3d8d0f87a412f4094f3d5cbf434d9ef139cd2"
     },
     {
       "path": "site/robots.txt",
@@ -775,8 +820,8 @@
     },
     {
       "path": "site/styles.css",
-      "bytes": 31169,
-      "sha256": "949c8a1fea65157d0f203da8981aa47ad990731caf5fbb7a0795bb20f506eb13"
+      "bytes": 36879,
+      "sha256": "10f1642fa745ee903d52a2763d3a174cb20525fcfc5da13c98f8d9ca60b9a884"
     },
     {
       "path": "src/cuda_legacy_compat/__init__.py",
@@ -850,8 +895,8 @@
     },
     {
       "path": "tests/test_site_checks.py",
-      "bytes": 8959,
-      "sha256": "c0b162b9f870f3fe9fd9c2acc45aa1a20d70c9fb13ce6855a2411a1046f6b36c"
+      "bytes": 16029,
+      "sha256": "5e8c68a08ca77d7d327053a0f7de84f618313030412140c9d8cb723817031c47"
     }
   ]
 }
