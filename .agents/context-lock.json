@@ -5,12 +5,12 @@
   "validityBasis": "aggregate-source-digest",
   "selectedPaths": [],
   "sourceSelection": {
-    "includedCount": 165,
-    "includedBytes": 1020961,
+    "includedCount": 208,
+    "includedBytes": 1966678,
     "excludedCounts": {
       "excluded-directory": 1,
       "excluded-path": 1,
-      "extension": 23
+      "extension": 35
     }
   },
   "repositoryState": {
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "4570360804d1d6f010dda4c6a90215c6932daf5b",
-        "branch": "codex/site-docs-pages-hardening",
+        "commit": "850ccad2328512c390b52377835c13fabc885fcb",
+        "branch": "main",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "7c7ef6b1b19ccac7c799327ac81213020331b4daf59b95269d384c5d5263a142",
+  "aggregateSourceDigest": "61a69bf0a3a49de0ad568c8e1030e68c8cc5b44fcbece9edce35406f5d9e1d01",
   "sources": [
     {
       "path": ".agents/rules/ci.md",
@@ -234,6 +234,11 @@
       "sha256": "f96fc7ac7a9bf9b91715d9bfa533544e867d51118f11eeb7ca4f28832e91c859"
     },
     {
+      "path": ".zenodo.json",
+      "bytes": 703,
+      "sha256": "0844e1377b5aba4f42c8bb0f4c5c1e6b4dcf06d6cf76562713831c03516ef2e5"
+    },
+    {
       "path": "AGENTS.md",
       "bytes": 12912,
       "sha256": "182e41c8930f44191e83577b7cae3aaa0924a63939b9eea51984b832b86f4b18"
@@ -265,8 +270,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9113,
-      "sha256": "200b40ba99c143b0ba9edea2ee3b102d835b7bf7243d3a0ad59eb4746d07a35c"
+      "bytes": 9506,
+      "sha256": "72cd51918cfb7da13c4ccbfa31802dd5fafb3b8953c1c8b2512306a336778bad"
     },
     {
       "path": "VERSION",
@@ -287,6 +292,26 @@
       "path": "contracts/acp-protected-effects.yaml",
       "bytes": 4146,
       "sha256": "6fd132dc67c4213fecb65461f0ee70987cfe41b765a55ab89c11d3f1a8a1a7dd"
+    },
+    {
+      "path": "contracts/site/site-consent-choice.icp.json",
+      "bytes": 1916,
+      "sha256": "2da5979bb4fb63dff049911b1c213427de8c54d7b5a625cef706300ddf94faa2"
+    },
+    {
+      "path": "contracts/site/site-copy-command.icp.json",
+      "bytes": 1509,
+      "sha256": "d62d34bfb310500184457284b22f45759555288b9b44dbdb0f1465cb62c52f99"
+    },
+    {
+      "path": "contracts/site/site-launch-handoff.icp.json",
+      "bytes": 1470,
+      "sha256": "147bbda09972babb3556e0267cfa3805192e19971ed7caf5fad7f0cb0f0d8c97"
+    },
+    {
+      "path": "contracts/site/site-report-handoff.icp.json",
+      "bytes": 1976,
+      "sha256": "74ef5fcb5e57615a3b5c05816e2f3c02960d64c1e86dcff1f6d5a1adffd472e7"
     },
     {
       "path": "docs/ACP_INTEGRATION.md",
@@ -387,6 +412,11 @@
       "path": "docs/RECOVERY.md",
       "bytes": 1459,
       "sha256": "e7f5050305195cb1b95a89dfd13402e229f6ecd76c2f9977dcf6406ab7bfd5d1"
+    },
+    {
+      "path": "docs/SITE_PROTOCOL_ALIGNMENT.md",
+      "bytes": 13350,
+      "sha256": "5d2ea72a884578db8f14976a278c3d3f53404e1e2663282eb60e0ab0a4a9ee8a"
     },
     {
       "path": "docs/SKILLS_INDEX.md",
@@ -620,8 +650,8 @@
     },
     {
       "path": "schemas/semantic-surface.schema.json",
-      "bytes": 1010,
-      "sha256": "460473f332f3b6f9eab8efad14a7c6f73d2a4dec4a0f9660138bcb6ed101cefd"
+      "bytes": 2370,
+      "sha256": "f35e262aa6a73ff7685ebd773c386b091d74cb01810f44057bd33d32323a7cc7"
     },
     {
       "path": "schemas/work-disposition.schema.json",
@@ -639,9 +669,29 @@
       "sha256": "6fca8c5738deb7864a77838d95214cf388a6b80dcfac97fe9446eb0aa83176dd"
     },
     {
+      "path": "scripts/build_site.py",
+      "bytes": 28673,
+      "sha256": "95ae1995be56ebd7f4bb98659fd96e289a72a17f2f8690d59c07c5076ff66b26"
+    },
+    {
+      "path": "scripts/build_site_surfaces.py",
+      "bytes": 7479,
+      "sha256": "415060ed39869b9bc03913467e7abab229bb2d9a3aea7728ed2d34d2a087c6ee"
+    },
+    {
       "path": "scripts/check-protocol-integrity.py",
       "bytes": 6917,
       "sha256": "fdac207980574121a5a7be9316c6cbb436c9f32c521c2d6100d14ce16733f96d"
+    },
+    {
+      "path": "scripts/check_site_canon.py",
+      "bytes": 6977,
+      "sha256": "2595f5ab0081800b57f0b02545814496b092918409448c66bffa0c964bdc15fc"
+    },
+    {
+      "path": "scripts/check_site_prose.py",
+      "bytes": 3626,
+      "sha256": "2f2eab123ef30cc5006a8fcfcd731f3c9f9909c94c2f438cca1decbd4b8ebd91"
     },
     {
       "path": "scripts/esp-instance.py",
@@ -672,6 +722,11 @@
       "path": "scripts/reconcile-project.py",
       "bytes": 11596,
       "sha256": "a9d4002736f1fef51ba2c124f4abb2414e67fd131016b42604bd57c633facedd"
+    },
+    {
+      "path": "scripts/render_site_assets.py",
+      "bytes": 4784,
+      "sha256": "6242f142f830e64929d51e4aae5d38bf643e5ccb2eec53a2e0189675cf9102af"
     },
     {
       "path": "scripts/site_checks.py",
@@ -709,64 +764,154 @@
       "sha256": "3de4a4152442b5bb34fbbfd94ee6fdad6839fda8f80a41bbfb7f6647c6897797"
     },
     {
+      "path": "site-src/pages.json",
+      "bytes": 8697,
+      "sha256": "a78473fbaccadcf21b2c55d291b7f5cdc331a388510b73411355778005a243b7"
+    },
+    {
+      "path": "site-src/pages/docs/architecture.html",
+      "bytes": 7799,
+      "sha256": "03e15da6f14b7d20e581b4fcc0af7e4ee721044aad49ae2044948687f5da7abc"
+    },
+    {
+      "path": "site-src/pages/docs/cli.html",
+      "bytes": 5521,
+      "sha256": "2600270a03e3f9b9f1897605d29bc46015689862fc6c8d7c0a54dfa302918eaa"
+    },
+    {
+      "path": "site-src/pages/docs/compatibility.html",
+      "bytes": 9221,
+      "sha256": "8133d945ae297641df746f63a5909a61d2cbfead547cfa28b58431db72290bdd"
+    },
+    {
+      "path": "site-src/pages/docs/discovery.html",
+      "bytes": 9506,
+      "sha256": "8cad0d7f707be1e7295a84510a86b66f24d21936624562680bd28667666f903a"
+    },
+    {
+      "path": "site-src/pages/docs/getting-started.html",
+      "bytes": 6214,
+      "sha256": "a9212cadbe31f05b3686f90a843bb4a48eccd33765a556e8c41a8ca26cf49fe6"
+    },
+    {
+      "path": "site-src/pages/docs/index.html",
+      "bytes": 7198,
+      "sha256": "2e7bda9010fa483917f2a093c3cbc722011d3c76baacc4f0b8b63d314f12721a"
+    },
+    {
+      "path": "site-src/pages/docs/privacy.html",
+      "bytes": 11517,
+      "sha256": "ca04bba2717534fdee3e55c23d6ca98781a89017ca2dacdae87afeb3b5318757"
+    },
+    {
+      "path": "site-src/pages/docs/research.html",
+      "bytes": 15606,
+      "sha256": "8f5a647dd88cc92c8da37cf085ec6b5a30f211aa2112fc8f65fff0bbee5c99f5"
+    },
+    {
+      "path": "site-src/pages/gpu-catalog.html",
+      "bytes": 13826,
+      "sha256": "d5f0e6015bf10be1676f79223325e0d2c1561c20d8323d6bc019e26017fb26fb"
+    },
+    {
+      "path": "site-src/pages/index.html",
+      "bytes": 26244,
+      "sha256": "e3601794efc5d0b1c7dd01081718dbdcfbb05d3b53917fe162926ce8bd97f80e"
+    },
+    {
+      "path": "site-src/site.js",
+      "bytes": 18348,
+      "sha256": "1fc2fcad6583de734c8530690e3ede3e4efe2acbaa56666d713da39f84eb61ab"
+    },
+    {
+      "path": "site-src/styles.css",
+      "bytes": 32824,
+      "sha256": "1276d2c569dabea973446f12e383ca688701144e6b063d4c841aeb14dfb25042"
+    },
+    {
       "path": "site/analytics.js",
-      "bytes": 6290,
-      "sha256": "61b89f0534921e8bd1419e115b61737a5a50e1cb65e7af4bbdd49dc1d64dc3f6"
+      "bytes": 6570,
+      "sha256": "1cffda1307d2c14a9418e39e01af9f163dde121779b351d97abcffb55462dd26"
+    },
+    {
+      "path": "site/assets/titan-edges.json",
+      "bytes": 324372,
+      "sha256": "2f21eaaf293929c93ae9045ad21f7adc11937c32b32e0786240b151b4222e2e3"
+    },
+    {
+      "path": "site/data/site-canon.json",
+      "bytes": 7204,
+      "sha256": "eafc52d7d88a4adbba3f4d0afd7175dbdf71c8d8a17b87badccbf0b539208d36"
     },
     {
       "path": "site/docs/architecture.html",
-      "bytes": 10310,
-      "sha256": "4620de141facc5b6195bece38c65f9afad9964c745e44a82674f5fe84a8ce464"
+      "bytes": 26311,
+      "sha256": "69377178cec5bb0efef87d0a0757855260244eae80a7759faac9e30236aa85b9"
     },
     {
       "path": "site/docs/cli.html",
-      "bytes": 8937,
-      "sha256": "65e03dc4a0e53d60a81cee738b2c07b0cc620c1a583fd33c2d235081b9887d01"
+      "bytes": 23147,
+      "sha256": "88dc5f6888524b89ff082d31618760afbdfb6b9ef354eafc68d9054304c47a62"
     },
     {
       "path": "site/docs/compatibility.html",
-      "bytes": 11188,
-      "sha256": "4e4d2b283235d9a367809501beb84e030634cf83a9ead42b8372691309d2b23b"
+      "bytes": 29322,
+      "sha256": "3573a23ee9569da096ab6c1a268d8b987cdd5f8448b828a839da0e925af52a30"
     },
     {
       "path": "site/docs/discovery.html",
-      "bytes": 12110,
-      "sha256": "81ec9d887481893dad92293a11c69d8be9ff16be650de85b516e42d46a2baa08"
+      "bytes": 28553,
+      "sha256": "6a1a9880a44e9a55ab08e1087b776b0aa8816227bd320e92663e306e81069479"
     },
     {
       "path": "site/docs/getting-started.html",
-      "bytes": 8999,
-      "sha256": "b6a9cafc8d969850b15b877c78d7f83dea48926370829b6b1a908c8ed7578944"
+      "bytes": 23970,
+      "sha256": "3a88e54cb482d112ca8750a1c2fcc6a6d35404bf17036c8f945ac182a9d212bd"
     },
     {
       "path": "site/docs/index.html",
-      "bytes": 9374,
-      "sha256": "df228d5809a876a1e3f83c4c54dc5b71e6c21d9d488c59a1045545d66ec375ee"
+      "bytes": 24719,
+      "sha256": "0d7d7ab584eb7d93fc17cb2cecd347824143a59a4ad1cfca93235b9b4ec3e698"
     },
     {
       "path": "site/docs/privacy.html",
-      "bytes": 14010,
-      "sha256": "d286c9bd8a30e61f4f7fb9db046f238a67ecf80a8e23b9645bca8fdea6a84976"
+      "bytes": 29935,
+      "sha256": "71489037997c3af53cede362ea260833c1b7947e55df141131673bc4d83141c3"
     },
     {
       "path": "site/docs/research.html",
-      "bytes": 10817,
-      "sha256": "5bded3ac5615263d6d15ae5147a2c81b344a94be51f54d50113695ba7c58f649"
+      "bytes": 42386,
+      "sha256": "0f6f7d88653a4455ace05861f8d8e92b126e3dee4bf6bd05bcb7064de34e8623"
+    },
+    {
+      "path": "site/fonts/README.md",
+      "bytes": 542,
+      "sha256": "f17f3258c364e831b36461e3f3570b4da7411af3fc8339a1d23d288f89011c94"
     },
     {
       "path": "site/gpu-catalog.html",
-      "bytes": 16763,
-      "sha256": "33711f6ff970e9167b32471fcb2f147b509e2474d033b2c36e3c081effc33668"
+      "bytes": 35635,
+      "sha256": "31b15155454b00d53be2b665f7aba0efa9cb9a98b6f93bbc3a3d8ce0d759bf01"
     },
     {
       "path": "site/index.html",
-      "bytes": 27159,
-      "sha256": "8e6e3e8c518b6071939ee3e5f3605666c52c105b41646fb0fc71e55ae3f4da4f"
+      "bytes": 54093,
+      "sha256": "c9546d7c330fccf94240df7a3b9affa8213e0189729570cb71b7d72375622704"
+    },
+    {
+      "path": "site/llms-full.txt",
+      "bytes": 64927,
+      "sha256": "ba12d97b1a2718ecb346ba1206e5f93777d5c4843067b1b16ff43f2b35b3eb25"
     },
     {
       "path": "site/llms.txt",
-      "bytes": 2472,
-      "sha256": "0863c4e094786a37abbd9da041563c7189cc8d5db3b97d4cda4e7641275d8f01"
+      "bytes": 4082,
+      "sha256": "b434fcefc7a592f362180c4caf959129784d5680484d8ba2212c200d12ade813"
+    },
+    {
+      "path": "site/recipients.json",
+      "bytes": 398,
+      "sha256": "f6e3a15bc4ccd8d04ab05a7ad4831865627230265c346ece0d95894eb7257af1"
     },
     {
       "path": "site/robots.txt",
@@ -774,9 +919,69 @@
       "sha256": "39e3417d5e077c3fff629d90fa394ca720d7623808104d0280eb41d90ce002af"
     },
     {
+      "path": "site/search.json",
+      "bytes": 30439,
+      "sha256": "1f44acc031e53e19c4f45d4110b66138c980a8188ca2a6e3ba40152524201932"
+    },
+    {
+      "path": "site/site.js",
+      "bytes": 18348,
+      "sha256": "1fc2fcad6583de734c8530690e3ede3e4efe2acbaa56666d713da39f84eb61ab"
+    },
+    {
       "path": "site/styles.css",
-      "bytes": 31169,
-      "sha256": "949c8a1fea65157d0f203da8981aa47ad990731caf5fbb7a0795bb20f506eb13"
+      "bytes": 32824,
+      "sha256": "1276d2c569dabea973446f12e383ca688701144e6b063d4c841aeb14dfb25042"
+    },
+    {
+      "path": "site/surfaces/docs--architecture.surface.json",
+      "bytes": 3049,
+      "sha256": "9458e8e0096c26c29b72d34e1c7c41213ab3caea255822ce903a8612438a1376"
+    },
+    {
+      "path": "site/surfaces/docs--cli.surface.json",
+      "bytes": 1436,
+      "sha256": "ce7059f6a42c0c57bbf00d4bf2a6dada7100bedf64b1564e275f8e3a2eb01229"
+    },
+    {
+      "path": "site/surfaces/docs--compatibility.surface.json",
+      "bytes": 7937,
+      "sha256": "ea67ee9f1d3246b4dd07a98e1846263c9653fcc287f443b14513520b33f42ec5"
+    },
+    {
+      "path": "site/surfaces/docs--discovery.surface.json",
+      "bytes": 3786,
+      "sha256": "8c84d1562770ad13921f73804dd22e0f4674b7b7c7a2b1be6474a53343ec9c18"
+    },
+    {
+      "path": "site/surfaces/docs--getting-started.surface.json",
+      "bytes": 1972,
+      "sha256": "6c342be5ffaaea1921844d8c727ecdb46fe40efb57ce587e5aed01ceed8ed90a"
+    },
+    {
+      "path": "site/surfaces/docs--index.surface.json",
+      "bytes": 1442,
+      "sha256": "70ea0507acc61745b99f68a7425c74a6b7570cb0effad21a4aad335b0a3200a9"
+    },
+    {
+      "path": "site/surfaces/docs--privacy.surface.json",
+      "bytes": 3960,
+      "sha256": "9d9b241c1c9da074e3707a64c8e42e96bc1e3b9b09a1ef92a2b5aa83ca968cb5"
+    },
+    {
+      "path": "site/surfaces/docs--research.surface.json",
+      "bytes": 10960,
+      "sha256": "da4de6ea70099c241aa2885dc27d67e5f7c38aa1468d6305411d5e33318e9fa5"
+    },
+    {
+      "path": "site/surfaces/gpu-catalog.surface.json",
+      "bytes": 3859,
+      "sha256": "e2647f0fb2757ef525edbcde7fcd4476c5b438c57b4409fbe424b0622e940930"
+    },
+    {
+      "path": "site/surfaces/index.surface.json",
+      "bytes": 15123,
+      "sha256": "53dae69aea555401c773a1767a2f2aa28244a7f19de99037762b4a259afdf05c"
     },
     {
       "path": "src/cuda_legacy_compat/__init__.py",
@@ -849,9 +1054,19 @@
       "sha256": "9a92fd997602430510315925d3037f3cd5cc39172c0671f6cbc6fbd4ade4bdfd"
     },
     {
+      "path": "tests/test_site_build.py",
+      "bytes": 3282,
+      "sha256": "7a7706f4421395d525380cd291ca0a40c668a278712921e417254047e395539f"
+    },
+    {
+      "path": "tests/test_site_canon.py",
+      "bytes": 3900,
+      "sha256": "7b1cb74ffb9fb2bae3ec546a71b69e2374a500218fe0cbe61d48c49f85796fe3"
+    },
+    {
       "path": "tests/test_site_checks.py",
-      "bytes": 8959,
-      "sha256": "c0b162b9f870f3fe9fd9c2acc45aa1a20d70c9fb13ce6855a2411a1046f6b36c"
+      "bytes": 9054,
+      "sha256": "6a0f10a843ca8463a11d0b9c6d9a86354bf3952e5ac1cb9a43d09aadd363ee3c"
     }
   ]
 }

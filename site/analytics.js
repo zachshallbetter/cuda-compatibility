@@ -21,11 +21,12 @@
 
   const privacyPath = location.pathname.includes("/docs/") ? "privacy.html" : "docs/privacy.html";
   const banner = document.createElement("aside");
-  banner.className = "analytics-banner";
+  banner.className = "consent-band";
   banner.hidden = true;
   banner.setAttribute("role", "region");
   banner.setAttribute("aria-labelledby", "analytics-banner-title");
-  banner.innerHTML = `<div><strong id="analytics-banner-title">Optional site analytics</strong><p>Allow Google Analytics to measure page visits and clicks on key project links. No analytics tag loads unless you accept. You can change this choice from the privacy page.</p></div><div class="analytics-actions"><button type="button" data-analytics-choice="accept">Allow analytics</button><button type="button" data-analytics-choice="reject">Reject</button><a href="${privacyPath}">Details</a></div>`;
+  banner.dataset.contract = "icp:cuda-compatibility/site/consent-choice";
+  banner.innerHTML = `<p class="sheet">Optional analytics</p><h2 id="analytics-banner-title">Allow a page-view count?</h2><p>After opt-in the site sends a page view and a short list of link clicks to Google Analytics 4. No form values, free text, or full destination URLs. Nothing loads until you allow it; you can withdraw on the privacy sheet.</p><div class="consent-actions"><button type="button" class="choice primary" data-analytics-choice="accept">Allow</button><button type="button" class="choice" data-analytics-choice="reject">Do not allow</button><a href="${privacyPath}">What exactly is measured</a></div>`;
   document.body.append(banner);
 
   const settings = document.querySelectorAll("[data-analytics-settings]");
@@ -92,6 +93,7 @@
       return;
     }
     banner.hidden = true;
+    document.dispatchEvent(new CustomEvent("analytics-consent", { detail: { choice } }));
     if (choice === "accepted") loadAnalytics();
     else if (initialized) {
       window.gtag("consent", "update", {

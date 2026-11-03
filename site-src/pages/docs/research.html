@@ -1,0 +1,82 @@
+<section class="band">
+<div class="wrap">
+<p class="sheet">Documentation, sheet 07 / 10</p>
+<h1 class="disp">Research and evidence</h1>
+<p class="lede">This sheet reports implementation and test evidence with its limits. It does not claim a CUDA 13 conformance certification, general PyTorch support, or real-world search visibility.</p>
+</div>
+</section>
+<!-- content -->
+<section id="repro" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">A</span><h2 class="h2">Reproduced on reference hardware</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft small measure">Every mark names the record that backs it. Marks are the weakest claim the record supports; a missing record is a missing mark, never a zero.</p>
+<div class="leg" aria-label="Mark legend"><span><i class="sw full" aria-hidden="true"></i>Reproduced<i class="rung">tested</i></span><span><i class="sw half" aria-hidden="true"></i>Observed, listed cases only<i class="rung">implemented</i></span><span><i class="sw x" aria-hidden="true"></i>Contradicted, observation kept<i class="rung">documented</i></span><span><i class="sw" aria-hidden="true"></i>Not established<i class="rung">documented or unknown</i></span></div>
+<div class="records">
+<div class="rec"><b>R1</b><span>A native CUDA 12.4 vector-add baseline passed on three GM200 Maxwell cards at compute capability 5.2.</span><state-mark state="available" label="Passed, 3 cards" ids="CLC-001-gm200-baseline"></state-mark></div>
+<div class="rec"><b>R2</b><span>LLVM/Clang 23.1.4 emitted PTX 8.4 targeting sm_52; the Driver API bridge loaded and launched the tested kernels.</span><state-mark state="available" label="Passed" ids="CLC-004-llvm-nvptx-sm52"></state-mark></div>
+<div class="rec"><b>R3</b><span>The process-local facade returned Runtime version 13000 while driver and device queries continued to report the installed NVIDIA stack.</span><state-mark state="available" label="Passed" ids="CLC-005-runtime-version-facade"></state-mark></div>
+<div class="rec"><b>R4</b><span>The official PyTorch 2.14 CUDA 13 wheel imported, initialized CUDA, enumerated the real devices, allocated tensors, and copied data to the GPU. Seen in a recorded run; not re-executed.</span><state-mark state="observed" label="Observed" ids="CLC-006-pytorch-cu130-maxwell"></state-mark></div>
+<div class="rec"><b>R5</b><span>On the same wheel, stock float32 <code>mm</code> failed in cuBLAS with <code>CUBLAS_STATUS_ARCH_MISMATCH</code> and stock ReLU reported no kernel image for sm_52. The stock path is contradicted on this hardware; the adapter exists because of these two records, and they reopen if a future wheel passes the same probes.</span><state-mark state="contradicted" label="Contradicted" ids="CLC-009-stock-mm-cublas-arch-mismatch,CLC-009-stock-relu-no-kernel-image" neg=""></state-mark></div>
+<div class="rec last"><b>R6</b><span>Selected native operators and a synthetic MLP passed the original three-card suite. New float16, strided matrix, cross-stream lifetime, and small SGD and autograd evidence passed on GPUs 1 and 2; GPU 0 remains untested in this increment because it is below the test free-memory floor.</span><state-mark state="experimental" label="Passed, GPUs 1 and 2" ids="CLC-009-pytorch-fp32-mlp-sm52,CLC-025-sm52-operator-training"></state-mark></div>
+</div>
+</section>
+
+<section id="method" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">B</span><h2 class="h2">Method and provenance</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft body measure">Correctness checks compare adapter outputs with CPU PyTorch references and exercise selected edge cases, stream ordering, bounds, and explicit unsupported errors. Test cases and commands are maintained in the source repository. A successful run proves only its named operation, arguments, GPU, driver, and software combination.</p>
+<div class="dim"><span>Records in the repository</span></div>
+<ul class="list flush">
+<li><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/docs/research/maxwell-baseline.md">Native Maxwell baseline and reproduction procedure</a></li>
+<li><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/docs/research/pytorch-cu130-maxwell.md">PyTorch CUDA 13 adapter experiments</a></li>
+<li><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/experiments/pytorch-cu130/library_path_probe.py">CUDA library path probe source</a></li>
+<li><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/docs/research/runtime-version-facade.md">Runtime-version facade experiment</a></li>
+<li><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/docs/compatibility-targets.md">Framework profiles and primary sources</a></li>
+</ul>
+</section>
+
+<section id="limits" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">C</span><h2 class="h2">Limits and open questions</h2><span class="plane" aria-hidden="true"></span><state-mark state="unverified" label="Not established" ids=""></state-mark></div>
+<ul class="list">
+<li>No general CUDA 13 runtime or API replacement or binary translator.</li>
+<li>Only one small first-order float32 linear → ReLU → sum workload with seven non-foreach SGD steps is verified on GPUs 1 and 2; arbitrary autograd graphs and optimizers remain unverified.</li>
+<li>CUDA Runtime, cuBLAS/cuBLASLt, NVRTC, cuDNN, NCCL, PyTorch CUDA, the Driver API, and R580 library paths were observed in a bounded process-map probe; broad symbol and API compatibility is not established.</li>
+<li>The seven-step diagnostic measured 2.360 ms median end-to-end latency on GPU 2 and 7.296 ms on GPU 1, with 67,180,032 bytes peak allocated on each; this tiny workload does not predict application performance.</li>
+<li>Candidate GPU models remain unverified unless specifically identified as reference hardware.</li>
+<li>GitHub Pages and the latest audited routes and assets are publicly reachable; crawler use, indexing, search visibility, social-card rendering, and AI retrieval remain unobserved.</li>
+</ul>
+</section>
+
+<section id="negative" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">D</span><h2 class="h2">Negative results, kept</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft body measure">A hypothesis that was held and disproven stays on the sheet. Each entry names the attempt, what happened, and the condition that would reopen it. These are the records most likely to be re-proposed later.</p>
+<div class="records"><div class="rec"><b>N1</b><span><strong>Clang for sm_52 without explicit host libstdc++ include paths.</strong> Compilation failed: <code>&lt;climits&gt;</code> not found inside the CUDA runtime wrapper. <span class="mute">Reopens when:</span> A reference host has a different C++ library layout, or the pinned LLVM build finds its headers itself.</span><state-mark state="contradicted" label="Kept" ids="CLC-004-llvm-host-cxx-headers" neg=""></state-mark></div><div class="rec"><b>N2</b><span><strong>Extract the LLVM release archive with default zstd settings.</strong> Zstandard rejected the frame: a 1 GiB window exceeds the 128 MiB default. <span class="mute">Reopens when:</span> A different release archive or decoder no longer needs the long-window option.</span><state-mark state="contradicted" label="Kept" ids="CLC-004-llvm-release-zstd-window" neg=""></state-mark></div><div class="rec"><b>N3</b><span><strong>Preload the facade under NVCC's default (static) runtime linkage.</strong> The probe kept reporting runtime version 12040; nothing to interpose. <span class="mute">Reopens when:</span> A statically linked target is chosen and a safe rebuild or instrumentation path exists.</span><state-mark state="contradicted" label="Kept" ids="CLC-005-runtime-static-link-interposition" neg=""></state-mark></div><div class="rec"><b>N4</b><span><strong>Mask the runtime version and run stock tensor addition on the CUDA 13 wheel.</strong> No kernel image for sm_52; version masking cannot supply a missing Maxwell kernel. <span class="mute">Reopens when:</span> A Maxwell-targeted kernel or software path for the operator is connected.</span><state-mark state="contradicted" label="Kept" ids="CLC-006-pytorch-cu130-sm52-kernel-image" neg=""></state-mark></div><div class="rec"><b>N5</b><span><strong>Stock float32 <code>torch.mm</code> on the official 2.14.0+cu130 wheel.</strong> Failed in cuBLAS with <code>CUBLAS_STATUS_ARCH_MISMATCH</code>. <span class="mute">Reopens when:</span> A future wheel or compatible cuBLAS runs the same probe on sm_52 without the adapter.</span><state-mark state="contradicted" label="Kept" ids="CLC-009-stock-mm-cublas-arch-mismatch" neg=""></state-mark></div><div class="rec"><b>N6</b><span><strong>Stock float32 <code>torch.relu</code> on the official wheel.</strong> No kernel image is available for execution on the device. <span class="mute">Reopens when:</span> A future wheel ships a ReLU kernel image executable on sm_52.</span><state-mark state="contradicted" label="Kept" ids="CLC-009-stock-relu-no-kernel-image" neg=""></state-mark></div></div>
+</section>
+
+<section id="hypotheses" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">E</span><h2 class="h2">Registered hypotheses</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft body measure">Registered in the <a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/docs/research/RESEARCH_PROGRAM.md">research program</a> before the work, each with the observation that would falsify it. None is graded on this sheet. Site-level predictions about this redesign are registered the same way in <a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/records/predictions.jsonl"><code>records/predictions.jsonl</code></a> (PRED-SITE-001 to 003).</p>
+<div class="records"><div class="rec"><b>H1</b><span>Selected CUDA 13-era PyTorch operations can execute correctly on GM200 without application source changes. <span class="mute">Fails if:</span> output mismatch, unreported fallback, or no device execution.</span><state-mark state="unverified" label="Open" ids=""></state-mark></div><div class="rec"><b>H2</b><span>A reusable Maxwell primitive library reduces per-application adapter work. <span class="mute">Fails if:</span> implementation stays framework-specific or correctness fails.</span><state-mark state="unverified" label="Open" ids=""></state-mark></div><div class="rec"><b>H3</b><span>Modern-facing library adapters can preserve bounded semantics using legacy implementations. <span class="mute">Fails if:</span> ABI, stream, precision, or resource contract mismatch.</span><state-mark state="unverified" label="Open" ids=""></state-mark></div><div class="rec"><b>H4</b><span>Preflight plus runtime evidence predicts support more reliably than toolkit-version gates. <span class="mute">Fails if:</span> a false supported status on a mandatory operation.</span><state-mark state="unverified" label="Open" ids=""></state-mark></div><div class="rec"><b>H5</b><span>Architecture-neutral operation contracts can be implemented on Pascal and beyond. <span class="mute">Fails if:</span> the semantic contract needs Maxwell-only assumptions.</span><state-mark state="unverified" label="Open" ids=""></state-mark></div><div class="rec"><b>H6</b><span>GPU-native paths offer a meaningful benefit over explicit CPU fallback. <span class="mute">Fails if:</span> transfer or dispatch cost dominates, or the workload objective fails.</span><state-mark state="unverified" label="Open" ids=""></state-mark></div></div>
+</section>
+
+<section id="presence" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">F</span><h2 class="h2">Digital presence and discovery evidence</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft body measure">The project records its public claims, source mappings, crawler surfaces, query-intent hypotheses, measurement definitions, and unresolved reach states in the <a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/docs/DPP_IMPLEMENTATION.md">Digital Presence implementation record</a>. The record applies DPP guidance but makes no DPP conformance or search visibility claim.</p>
+<div class="ev"><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/records/evidence.jsonl">CLC-026-final-live-publication-audit</a><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/records/evidence.jsonl">CLC-028-live-route-audit</a><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/records/evidence.jsonl">CLC-027-bing-sitemap-success</a><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/records/evidence.jsonl">CLC-027-google-url-inspection</a><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/records/evidence.jsonl">CLC-027-ga4-consented-event</a><a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/records/evidence.jsonl">CLC-027-live-consent-rejection</a></div>
+</section>
+
+<section id="claims" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">G</span><h2 class="h2">Claim status</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="claims">
+<div><state-mark state="available" label="Established" ids=""></state-mark><span>The source tree includes research logs and local verification records. The site is live. Bing verified ownership through meta-tag authentication; its sitemap reports Success with 10 URLs discovered.</span></div>
+<div><state-mark state="observed" label="Receipt only" ids=""></state-mark><span>The consent-gated GA4 tag is deployed; one explicitly accepted test visit produced <code>page_view</code>, <code>first_visit</code>, and <code>session_start</code> in Realtime, after which test consent was withdrawn. An event-receipt check, not an audience outcome. Google Search Console verified its property.</span></div>
+<div><state-mark state="unverified" label="Not claimed" ids=""></state-mark><span>A successful HTTP fetch or valid sitemap does not prove indexing or ranking. Google’s sitemap report still says “Couldn’t fetch,” and URL Inspection says the homepage is unknown to the index even though the live test says it is available and can be indexed. No indexing, citation, or external distribution outcome is claimed.</span></div>
+</div>
+</section>
+<div class="stack">
+<div class="dim"><span>General notes, all sheets</span></div>
+<ol class="gn">
+<li>Marks: filled is reproduced on the reference configuration; hatched is reproduced for the listed cases only; crossed is contradicted with the observation kept; outline is unverified or unknown. Every mark names its record.</li>
+<li>Unverified means no record exists and is not refutation. Unknown means the fact was not observable in the recorded environment.</li>
+<li>Commands are shown and copyable. Nothing runs from a sheet; selected is not executed.</li>
+<li>Yellow marks attention and is always bounded by an ink line. Blue marks a reproduced state. No meaning is carried by colour alone; each state has a mark shape and a text label.</li>
+</ol>
+</div>

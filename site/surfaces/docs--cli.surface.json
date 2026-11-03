@@ -1,0 +1,39 @@
+{
+  "access": "available",
+  "context": "public static site, no viewer identity, no access tiers",
+  "dependencies": [
+    "site/data/site-canon.json",
+    "records/evidence.jsonl",
+    "records/negative-results.jsonl",
+    "cuda-compatibility/site-surface-resolver@1"
+  ],
+  "explanation": "members are the canon entries in the listed sections, in canon order; eligibility is unknown for unverified and unknown states, never ineligible; nothing is excluded by access because the site has no access tiers; ordering follows the canon file; priority is not assigned by this resolver",
+  "fingerprint": "cac72df8fa37773b3ac810a4d6e6e88bfd03f1d41af4ca902ee8918fa646366d",
+  "format": "1",
+  "members": [],
+  "operations": [
+    {
+      "exposure": "available",
+      "id": "copy-command",
+      "note": "exposure only; permission, enablement, and outcome are declared in contracts/site/*.icp.json"
+    }
+  ],
+  "profile": "collection",
+  "purpose": "operate",
+  "rendererNeutral": true,
+  "resolutionId": "sss:cuda-compatibility/site/docs/cli",
+  "sourceState": "site/data/site-canon.json@sha256:eafc52d7d88a4adbba3f4d0afd7175dbdf71c8d8a17b87badccbf0b539208d36",
+  "subject": "commands",
+  "trace": {
+    "candidates": 0,
+    "excluded": [],
+    "grouping": "by canon section",
+    "included": [],
+    "inputs": [],
+    "ordering": "canon order",
+    "transformations": [
+      "eligibility from state",
+      "role from state"
+    ]
+  }
+}

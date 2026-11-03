@@ -1,0 +1,80 @@
+<section class="band">
+<div class="wrap">
+<p class="sheet">Documentation, sheet 05 / 10</p>
+<h1 class="disp">How the compatibility layer works</h1>
+<p class="lede">The adapter has four boundaries. Each keeps the actual GPU visible and routes only operations with an implementation.</p>
+</div>
+</section>
+<!-- content -->
+<section id="path" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">A</span><h2 class="h2">Compatibility path</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="grid-2 wide">
+<div role="group" aria-label="Compatibility path, one supported operation">
+<div class="dim"><span>One supported operation</span></div>
+<div></div>
+<div class="node"><span class="balloon" aria-hidden="true">1</span><strong class="strong-17">Application</strong><span class="mute">PyTorch 2.14, official CUDA 13 wheel, dynamically linked</span></div>
+<div class="arrow"><i aria-hidden="true"></i><span class="sheet">Selected operations</span></div>
+<div class="node"><span class="balloon" aria-hidden="true">2</span><strong class="strong-17">Interposition</strong><span class="mute">Preload answers <code>cudaRuntimeGetVersion</code> with 13000; everything else forwards</span></div>
+<div class="arrow"><i aria-hidden="true"></i><span class="sheet">Route by operator</span></div>
+<div class="tiles">
+<div class="receipt-box"><state-mark state="available" label="Native kernel" ids=""></state-mark><span class="mute">LLVM/Clang to PTX for sm_52, launched through the Driver API bridge on PyTorch’s current stream</span></div>
+<div class="receipt-box attention"><state-mark state="experimental" label="CPU fallback" ids=""></state-mark><span class="mute">PyTorch CPU implementation, differentiable transfers, 64 MiB in and out</span></div>
+</div>
+<div class="arrow"><i aria-hidden="true"></i><span class="sheet">Result returned</span></div>
+<div class="node"><span class="balloon" aria-hidden="true">4</span><strong class="strong-17">Real device stays visible</strong><span class="mute">Driver API version, device name, compute capability, and driver release all remain real</span></div>
+</div>
+<div class="stack">
+<div class="dim"><span>Driver API calls the bridge makes</span></div>
+<ul class="list flush">
+<li><code>cuCtxGetCurrent</code></li>
+<li><code>cuModuleLoad</code></li>
+<li><code>cuModuleGetFunction</code></li>
+<li><code>cuLaunchKernel</code></li>
+<li><code>cuMemcpyDtoH</code></li>
+</ul>
+<p class="mute small">The launcher interposes only <code>cudaRuntimeGetVersion</code>; other runtime calls are forwarded. Build outputs are temporary and removed when the child exits.</p>
+</div>
+</div>
+</section>
+
+<section id="bounds" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">B</span><h2 class="h2">Four boundaries</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="records">
+<article class="bound">
+<span class="balloon" aria-hidden="true">1</span>
+<div class="stack"><h3>Runtime version facade</h3><p class="soft body">The preload interposes only <code>cudaRuntimeGetVersion</code>. With the launcher’s opt-in setting, that call returns CUDA Runtime version integer 13000. Other runtime calls forward to the installed runtime. The CUDA Driver API version, physical device name, compute capability, and installed driver release remain real.</p><p class="mute small">This changes one compatibility check. It does not add CUDA 13 runtime APIs, newer instructions, or missing library kernels. Dynamically linked applications are required for this preload path.</p></div>
+</article>
+<article class="bound">
+<span class="balloon" aria-hidden="true">2</span>
+<div class="stack"><h3>Compiler and native kernels</h3><p class="soft body">The launcher invokes LLVM/Clang 23.1.4 to compile packaged CUDA source into PTX targeting sm_52. A small CUDA Driver API bridge loads the module once per CUDA context and launches selected kernels on PyTorch’s current stream. Build outputs are temporary and removed when the child exits.</p><p class="mute small">Native operator registrations cover selected addition, range creation, embedding, layer normalization, matrix multiplication, and ReLU cases. Each has explicit dtype, layout, size, and inference constraints on the <a href="@/docs/compatibility.html">support matrix</a>.</p></div>
+</article>
+<article class="bound">
+<span class="balloon" aria-hidden="true">3</span>
+<div class="stack"><h3>CPU fallback and training</h3><p class="soft body">For selected operations, PyTorch executes on CPU after a known compatibility failure or a direct fallback registration. Grad-enabled tensors use differentiable framework transfers, and the verified first-order backward path computes the small linear workload on CPU. A separate float32 in-place Maxwell add implements the tested SGD update.</p><p class="mute small">Fallback requires one CUDA device and the 64 MiB input and output limits. Mutating and alias-returning operations fail closed except the bounded float32 <code>add_</code> route. Training evidence is limited to a 2×2 linear → ReLU → sum model and seven SGD steps on GPUs 1 and 2; arbitrary backward graphs and optimizers remain unverified.</p></div>
+</article>
+<article class="bound last">
+<span class="balloon" aria-hidden="true">4</span>
+<div class="stack"><h3>CUDA API and library boundaries</h3><p class="soft body">On the official CUDA 13 wheel, stock matrix multiplication was observed to fail in cuBLAS initialization with <code>CUBLAS_STATUS_ARCH_MISMATCH</code>, while stock ReLU failed with a missing kernel image. A bounded process-map probe observed CUDA Runtime, cuBLAS/cuBLASLt, NVRTC, cuDNN, NCCL, PyTorch CUDA, and the R580 driver libraries in the wheel and system locations recorded in the <a href="@/docs/research.html">research log</a>.</p><p class="mute small">A mapped library does not establish that all its APIs are compatible; the project has no complete runtime symbol trace.</p></div>
+</article>
+</div>
+</section>
+
+<section id="outside" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">C</span><h2 class="h2">What remains outside the layer</h2><span class="plane" aria-hidden="true"></span><state-mark state="unverified" label="Not in scope" ids=""></state-mark></div>
+<ul class="list">
+<li>No system driver, kernel module, CUDA installation, or PyTorch wheel is replaced.</li>
+<li>No CUDA capability is spoofed; the actual compute capability remains visible.</li>
+<li>No general binary translator or machine-wide interceptor exists.</li>
+<li>Proprietary library paths are not broadly reimplemented; cuDNN and cuBLAS failures require operation-specific alternatives.</li>
+</ul>
+<p class="mute small">Implementation record: <a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/docs/architecture.md">architecture.md</a>, <a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/docs/research/runtime-version-facade.md">runtime facade experiment</a>.</p>
+</section>
+<div class="stack">
+<div class="dim"><span>General notes, all sheets</span></div>
+<ol class="gn">
+<li>Marks: filled is reproduced on the reference configuration; hatched is reproduced for the listed cases only; crossed is contradicted with the observation kept; outline is unverified or unknown. Every mark names its record.</li>
+<li>Unverified means no record exists and is not refutation. Unknown means the fact was not observable in the recorded environment.</li>
+<li>Commands are shown and copyable. Nothing runs from a sheet; selected is not executed.</li>
+<li>Yellow marks attention and is always bounded by an ink line. Blue marks a reproduced state. No meaning is carried by colour alone; each state has a mark shape and a text label.</li>
+</ol>
+</div>

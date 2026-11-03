@@ -2,24 +2,32 @@
 
 > CUDA Compatibility is an independent, experimental project for running selected PyTorch CUDA 13 operations on older NVIDIA GPUs. The current adapter is Linux x86_64-only and gated to visible `sm_52` GPUs. It preserves actual hardware identity and does not claim general CUDA 13 support.
 
-This is a convenience index for people and automated agents. It is not a standardized crawler directive and does not guarantee discovery, retrieval, citation, or model training.
+This is a convenience index for people and automated agents. It is not a standardized crawler directive and does not guarantee discovery, retrieval, citation, or model training. Every state on the site names the record that backs it; `site/data/site-canon.json` in the repository is the canonical state and `records/` holds the evidence.
 
-## Start here
-- [Project overview](https://zachshallbetter.github.io/cuda-compatibility/): purpose, current features, limitations, and installation path.
-- [Documentation index](https://zachshallbetter.github.io/cuda-compatibility/docs/): user guides and technical references.
-- [Getting started](https://zachshallbetter.github.io/cuda-compatibility/docs/getting-started.html): requirements, install, diagnose, and run.
-- [Compatibility matrix](https://zachshallbetter.github.io/cuda-compatibility/docs/compatibility.html): native kernels, CPU fallback routes, and supported cases.
-- [Architecture](https://zachshallbetter.github.io/cuda-compatibility/docs/architecture.html): version facade, compiler, driver bridge, and dispatch routing.
-- [CLI reference](https://zachshallbetter.github.io/cuda-compatibility/docs/cli.html): command syntax and exit codes.
-- [Research and evidence](https://zachshallbetter.github.io/cuda-compatibility/docs/research.html): scope, methods, reproducible records, and known gaps.
-- [Privacy and measurement](https://zachshallbetter.github.io/cuda-compatibility/docs/privacy.html): analytics scope, consent behavior, Google Search Console, and Bing Webmaster setup.
-- [Search and AI discovery](https://zachshallbetter.github.io/cuda-compatibility/docs/discovery.html): crawler access, sitemap and agent index, and the limits of current visibility evidence.
-- [Legacy GPU catalog](https://zachshallbetter.github.io/cuda-compatibility/gpu-catalog.html): NVIDIA compute-capability tiers and project hardware status.
+## Sheets
+- [CUDA Compatibility: newer CUDA, older GPUs](https://zachshallbetter.github.io/cuda-compatibility/): Open-source CUDA compatibility for older NVIDIA GPUs: use selected CUDA 13 PyTorch operations on Maxwell sm_52 with native kernels, CPU fallbacks, and explicit limits.
+- [CUDA Compatibility documentation](https://zachshallbetter.github.io/cuda-compatibility/docs/): Find practical setup instructions, GPU compatibility, architecture, CLI commands, privacy and search setup, and measured evidence for CUDA Compatibility.
+- [Install CUDA Compatibility for an older NVIDIA GPU](https://zachshallbetter.github.io/cuda-compatibility/docs/getting-started.html): Install CUDA Compatibility for PyTorch 2.14 CUDA 13 on Linux x86_64, check LLVM and toolkit prerequisites, and launch the opt-in Maxwell adapter.
+- [CUDA Compatibility support matrix](https://zachshallbetter.github.io/cuda-compatibility/docs/compatibility.html): Check verified PyTorch CUDA 13 operations on Maxwell sm_52 GPUs, including native kernels, CPU fallbacks, supported dtypes and layouts, and unsupported cases.
+- [How the CUDA compatibility layer works](https://zachshallbetter.github.io/cuda-compatibility/docs/architecture.html): See how CUDA Compatibility combines a process-local runtime-version facade, LLVM-generated Maxwell PTX kernels, PyTorch operator routing, and bounded CPU fallbacks.
+- [cuda-legacy command reference](https://zachshallbetter.github.io/cuda-compatibility/docs/cli.html): Learn the cuda-legacy command-line tool: environment checks, compatibility profiles, install and run options, output formats, exit codes, and troubleshooting.
+- [CUDA Compatibility research and evidence](https://zachshallbetter.github.io/cuda-compatibility/docs/research.html): Review PyTorch CUDA 13 on Maxwell experiments, reference hardware, correctness tests, measured limits, source links, and evidence boundaries.
+- [Legacy NVIDIA GPU compute capability guide](https://zachshallbetter.github.io/cuda-compatibility/gpu-catalog.html): Explore NVIDIA legacy CUDA compute-capability tiers, real GPU models, verified Maxwell cards, expected compatibility, and unverified project candidates.
+- [Search and AI discovery](https://zachshallbetter.github.io/cuda-compatibility/docs/discovery.html): How CUDA Compatibility docs, page metadata, sitemap, robots.txt, and agent index support discovery, and what Google and Bing metrics can currently confirm.
+- [Privacy, analytics, and search setup](https://zachshallbetter.github.io/cuda-compatibility/docs/privacy.html): Understand consent-gated GA4 analytics, privacy settings, Search Console verification, Bing Webmaster setup, sitemap submission, and what each metric shows.
 
 ## Project identity
 - Project repository: https://github.com/zachshallbetter/cuda-compatibility
 - Author: Zach Shallbetter (https://zachshallbetter.com/)
+- ORCID: https://orcid.org/0009-0009-9450-3429
+- Version: 0.6.0
 - Project is independent and not affiliated with NVIDIA.
 
+## Machine-readable, relative to this file
+- Full text of every sheet: llms-full.txt
+- Section search index: search.json
+- Revision feed: feed.xml
+- Sitemap: sitemap.xml
+
 ## Claim boundary
-A successful CUDA version query, import, or profile audit does not prove workload compatibility. Do not infer support for unlisted operators, APIs, libraries, data types, devices, training, or performance.
+A successful CUDA version query, import, or profile audit does not prove workload compatibility. Do not infer support for unlisted operators, APIs, libraries, data types, devices, training, or performance. Unverified means no record exists; it is not refutation.

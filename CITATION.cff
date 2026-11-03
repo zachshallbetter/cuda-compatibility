@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, cite it as below."
+title: "CUDA Compatibility"
+type: software
+version: "0.6.0"
+license: "MIT OR Apache-2.0"
+repository-code: "https://github.com/zachshallbetter/cuda-compatibility"
+url: "https://zachshallbetter.github.io/cuda-compatibility/"
+abstract: "An experimental compatibility layer for selected PyTorch CUDA 13 operations on older NVIDIA GPUs (Maxwell, compute capability 5.2), with actual device identity preserved."
+authors:
+  - family-names: Shallbetter
+    given-names: Zachary
+    orcid: "https://orcid.org/0009-0009-9450-3429"
+keywords:
+  - CUDA
+  - PyTorch
+  - Maxwell
+  - GPU compatibility

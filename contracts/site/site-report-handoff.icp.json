@@ -1,0 +1,57 @@
+{
+  "format": "1",
+  "contractId": "icp:cuda-compatibility/site/report-handoff",
+  "intent": "Visitor fills the proposed result-report form; the site validates it and hands off to a prefilled GitHub issue. The site itself creates nothing.",
+  "participants": [
+    "visitor",
+    "site page script",
+    "GitHub issues (external, under the visitor's own account)"
+  ],
+  "boundary": "Starts on first field input; ends at navigation to the prefilled issue URL or cancel. The external effect (creating the issue) is outside this contract and under GitHub's authority and the visitor's.",
+  "state": "declared",
+  "actions": {
+    "available": [
+      "edit-field",
+      "submit",
+      "cancel"
+    ],
+    "authorized": [
+      "edit-field",
+      "submit",
+      "cancel"
+    ],
+    "enabled": [
+      "edit-field",
+      "cancel"
+    ],
+    "exposed": [
+      "edit-field",
+      "submit",
+      "cancel"
+    ]
+  },
+  "checks": [
+    "GPU model has at least three characters",
+    "compute capability chosen",
+    "no model weights, secrets, or private input data in the free-text field (stated, not enforced)"
+  ],
+  "transition": "editing -> invalid_input | handed_off | cancelled",
+  "effect": {
+    "class": "handoff",
+    "target": "github.com/zachshallbetter/cuda-compatibility/issues/new?title=..."
+  },
+  "invariants": [
+    "Submit is enabled only after required fields validate; validation messages name the field and the fix",
+    "A report enters the project as a candidate observation, never as accepted evidence",
+    "Resubmitting the same form twice yields two identical prefilled URLs, no duplicate side effect on this site"
+  ],
+  "authorization": null,
+  "recovery": {
+    "plan": "invalid_input -> focus the first failing field with its message. handed_off and the visitor abandons the issue -> nothing to recover; the site holds no copy of the draft.",
+    "reversibleBeforeCommit": true
+  },
+  "receipt": null,
+  "closure": {
+    "status": "open"
+  }
+}

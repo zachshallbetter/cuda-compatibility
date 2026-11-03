@@ -1,0 +1,91 @@
+<section class="band">
+<div class="wrap">
+<p class="sheet">Documentation, sheet 04 / 10</p>
+<h1 class="disp">Support matrix</h1>
+<p class="lede">The current target is useful, bounded PyTorch CUDA 13 execution on Linux x86_64 with homogeneous visible <code>sm_52</code> GPUs. It is a set of tested paths, not blanket support for the wheel or all CUDA 13 applications.</p>
+<div class="legend" aria-label="Status legend"><span><i class="sw full" aria-hidden="true"></i>Native or verified</span><span><i class="sw half" aria-hidden="true"></i>Experimental or bounded</span><span><i class="sw x" aria-hidden="true"></i>Contradicted, observation kept</span><span><i class="sw" aria-hidden="true"></i>Not supported or not verified</span></div>
+</div>
+</section>
+<!-- content -->
+<section id="native" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">A</span><h2 class="h2">Native GPU implementations</h2><span class="plane" aria-hidden="true"></span><state-mark state="available" label="sm_52 kernel" ids=""></state-mark></div>
+<p class="soft body measure">These registered operations run through LLVM-generated PTX targeting the real Maxwell device and the CUDA Driver API bridge.</p>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">No.</th><th scope="col">Operation</th><th scope="col">Supported case</th></tr></thead>
+<tbody>
+<tr><td class="n">01</td><td class="op">Tensor addition</td><td>Same-device, same-shape contiguous float32 (up to 1,048,576 values) or int32 (up to 2,147,483,647 elements), with <code>alpha=1</code>.</td></tr>
+<tr><td class="n">02</td><td class="op">Float16 tensor addition</td><td>Same-device, same-shape contiguous float16 up to 1,048,576 values, with <code>alpha=1</code>; edge values match exactly.</td></tr>
+<tr><td class="n">03</td><td class="op">Float32 in-place addition</td><td>Same-shape contiguous float32 CUDA tensors up to 1,048,576 values; scaled updates are used by the verified SGD case.</td></tr>
+<tr><td class="n">04</td><td class="op">Range creation</td><td>CUDA int64 <code>arange</code>, up to 1,048,576 values.</td></tr>
+<tr><td class="n">05</td><td class="op">Embedding</td><td>Inference only. Contiguous float32 weight, int64 CUDA indices in 1D or 2D, and up to 1,048,576 output values.</td></tr>
+<tr><td class="n">06</td><td class="op">Layer normalization</td><td>Inference only. Contiguous float32 input normalized over the last dimension with contiguous float32 weight and bias; up to 1,048,576 values.</td></tr>
+<tr><td class="n">07</td><td class="op">Matrix multiplication</td><td>2D float32 matrices with nonnegative strides; each dimension at most 256 and at most 16,777,216 multiply-accumulate steps.</td></tr>
+<tr><td class="n last">08</td><td class="op last">ReLU</td><td class="last">Contiguous float32 tensors up to 1,048,576 values.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mute small measure">Native forward kernels do not record autograd formulas. For grad-enabled inputs, eligible operations use the differentiable CPU transfer path; unsupported backward operators still fail explicitly.</p>
+</section>
+
+<section id="fallback" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">B</span><h2 class="h2">Registered CPU fallback operations</h2><span class="plane" aria-hidden="true"></span><state-mark state="experimental" label="Bounded autograd" ids=""></state-mark></div>
+<p class="soft body measure">These calls use PyTorch’s CPU implementation and copy results back to the original CUDA device:</p>
+<div class="grid-2 wide">
+<ul class="list">
+<li><code>linear</code> and <code>bmm</code></li>
+<li><code>softmax</code> and <code>scaled_dot_product_attention</code></li>
+<li><code>GELU</code></li>
+<li>addition, multiplication, and division</li>
+<li><code>sum</code> and <code>clamp_min</code></li>
+<li>concatenation and contiguous copies</li>
+</ul>
+<div class="stack">
+<div class="dim"><span>Limits</span></div>
+<ul class="list flush">
+<li>First-order gradient and SGD training are experimentally verified only for a small float32 linear → ReLU → sum workload, with <code>foreach=False</code>, on GPUs 1 and 2.</li>
+<li>Seven steps measured 2.360 ms median latency on GPU 2 and 7.296 ms on GPU 1, with 67,180,032 bytes peak allocated on each; timing includes CPU fallback and synchronization and is not representative performance.</li>
+<li>One CUDA device per fallback operation.</li>
+<li>Maximum 64 MiB of CUDA input transfers and 64 MiB of output per operation.</li>
+<li>Mutating and alias-returning operators fail closed except the registered float32 <code>add_</code> path.</li>
+</ul>
+</div>
+</div>
+<p class="mute small measure">The dispatcher may retry eligible out-of-place operations after recognized missing-image, architecture-mismatch, cuDNN no-engine, or missing CUDA-kernel errors. A fallback is rejected if it cannot preserve the operator’s semantics.</p>
+</section>
+
+<section id="profiles" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">C</span><h2 class="h2">Framework and hardware profiles</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Target</th><th scope="col">Published package architecture floor</th><th scope="col">Project status</th></tr></thead>
+<tbody>
+<tr><td class="op">PyTorch 2.14 CUDA 13</td><td>CUDA 13 package matrix starts at sm_75.</td><td><state-mark state="experimental" label="Experimental" ids=""></state-mark><br>Selected operators have experimental sm_52 replacements. The official wheel’s other kernels remain unsupported.</td></tr>
+<tr><td class="op last">PyTorch 2.14 CUDA 12.6</td><td class="last">Published matrix includes Maxwell starting at sm_50.</td><td class="last"><state-mark state="unverified" label="Comparison only" ids=""></state-mark><br>Useful architecture comparison. It does not prove every operator or library path works.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="soft body measure">Three GM200 sm_52 reference cards have run selected baseline operator checks. The float16, strided matrix, cross-stream lifetime, and training cases have been verified on broker-selected GPUs 1 and 2; the library-map probe ran on GPU 2. Candidate cards in the <a href="@/gpu-catalog.html">legacy GPU catalog</a> are unverified unless explicitly labeled as reference devices. Compute-capability matches alone are not certification.</p>
+</section>
+
+<section id="unsupported" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">D</span><h2 class="h2">Not supported or not verified</h2><span class="plane" aria-hidden="true"></span><state-mark state="unverified" label="Not established" ids=""></state-mark></div>
+<div class="dim"><span>Contradicted on the reference hardware, kept as negative results</span></div>
+<div class="records thin">
+<div class="con-row"><b>D1</b><span>Stock float32 <code>torch.mm</code> on the official 2.14.0+cu130 wheel fails in cuBLAS with <code>CUBLAS_STATUS_ARCH_MISMATCH</code>. <span class="mute">Reopens when</span> a future wheel or compatible cuBLAS runs the same probe on sm_52 without the adapter.</span><state-mark state="contradicted" label="Contradicted" ids="CLC-009-stock-mm-cublas-arch-mismatch" neg=""></state-mark></div>
+<div class="con-row"><b>D2</b><span>Stock float32 <code>torch.relu</code> on the same wheel reports no kernel image for the device. <span class="mute">Reopens when</span> a future wheel ships a ReLU image executable on sm_52.</span><state-mark state="contradicted" label="Contradicted" ids="CLC-009-stock-relu-no-kernel-image" neg=""></state-mark></div>
+</div>
+<div class="note">
+<p class="body">General CUDA 13 APIs, arbitrary prebuilt binaries, broad cuDNN, cuBLAS, NCCL, or Triton coverage, arbitrary models or optimizers, higher-order gradients, AMP, mixed visible architectures, other compute capabilities, performance parity, and machine-wide interposition are not established. Only the documented first-order training slice has been validated, on broker-selected GPUs 1 and 2.</p>
+</div>
+<p class="mute small">Sources: <a href="https://github.com/pytorch/pytorch/blob/v2.14.0/RELEASE.md">PyTorch 2.14 release matrix</a>, <a href="https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html">CUDA 13 release notes</a>, <a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/docs/architecture.md">project architecture record</a>.</p>
+</section>
+<div class="stack">
+<div class="dim"><span>General notes, all sheets</span></div>
+<ol class="gn">
+<li>Marks: filled is reproduced on the reference configuration; hatched is reproduced for the listed cases only; crossed is contradicted with the observation kept; outline is unverified or unknown. Every mark names its record.</li>
+<li>Unverified means no record exists and is not refutation. Unknown means the fact was not observable in the recorded environment.</li>
+<li>Commands are shown and copyable. Nothing runs from a sheet; selected is not executed.</li>
+<li>Yellow marks attention and is always bounded by an ink line. Blue marks a reproduced state. No meaning is carried by colour alone; each state has a mark shape and a text label.</li>
+</ol>
+</div>

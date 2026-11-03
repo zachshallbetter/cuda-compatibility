@@ -1,0 +1,12 @@
+{
+  "title": "CUDA Compatibility",
+  "upload_type": "software",
+  "description": "An experimental compatibility layer for selected PyTorch CUDA 13 operations on older NVIDIA GPUs (Maxwell, compute capability 5.2), with actual device identity preserved. Independent research, not affiliated with NVIDIA.",
+  "creators": [{"name": "Shallbetter, Zachary", "orcid": "0009-0009-9450-3429"}],
+  "keywords": ["CUDA", "PyTorch", "Maxwell", "GPU compatibility"],
+  "license": "MIT",
+  "version": "0.6.0",
+  "language": "eng",
+  "access_right": "open",
+  "related_identifiers": [{"identifier": "https://github.com/zachshallbetter/cuda-compatibility", "relation": "isSupplementTo", "resource_type": "software"}]
+}

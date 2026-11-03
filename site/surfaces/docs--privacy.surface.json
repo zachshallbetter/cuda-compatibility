@@ -1,0 +1,141 @@
+{
+  "access": "available",
+  "context": "public static site, no viewer identity, no access tiers",
+  "dependencies": [
+    "site/data/site-canon.json",
+    "records/evidence.jsonl",
+    "records/negative-results.jsonl",
+    "cuda-compatibility/site-surface-resolver@1"
+  ],
+  "explanation": "members are the canon entries in the listed sections, in canon order; eligibility is unknown for unverified and unknown states, never ineligible; nothing is excluded by access because the site has no access tiers; ordering follows the canon file; priority is not assigned by this resolver",
+  "fingerprint": "c3cda8e9571a1f52e6fe7b8735e0cc477f3d70aac5f951029e63d7d45e16d41a",
+  "format": "1",
+  "members": [
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-026-final-live-publication-audit",
+            "CLC-028-live-route-audit"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#presence"
+        }
+      ],
+      "disposition": "reproduced",
+      "eligibility": "eligible",
+      "group": "presence",
+      "ladder": "tested",
+      "role": "primary",
+      "state": "available",
+      "subject": "presence.public-access"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-027-bing-site-verification",
+            "CLC-027-bing-sitemap-success"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#presence"
+        }
+      ],
+      "disposition": "reproduced",
+      "eligibility": "eligible",
+      "group": "presence",
+      "ladder": "tested",
+      "role": "primary",
+      "state": "available",
+      "subject": "presence.bing"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-027-google-site-verification",
+            "CLC-027-google-sitemap-submission",
+            "CLC-027-google-url-inspection"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#presence"
+        }
+      ],
+      "disposition": "observed",
+      "eligibility": "eligible",
+      "group": "presence",
+      "ladder": "implemented",
+      "role": "supporting",
+      "state": "observed",
+      "subject": "presence.google"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-027-ga4-consented-event",
+            "CLC-027-live-consent-rejection"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#presence"
+        }
+      ],
+      "disposition": "observed",
+      "eligibility": "eligible",
+      "group": "presence",
+      "ladder": "implemented",
+      "role": "supporting",
+      "state": "observed",
+      "subject": "presence.analytics"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [],
+          "kind": "declared",
+          "source": "site/data/site-canon.json#presence"
+        }
+      ],
+      "disposition": null,
+      "eligibility": "unknown",
+      "group": "presence",
+      "ladder": null,
+      "role": "unknown",
+      "state": "unknown",
+      "subject": "presence.reach"
+    }
+  ],
+  "operations": [
+    {
+      "exposure": "available",
+      "id": "consent-choice",
+      "note": "exposure only; permission, enablement, and outcome are declared in contracts/site/*.icp.json"
+    }
+  ],
+  "profile": "focus",
+  "purpose": "inspect",
+  "rendererNeutral": true,
+  "resolutionId": "sss:cuda-compatibility/site/docs/privacy",
+  "sourceState": "site/data/site-canon.json@sha256:eafc52d7d88a4adbba3f4d0afd7175dbdf71c8d8a17b87badccbf0b539208d36",
+  "subject": "measurement",
+  "trace": {
+    "candidates": 5,
+    "excluded": [],
+    "grouping": "by canon section",
+    "included": [
+      "presence.public-access",
+      "presence.bing",
+      "presence.google",
+      "presence.analytics",
+      "presence.reach"
+    ],
+    "inputs": [
+      "presence"
+    ],
+    "ordering": "canon order",
+    "transformations": [
+      "eligibility from state",
+      "role from state"
+    ]
+  }
+}

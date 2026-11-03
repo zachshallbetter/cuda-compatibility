@@ -1,0 +1,78 @@
+<section class="band">
+<div class="wrap">
+<p class="sheet">Hardware reference, sheet 08 / 10</p>
+<h1 class="disp">Legacy GPU compute capability</h1>
+<p class="lede">A guide to the older GPU generations in NVIDIA’s legacy CUDA list, with plain-language context and an honest view of what this project has tested.</p>
+<p class="mute body measure">Read this before choosing a card: compute capability describes a GPU’s hardware feature and instruction level. It is not a CUDA Toolkit version, driver version, performance score, or promise that a current software package supports the GPU.</p>
+</div>
+</section>
+<!-- content -->
+<section id="questions" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">A</span><h2 class="h2">Three different questions</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft body measure">The original NVIDIA page maps device models to compute capability. This companion adds interpretation and separates that hardware fact from software and project qualification.</p>
+<div class="records thin">
+<div class="q"><span class="cut" aria-hidden="true">1</span><h3>What is the hardware level?</h3><p>The number such as 5.2 identifies the GPU architecture’s published capability. Similar numbers often group devices from the same generation, but exact features still vary by chip.</p></div>
+<div class="q"><span class="cut" aria-hidden="true">2</span><h3>Will a CUDA release support it?</h3><p>That is a separate toolkit, compiler, driver, and library policy. NVIDIA’s CUDA 13 notes removed toolkit offline compilation and library support for Maxwell, Pascal, and Volta; a listed capability alone does not restore that support.</p></div>
+<div class="q last"><span class="cut" aria-hidden="true">3</span><h3>Has this project tested it?</h3><p>Only exact configurations with recorded runs count as verified. Today’s experimental launcher accepts sm_52; that is a narrow gate, not certification for every card at that level.</p></div>
+</div>
+</section>
+
+<section id="tiers" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">B</span><h2 class="h2">NVIDIA-listed legacy tiers</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft body measure">Every tier in NVIDIA’s legacy table appears below. Model names are representative examples, not a substitute for NVIDIA’s complete model list. “Unverified” means this project has no recorded qualification for that tier.</p>
+<div class="dim"><span>Capability, context, and project status, highest tier first</span></div>
+<sort-table>
+<div class="filters" role="group" aria-label="Filter rows"><button type="button" data-filter="all" aria-pressed="true">All tiers</button><button type="button" data-filter="gate">Inside the sm_52 gate</button><button type="button" data-filter="out">Outside the gate</button><span class="small mute" data-count></span></div>
+<div class="scroll">
+<table>
+<caption class="visually-hidden">NVIDIA legacy compute-capability tiers and project status</caption>
+<thead><tr><th scope="col" data-sort="number">CC</th><th scope="col">Tier</th><th scope="col" data-sort="none">Context</th><th scope="col" data-sort="none">Examples</th><th scope="col">Project status</th></tr></thead>
+<tbody>
+<tr data-group="out"><td class="cc" data-value="7.2">7.2</td><td class="tier">Volta-derived embedded GPUs</td><td class="ctx">A 7.x capability generation for embedded Xavier systems. These devices have their own system, driver, and software packaging constraints; desktop Linux results do not transfer automatically.</td><td class="mute">Jetson AGX Xavier, Jetson Xavier NX</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="7.0">7.0</td><td class="tier">Volta</td><td class="ctx">Data-center and workstation GPUs from NVIDIA’s Volta generation. The capability is substantially newer than Maxwell, but CUDA 13’s published legacy-support change still matters for toolkit and library paths.</td><td class="ex mute">NVIDIA V100, Quadro GV100</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="6.2">6.2</td><td class="tier">Pascal embedded</td><td class="ctx">An embedded Pascal tier. Board image, operating-system release, and JetPack/BSP support are part of the compatibility problem in addition to CUDA APIs.</td><td class="ex mute">Jetson TX2</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="6.1">6.1</td><td class="tier">Pascal</td><td class="ctx">Pascal data-center, workstation, and consumer GPUs. CUDA 13 support removal is a software-toolchain boundary, not proof that the silicon cannot perform useful computation.</td><td class="ex mute">Tesla P40/P4, Quadro P6000/P5000/P4000, GeForce GTX 1080/1070/1060/1050</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="6.0">6.0</td><td class="tier">Pascal compute</td><td class="ctx">A Pascal data-center and workstation capability tier. The model name and exact product configuration should be checked against NVIDIA’s source table.</td><td class="ex mute">Tesla P100, Quadro GP100</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="5.3">5.3</td><td class="tier">Maxwell embedded</td><td class="ctx">Maxwell’s embedded 5.3 tier. It shares a broad generation name with other Maxwell GPUs, but the current adapter requires exact capability 5.2 and does not accept 5.3.</td><td class="ex mute">Jetson Nano</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr class="ref" data-group="gate"><td class="cc" data-value="5.2">5.2</td><td class="tier">Maxwell GM200 and related devices</td><td class="ctx">This is the only capability accepted by the current adapter. Native kernel and selected PyTorch probes have run on three GM200 reference cards; model-level validation covers only one selected card. Candidate models at 5.2 remain unverified.</td><td>Tesla M40/M60, Quadro M6000/M5000/M4000/M2000, GeForce GTX 980 Ti/980/970/960/950</td><td><state-mark state="experimental" label="Experimental, reference configuration" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="5.0">5.0</td><td class="tier">Maxwell GM107-class devices</td><td class="ctx">Another Maxwell tier, found across workstation, consumer, and mobile products. Similar generation does not mean the adapter can target it: current launcher validation is exact sm_52.</td><td class="ex mute">Quadro K2200/K1200/K620, GeForce GTX 750 Ti/750, GeForce GTX 850M/840M/830M</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="3.7">3.7</td><td class="tier">Kepler data center</td><td class="ctx">A Kepler compute tier. It predates Maxwell and has distinct hardware and software constraints; a Maxwell code path cannot be assumed to work here.</td><td class="ex mute">Tesla K80</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="3.5">3.5</td><td class="tier">Kepler GK110-class</td><td class="ctx">A Kepler tier covering data-center and workstation boards along with consumer products. It requires its own kernel and library qualification.</td><td class="ex mute">Tesla K40/K20, Quadro K6000/K5200, GeForce GTX 780 Ti/780</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="3.2">3.2</td><td class="tier">Kepler embedded</td><td class="ctx">Embedded Kepler systems have platform-specific software stacks and are not interchangeable with desktop cards at similar generations.</td><td class="ex mute">Tegra K1, Jetson TK1</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="3.0">3.0</td><td class="tier">Kepler GK10x-class</td><td class="ctx">Kepler consumer and workstation devices from an earlier tier than 3.5. Application support depends on available binaries, driver support, and library behavior.</td><td class="ex mute">Tesla K10, Quadro K5000/K4000/K2000, GeForce GTX 770/680/660</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="2.1">2.1</td><td class="tier">Fermi refresh</td><td class="ctx">A Fermi-generation capability used by workstation and consumer GPUs. Modern CUDA libraries and frameworks may have removed both prebuilt images and the ability to compile for it.</td><td class="ex mute">Quadro 2000/600, GeForce GTX 560 Ti/460, GeForce GT 520</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="2.0">2.0</td><td class="tier">Fermi</td><td class="ctx">Early Tesla, workstation, and consumer compute GPUs. A driver recognizing the board does not imply a modern framework ships usable kernels for it.</td><td class="ex mute">Tesla M2090/C2070, Quadro 6000/5000, GeForce GTX 580/480</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="1.3">1.3</td><td class="tier">Tesla generation, compute 1.3</td><td class="ctx">Early CUDA-capable data-center and workstation GPUs. This tier is included for historical reference; it is far outside the project’s current adapter target.</td><td class="ex mute">Tesla C1060/S1070, Quadro FX 5800/4800, GeForce GTX 285/280</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="1.2">1.2</td><td class="tier">Tesla generation, compute 1.2</td><td class="ctx">An early CUDA capability tier represented mainly by workstation and mobile products in NVIDIA’s legacy table.</td><td class="ex mute">Quadro FX 380 Low Profile, NVS 300, GeForce GT 240/220</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr data-group="out"><td class="cc" data-value="1.1">1.1</td><td class="tier">Tesla generation, compute 1.1</td><td class="ctx">Early workstation, mobile, and consumer GPUs. Current project tooling has no implementation or qualification for this hardware.</td><td class="ex mute">Quadro FX 3700/1800/580, GeForce 9800 GTX/8800 GT/8400 GS</td><td><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+<tr><td class="cc last">1.0</td><td class="tier last">First-generation CUDA capability</td><td class="last">The earliest tier in NVIDIA’s legacy CUDA listing. Inclusion here documents the hardware map only; it does not imply current driver, compiler, framework, or library support.</td><td class="mute last">Tesla C870/D870/S870, Quadro FX 5600/4600, GeForce 8800 GTX/Ultra</td><td class="last"><state-mark state="unverified" label="Unverified, outside gate" ids=""></state-mark></td></tr>
+</tbody>
+</table>
+</div>
+</sort-table>
+</section>
+
+<section id="listed" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">C</span><h2 class="h2">What “listed” means for this project</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="note">
+<p class="body">A model in NVIDIA’s table has a published compute capability. That fact alone cannot supply a missing PyTorch kernel, translate an unsupported instruction, or replace a library that rejects the GPU. Our support status is based on reproducible operation and workload results. At present, the experimental path is limited to Linux x86_64, PyTorch CUDA 13, and sm_52, with selected operations and bounded CPU fallbacks.</p>
+</div>
+</section>
+
+<section id="sources" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">D</span><h2 class="h2">Sources and definitions</h2><span class="plane" aria-hidden="true"></span></div>
+<ol class="soft bullets">
+<li><a href="https://developer.nvidia.com/cuda/gpus/legacy">NVIDIA legacy CUDA GPU compute capability list</a>, original capability-to-model reference; consult for exact model coverage</li>
+<li><a href="https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html#deprecated-or-dropped-features">NVIDIA CUDA Toolkit 13.0 release notes</a>, toolkit compiler and library support changes</li>
+<li><a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability">CUDA Programming Guide: compute capability</a>, meaning of hardware capability levels</li>
+</ol>
+</section>
+<div class="stack">
+<div class="dim"><span>General notes, all sheets</span></div>
+<ol class="gn">
+<li>Marks: filled is reproduced on the reference configuration; hatched is reproduced for the listed cases only; crossed is contradicted with the observation kept; outline is unverified or unknown. Every mark names its record.</li>
+<li>Unverified means no record exists and is not refutation. Unknown means the fact was not observable in the recorded environment.</li>
+<li>Commands are shown and copyable. Nothing runs from a sheet; selected is not executed.</li>
+<li>Yellow marks attention and is always bounded by an ink line. Blue marks a reproduced state. No meaning is carried by colour alone; each state has a mark shape and a text label.</li>
+</ol>
+</div>

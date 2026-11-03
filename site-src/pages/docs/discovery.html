@@ -1,0 +1,65 @@
+<section class="band">
+<div class="wrap">
+<p class="sheet">Discovery, crawling, AI retrieval, sheet 09 / 10</p>
+<h1 class="disp">Search and AI discovery</h1>
+<p class="lede">What this project makes accessible to crawlers, how its discovery files work, and what has, and has not, been observed.</p>
+<p class="mute body measure">The site is prepared with crawlable HTML pages, internal links, canonical URLs, an XML sitemap, a robots policy, and an informal <code>llms.txt</code> index. These make content easier to request and interpret; none proves a search engine indexed a page or an AI system retrieved, cited, or recommended it.</p>
+</div>
+</section>
+<!-- content -->
+<section id="surfaces" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">A</span><h2 class="h2">What can be requested</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Surface</th><th scope="col">Purpose</th><th scope="col">Evidence boundary</th></tr></thead>
+<tbody>
+<tr><td class="op">HTML pages</td><td>Human-readable project overview, install steps, operation limits, hardware catalog, and research records.</td><td class="soft">Local page rendering proves only that the current files render in the tested browser.</td></tr>
+<tr><td class="op"><a href="https://zachshallbetter.github.io/cuda-compatibility/robots.txt">robots.txt</a></td><td>Declares crawler preferences. Search and user-requested retrieval agents are allowed; selected model-training agents are disallowed.</td><td class="soft">Robots rules are voluntary crawler guidance, not authentication or access control.</td></tr>
+<tr><td class="op"><a href="https://zachshallbetter.github.io/cuda-compatibility/sitemap.xml">sitemap.xml</a></td><td>Lists the intended canonical HTML URLs.</td><td class="soft">A sitemap entry is not a crawl, index, ranking, or reach receipt.</td></tr>
+<tr><td class="op last"><a href="https://zachshallbetter.github.io/cuda-compatibility/llms.txt">llms.txt</a></td><td class="last">Provides a concise navigation map for humans and automated readers.</td><td class="soft last">It is an informal index, not a standardized retrieval interface or an instruction source.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="state" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">B</span><h2 class="h2">Current observation state</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="claims">
+<div class="cell"><state-mark state="available" label="Verified" ids=""></state-mark><strong>Public accessibility</strong><span class="soft">The public GitHub Pages site is live. The latest release audit fetched all 10 sitemap pages, <code>sitemap.xml</code>, <code>robots.txt</code>, <code>llms.txt</code>, <code>favicon.svg</code>, and both social-card assets successfully. Point-in-time HTTP checks establish availability, not search indexing or audience reach.</span></div>
+<div class="cell"><state-mark state="available" label="Verified" ids=""></state-mark><strong>Bing Webmaster Tools</strong><span class="soft">Ownership verified through meta-tag authentication; the sitemap reports Success with 10 URLs discovered and zero errors or warnings.</span></div>
+<div class="cell"><state-mark state="experimental" label="Partial" ids=""></state-mark><strong>Google Search Console</strong><span class="soft">The URL-prefix property auto-verified by HTML tag on 2026-11-01. The sitemap report still says “Couldn’t fetch” with zero discovered pages. URL Inspection says the homepage is unknown to Google’s index and detects no referring sitemap, while the live URL test says the page is available and can be indexed. Not currently indexed; no indexing request receipt is recorded.</span></div>
+<div class="cell"><state-mark state="observed" label="Receipt only" ids=""></state-mark><strong>Analytics</strong><span class="soft">The consent-gated GA4 tag is deployed. One explicitly accepted test visit produced <code>page_view</code>, <code>first_visit</code>, and <code>session_start</code> in GA4 Realtime; test consent was withdrawn afterward. This single test is not audience coverage.</span></div>
+<div class="cell"><state-mark state="unverified" label="Unmeasured" ids=""></state-mark><strong>Discovery and engagement</strong><span class="soft">These vendor reports describe distinct processing states. No search impressions, indexed-page sample, AI retrieval trace, answer citation, or referral outcome is claimed. Public accessibility is verified; discovery and engagement remain unmeasured.</span></div>
+</div>
+</section>
+
+<section id="ai" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">C</span><h2 class="h2">How AI references are evaluated</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft">A visible answer that names this project is an answer mention. A linked citation is evidence that the answer referenced a URL. Neither proves the system retrieved that page; verified retrieval requires a direct trace from an instrumented system. A citation also does not prove that the answer represented the source accurately.</p>
+<p class="soft">For any future sample, the project records the product and model version when available, date, locale, exact query, answer, cited URLs, source snapshot, scoring rubric, and limitations. One answer is not a census, and changing metadata or <code>llms.txt</code> alone does not prove an effect.</p>
+</section>
+
+<section id="connect" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">D</span><h2 class="h2">Connect search measurement</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft body measure">This project is hosted below the shared github.io domain. Add a URL-prefix property for <code>https://zachshallbetter.github.io/cuda-compatibility/</code>; a Domain property would require DNS control for github.io, which project maintainers do not have. In Search Console, use the exact verification method and token provided for that property. For HTML-tag verification, add its meta tag to the homepage head and keep it there; never invent or reuse a token. Then submit the sitemap and inspect the homepage and key docs URLs.</p>
+<p class="soft body measure">After Search Console verification, Bing Webmaster Tools can import the verified site and sitemap. This requires signing into the Google account and granting Bing access during the import flow. Alternatively, use Bing’s offered XML-file or meta-tag verification, then submit the same sitemap and review submission status, last-read date, and processing errors.</p>
+<p class="mute small measure">Report each platform, property prefix, observation window, extraction date, and missing data separately. Search Console or Bing reporting does not guarantee indexing or ranking. Official guides: <a href="https://support.google.com/webmasters/answer/34592?hl=en">Search Console properties</a>, <a href="https://support.google.com/webmasters/answer/9008080?hl=en">ownership verification</a>, <a href="https://blogs.bing.com/webmaster/2019/9/Import-sites-from-Search-Console-to-Bing-Webmaster-Tools/">Bing site import</a>, <a href="https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/">Bing sitemap processing</a>.</p>
+<p class="mute small measure">Optional first-party analytics is configured with a GA4 measurement ID and requires affirmative visitor consent before contacting Google measurement services. It records only the documented page-view and allowlisted link events. Read the <a href="@/docs/privacy.html">privacy and measurement guide</a> for current settings and limitations.</p>
+</section>
+
+<section id="claims" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">E</span><h2 class="h2">Support claims have their own evidence</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="note">
+<p class="body">Search visibility does not establish CUDA compatibility. For hardware and workload support, use the <a href="@/docs/compatibility.html">operation-by-operation support matrix</a> and the <a href="@/docs/research.html">reproduction records</a>. A GPU name, compute capability, profile match, version query, search result, or AI recommendation is not a workload certification.</p>
+</div>
+<p class="mute small">Discovery policy: <a href="https://zachshallbetter.github.io/cuda-compatibility/robots.txt">robots.txt</a>, <a href="https://zachshallbetter.github.io/cuda-compatibility/sitemap.xml">sitemap</a>, <a href="https://zachshallbetter.github.io/cuda-compatibility/llms.txt">agent index</a>, <a href="@/docs/privacy.html">privacy and measurement</a>.</p>
+</section>
+<div class="stack">
+<div class="dim"><span>General notes, all sheets</span></div>
+<ol class="gn">
+<li>Marks: filled is reproduced on the reference configuration; hatched is reproduced for the listed cases only; crossed is contradicted with the observation kept; outline is unverified or unknown. Every mark names its record.</li>
+<li>Unverified means no record exists and is not refutation. Unknown means the fact was not observable in the recorded environment.</li>
+<li>Commands are shown and copyable. Nothing runs from a sheet; selected is not executed.</li>
+<li>Yellow marks attention and is always bounded by an ink line. Blue marks a reproduced state. No meaning is carried by colour alone; each state has a mark shape and a text label.</li>
+</ol>
+</div>

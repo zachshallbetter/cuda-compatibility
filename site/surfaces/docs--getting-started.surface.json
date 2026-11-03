@@ -1,0 +1,61 @@
+{
+  "access": "available",
+  "context": "public static site, no viewer identity, no access tiers",
+  "dependencies": [
+    "site/data/site-canon.json",
+    "records/evidence.jsonl",
+    "records/negative-results.jsonl",
+    "cuda-compatibility/site-surface-resolver@1"
+  ],
+  "explanation": "members are the canon entries in the listed sections, in canon order; eligibility is unknown for unverified and unknown states, never ineligible; nothing is excluded by access because the site has no access tiers; ordering follows the canon file; priority is not assigned by this resolver",
+  "fingerprint": "00826fdf254bede9727cc9a531cc6c3feb6a243366ca633fd3f535f8fc292e39",
+  "format": "1",
+  "members": [
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-001-gm200-baseline",
+            "CLC-006-pytorch-cu130-maxwell",
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "declared",
+          "source": "site/data/site-canon.json#referenceConfiguration"
+        }
+      ],
+      "eligibility": "eligible",
+      "group": "context",
+      "role": "context",
+      "subject": "referenceConfiguration"
+    }
+  ],
+  "operations": [
+    {
+      "exposure": "available",
+      "id": "copy-command",
+      "note": "exposure only; permission, enablement, and outcome are declared in contracts/site/*.icp.json"
+    }
+  ],
+  "profile": "focus",
+  "purpose": "operate",
+  "rendererNeutral": true,
+  "resolutionId": "sss:cuda-compatibility/site/docs/getting-started",
+  "sourceState": "site/data/site-canon.json@sha256:eafc52d7d88a4adbba3f4d0afd7175dbdf71c8d8a17b87badccbf0b539208d36",
+  "subject": "installation",
+  "trace": {
+    "candidates": 1,
+    "excluded": [],
+    "grouping": "by canon section",
+    "included": [
+      "referenceConfiguration"
+    ],
+    "inputs": [
+      "referenceConfiguration"
+    ],
+    "ordering": "canon order",
+    "transformations": [
+      "eligibility from state",
+      "role from state"
+    ]
+  }
+}

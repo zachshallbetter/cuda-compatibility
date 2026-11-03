@@ -1,0 +1,68 @@
+<section class="band">
+<div class="wrap">
+<p class="sheet">Documentation, sheet 06 / 10</p>
+<h1 class="disp"><code>cuda-legacy</code> command reference</h1>
+<p class="lede"><code>cuda-legacy</code> is the preferred terminal command. Install it into the same Python environment as the CUDA-enabled PyTorch package. The previous <code>cuda-legacy-compat</code> command remains an alias.</p>
+</div>
+</section>
+<!-- content -->
+<section id="commands" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">A</span><h2 class="h2">Commands</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Command</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><td class="cmd"><code>cuda-legacy --help</code></td><td>List commands and example use.</td></tr>
+<tr><td class="cmd"><code>cuda-legacy help &lt;command&gt;</code></td><td>Show command-specific guidance.</td></tr>
+<tr><td class="cmd"><code>cuda-legacy --version</code></td><td>Print the installed package version.</td></tr>
+<tr><td class="cmd"><code>cuda-legacy inspect [--json]</code></td><td>Report visible GPU and compiler inventory as JSON.</td></tr>
+<tr><td class="cmd"><code>cuda-legacy profiles list [--json]</code></td><td>List bundled versioned compatibility profiles.</td></tr>
+<tr><td class="cmd"><code>cuda-legacy profiles show PROFILE [--json]</code></td><td>Explain a profile’s source and requirements.</td></tr>
+<tr><td class="cmd"><code>cuda-legacy doctor [--llvm-root PATH] [--cuda-root PATH] [--json]</code></td><td>Check prerequisites for the experimental launcher.</td></tr>
+<tr><td class="cmd"><code>cuda-legacy audit PROFILE [--json]</code></td><td>Compare available machine facts against a target profile.</td></tr>
+<tr><td class="cmd last"><code>cuda-legacy run [options] -- SCRIPT [args...]</code></td><td class="last">Start a Python script with the opt-in adapter.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="launch" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">B</span><h2 class="h2">Launch options</h2><span class="plane" aria-hidden="true"></span></div>
+<copy-command class="block"><pre><code>cuda-legacy run \
+  --llvm-root /path/to/LLVM-23.1.4 \
+  --cuda-root /usr/local/cuda-12.4 \
+  -- path/to/app.py --application-option value</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></copy-command>
+<p class="soft body measure">You can set <code>CUDA_COMPAT_LLVM_ROOT</code> and <code>CUDA_COMPAT_CUDA_ROOT</code> instead of passing the corresponding path options. The script and its arguments go after the <code>--</code> separator.</p>
+</section>
+
+<section id="exit" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">C</span><h2 class="h2">Exit codes</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="records thin">
+<div class="exit"><b>doctor</b><span class="h3-16"><code>0</code> when checked prerequisites are ready; <code>1</code> when setup needs attention.</span></div>
+<div class="exit"><b>audit</b><span class="h3-16"><code>0</code> compatible against recorded profile fields; <code>1</code> incompatible; <code>2</code> invalid or unreadable profile; <code>3</code> required facts unknown.</span></div>
+<div class="exit"><b>profiles</b><span class="h3-16"><code>0</code> on success; <code>2</code> when a profile cannot be read or resolved.</span></div>
+<div class="exit last"><b>run</b><span class="h3-16">Returns the child application’s exit code; launcher preflight or build errors return <code>2</code>.</span></div>
+</div>
+<div class="note"><p class="small">“Compatible” and “ready” refer only to fields each command checks. Neither is an operator or workload certification.</p></div>
+</section>
+
+<section id="errors" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">D</span><h2 class="h2">Common setup errors</h2><span class="plane" aria-hidden="true"></span></div>
+<ul class="list">
+<li>Missing GPU inventory means <code>nvidia-smi</code> is unavailable; the package does not install drivers.</li>
+<li>LLVM must be version 23.1.4 and include <code>bin/clang++</code> with NVPTX support.</li>
+<li>CUDA headers must include <code>cuda.h</code> and <code>cuda_runtime.h</code>.</li>
+<li>The current adapter accepts only visible <code>sm_52</code> devices. Numeric <code>CUDA_VISIBLE_DEVICES</code> selections can restrict a mixed host.</li>
+<li>“No kernel image” means the wheel lacks an image for that operation and no registered replacement path handled it.</li>
+</ul>
+<p class="mute small">See the <a href="@/docs/compatibility.html">support matrix</a> before treating a preflight pass as application support.</p>
+</section>
+<div class="stack">
+<div class="dim"><span>General notes, all sheets</span></div>
+<ol class="gn">
+<li>Marks: filled is reproduced on the reference configuration; hatched is reproduced for the listed cases only; crossed is contradicted with the observation kept; outline is unverified or unknown. Every mark names its record.</li>
+<li>Unverified means no record exists and is not refutation. Unknown means the fact was not observable in the recorded environment.</li>
+<li>Commands are shown and copyable. Nothing runs from a sheet; selected is not executed.</li>
+<li>Yellow marks attention and is always bounded by an ink line. Blue marks a reproduced state. No meaning is carried by colour alone; each state has a mark shape and a text label.</li>
+</ol>
+</div>

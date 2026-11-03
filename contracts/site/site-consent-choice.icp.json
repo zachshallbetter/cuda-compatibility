@@ -1,0 +1,64 @@
+{
+  "format": "1",
+  "contractId": "icp:cuda-compatibility/site/consent-choice",
+  "intent": "Visitor decides whether the site may load the consent-gated GA4 tag; the choice persists only in this browser.",
+  "participants": [
+    "visitor",
+    "site/analytics.js"
+  ],
+  "boundary": "Starts when the choice control is shown; ends when a choice is stored or the dialog is dismissed. Nothing leaves the browser before an affirmative choice.",
+  "state": "declared",
+  "actions": {
+    "available": [
+      "accept",
+      "reject",
+      "dismiss",
+      "reopen",
+      "withdraw"
+    ],
+    "authorized": [
+      "accept",
+      "reject",
+      "dismiss",
+      "reopen",
+      "withdraw"
+    ],
+    "enabled": [
+      "accept",
+      "reject",
+      "dismiss",
+      "reopen",
+      "withdraw"
+    ],
+    "exposed": [
+      "accept",
+      "reject",
+      "reopen",
+      "withdraw"
+    ]
+  },
+  "checks": [
+    "browser storage is writable; if not, analytics stays off and the dialog says so",
+    "policy version shown in the dialog matches docs/privacy.html"
+  ],
+  "transition": "unset -> accepted | rejected ; accepted -> withdrawn (new receipt, original kept)",
+  "effect": {
+    "class": "local-preference",
+    "target": "localStorage consent key, this browser only"
+  },
+  "invariants": [
+    "No request to Google measurement services before an accepted choice",
+    "Dismiss is not consent",
+    "Withdrawal creates a new receipt and never deletes the earlier one",
+    "Reject and accept have equal visual weight"
+  ],
+  "authorization": null,
+  "recovery": {
+    "plan": "Dismiss or Escape closes as no change. If storage is unavailable, report that analytics is off and offer the privacy sheet. Withdraw blocks named events, sets Google consent state to denied, attempts cookie removal, reloads.",
+    "reversibleBeforeCommit": true
+  },
+  "receipt": null,
+  "closure": {
+    "status": "open"
+  }
+}

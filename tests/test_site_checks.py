@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import shutil
+import re
 import tempfile
 import unittest
 
@@ -60,8 +61,8 @@ class SiteDiscoveryChecksTests(unittest.TestCase):
             site = self.copy_site(directory)
             privacy = site / "docs" / "privacy.html"
             source = privacy.read_text(encoding="utf-8").replace(
-                "The configured tag is deployed; requests to Google measurement services begin only after opt-in.",
-                "The live deployment has not yet been updated.",
+                '<main id="main"',
+                '<p>The live deployment has not yet been updated.</p><main id="main"',
                 1,
             )
             privacy.write_text(source, encoding="utf-8")
@@ -106,7 +107,7 @@ class SiteDiscoveryChecksTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             site = self.copy_site(directory)
             sitemap = site / "sitemap.xml"
-            sitemap.write_text(sitemap.read_text(encoding="utf-8").replace("  <url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/privacy.html</loc></url>\n", ""), encoding="utf-8")
+            sitemap.write_text(re.sub(r"<url><loc>https://zachshallbetter.github.io/cuda-compatibility/docs/privacy.html</loc>.*?</url>", "", sitemap.read_text(encoding="utf-8"), count=1), encoding="utf-8")
             self.assertTrue(any("sitemap URLs" in error for error in audit_site(site)))
 
     def test_rejects_duplicate_meta_descriptions(self) -> None:
@@ -161,7 +162,7 @@ class SiteDiscoveryChecksTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             site = self.copy_site(directory)
             page = site / "docs" / "discovery.html"
-            source = page.read_text(encoding="utf-8").replace("/#author\"", "/#different-author\"", 1)
+            source = page.read_text(encoding="utf-8").replace('"author":{"@id":"https://zachshallbetter.github.io/cuda-compatibility/#author"}', '"author":{"@id":"https://zachshallbetter.github.io/cuda-compatibility/#different-author"}')
             page.write_text(source, encoding="utf-8")
             self.assertTrue(any("canonical #author id" in error for error in audit_site(site)))
 

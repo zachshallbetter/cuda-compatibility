@@ -1,0 +1,215 @@
+{
+  "format": "1",
+  "site": {
+    "name": "CUDA Compatibility",
+    "origin": "https://zachshallbetter.github.io",
+    "prefix": "/cuda-compatibility/",
+    "repository": "https://github.com/zachshallbetter/cuda-compatibility",
+    "branch": "codex/cuda-compat-publication",
+    "license": "MIT OR Apache-2.0",
+    "licenseUrls": [
+      "https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/LICENSE-MIT",
+      "https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/LICENSE-APACHE"
+    ],
+    "policyVersion": "privacy sheet 10, project 0.6.0",
+    "author": {
+      "name": "Zach Shallbetter",
+      "legalName": "Zachary Shallbetter",
+      "url": "https://zachshallbetter.com/",
+      "sameAs": [
+        "https://github.com/zachshallbetter",
+        "https://www.linkedin.com/in/zachshallbetter",
+        "https://orcid.org/0009-0009-9450-3429"
+      ]
+    },
+    "verification": {
+      "google-site-verification": "2DE5E0VRt_DWCUmeZbGK35YDdealoZyJDKURNXr04ZM",
+      "msvalidate.01": "CDE813454E6BD389334E94C9B9C70981"
+    },
+    "socialCard": {
+      "path": "assets/social-card.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "CUDA Compatibility: selected CUDA 13 PyTorch operations on Maxwell sm_52, drawn as an engineering sheet"
+    },
+    "themeColor": {
+      "light": "#FFFFFF",
+      "dark": "#000000"
+    },
+    "primaryNav": [
+      {
+        "label": "What works",
+        "href": "@/index.html#works"
+      },
+      {
+        "label": "How it works",
+        "href": "@/index.html#stack"
+      },
+      {
+        "label": "Hardware",
+        "href": "@/index.html#hardware"
+      },
+      {
+        "label": "Install",
+        "href": "@/index.html#install"
+      },
+      {
+        "label": "Docs",
+        "href": "@/docs/index.html",
+        "section": "docs"
+      },
+      {
+        "label": "Releases",
+        "href": "https://github.com/zachshallbetter/cuda-compatibility/releases"
+      }
+    ],
+    "revisions": [
+      {
+        "rev": "A",
+        "date": "2026-11-02",
+        "change": "Sheet set redrawn in the engineering-drawing language",
+        "by": "ZS"
+      },
+      {
+        "rev": "B",
+        "date": "2026-11-02",
+        "change": "Protocol alignment: evidence ids on every mark, contradicted state, interaction contracts, correction path",
+        "by": "ZS"
+      },
+      {
+        "rev": "C",
+        "date": "2026-11-02",
+        "change": "Site generated from one canon and one registry; components, metadata, feeds, and search index built, never hand-edited",
+        "by": "ZS"
+      }
+    ],
+    "generalNotes": [
+      "Marks: filled is reproduced on the reference configuration; hatched is reproduced for the listed cases only; crossed is contradicted with the observation kept; outline is unverified or unknown. Every mark names its record.",
+      "Unverified means no record exists and is not refutation. Unknown means the fact was not observable in the recorded environment.",
+      "Commands are shown and copyable. Nothing runs from a sheet; selected is not executed.",
+      "Yellow marks attention and is always bounded by an ink line. Blue marks a reproduced state. No meaning is carried by colour alone; each state has a mark shape and a text label."
+    ]
+  },
+  "pages": [
+    {
+      "path": "index.html",
+      "sheet": "01",
+      "kind": "home",
+      "profile": "focus",
+      "navLabel": "Home",
+      "title": "CUDA Compatibility: CUDA 13 on Older NVIDIA GPUs",
+      "ogTitle": "CUDA Compatibility: newer CUDA, older GPUs",
+      "description": "Open-source CUDA compatibility for older NVIDIA GPUs: use selected CUDA 13 PyTorch operations on Maxwell sm_52 with native kernels, CPU fallbacks, and explicit limits.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    },
+    {
+      "path": "docs/index.html",
+      "sheet": "02",
+      "kind": "docs",
+      "profile": "collection",
+      "navLabel": "Documentation home",
+      "title": "CUDA Compatibility documentation | CUDA Compatibility",
+      "ogTitle": "CUDA Compatibility documentation",
+      "description": "Find practical setup instructions, GPU compatibility, architecture, CLI commands, privacy and search setup, and measured evidence for CUDA Compatibility.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    },
+    {
+      "path": "docs/getting-started.html",
+      "sheet": "03",
+      "kind": "docs",
+      "profile": "focus, operate",
+      "navLabel": "Install and run",
+      "title": "Install CUDA Compatibility for an older NVIDIA GPU | CUDA Compatibility",
+      "ogTitle": "Install CUDA Compatibility for an older NVIDIA GPU",
+      "description": "Install CUDA Compatibility for PyTorch 2.14 CUDA 13 on Linux x86_64, check LLVM and toolkit prerequisites, and launch the opt-in Maxwell adapter.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    },
+    {
+      "path": "docs/compatibility.html",
+      "sheet": "04",
+      "kind": "docs",
+      "profile": "comparison",
+      "navLabel": "Support matrix",
+      "title": "CUDA Compatibility support matrix | CUDA Compatibility",
+      "ogTitle": "CUDA Compatibility support matrix",
+      "description": "Check verified PyTorch CUDA 13 operations on Maxwell sm_52 GPUs, including native kernels, CPU fallbacks, supported dtypes and layouts, and unsupported cases.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    },
+    {
+      "path": "docs/architecture.html",
+      "sheet": "05",
+      "kind": "docs",
+      "profile": "neighborhood",
+      "navLabel": "How it works",
+      "title": "How the CUDA compatibility layer works | CUDA Compatibility",
+      "ogTitle": "How the CUDA compatibility layer works",
+      "description": "See how CUDA Compatibility combines a process-local runtime-version facade, LLVM-generated Maxwell PTX kernels, PyTorch operator routing, and bounded CPU fallbacks.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    },
+    {
+      "path": "docs/cli.html",
+      "sheet": "06",
+      "kind": "docs",
+      "profile": "collection",
+      "navLabel": "Command line",
+      "title": "cuda-legacy command reference | CUDA Compatibility",
+      "ogTitle": "cuda-legacy command reference",
+      "description": "Learn the cuda-legacy command-line tool: environment checks, compatibility profiles, install and run options, output formats, exit codes, and troubleshooting.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    },
+    {
+      "path": "docs/research.html",
+      "sheet": "07",
+      "kind": "docs",
+      "profile": "explain",
+      "navLabel": "Research and evidence",
+      "title": "CUDA Compatibility research and evidence | CUDA Compatibility",
+      "ogTitle": "CUDA Compatibility research and evidence",
+      "description": "Review PyTorch CUDA 13 on Maxwell experiments, reference hardware, correctness tests, measured limits, source links, and evidence boundaries.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    },
+    {
+      "path": "gpu-catalog.html",
+      "sheet": "08",
+      "kind": "docs",
+      "profile": "collection",
+      "navLabel": "Legacy GPU catalog",
+      "title": "Legacy NVIDIA GPU Compute Capability Guide | CUDA Compatibility",
+      "ogTitle": "Legacy NVIDIA GPU compute capability guide",
+      "description": "Explore NVIDIA legacy CUDA compute-capability tiers, real GPU models, verified Maxwell cards, expected compatibility, and unverified project candidates.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    },
+    {
+      "path": "docs/discovery.html",
+      "sheet": "09",
+      "kind": "docs",
+      "profile": "explain",
+      "navLabel": "Search and AI discovery",
+      "title": "Search and AI discovery | CUDA Compatibility",
+      "ogTitle": "Search and AI discovery",
+      "description": "How CUDA Compatibility docs, page metadata, sitemap, robots.txt, and agent index support discovery, and what Google and Bing metrics can currently confirm.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    },
+    {
+      "path": "docs/privacy.html",
+      "sheet": "10",
+      "kind": "docs",
+      "profile": "focus, inspect",
+      "navLabel": "Privacy and measurement",
+      "title": "Privacy, analytics, and search setup | CUDA Compatibility",
+      "ogTitle": "Privacy, analytics, and search setup",
+      "description": "Understand consent-gated GA4 analytics, privacy settings, Search Console verification, Bing Webmaster setup, sitemap submission, and what each metric shows.",
+      "published": "2026-10-20",
+      "updated": "2026-11-02"
+    }
+  ]
+}

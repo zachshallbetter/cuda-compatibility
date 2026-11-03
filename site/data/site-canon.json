@@ -1,0 +1,71 @@
+{
+  "format": "1",
+  "description": "Canonical state for the public site. Pages are expressions of this file; a figure, state, or claim that is not here does not belong on a page. Evidence references resolve to records/evidence.jsonl and records/negative-results.jsonl.",
+  "maturityLadder": ["documented", "implemented", "tested", "empirically-validated"],
+  "stateVocabulary": {
+    "available": {"ladder": "tested", "disposition": "reproduced", "mark": "filled", "meaning": "Implemented and reproduced on the reference configuration; no workload certification."},
+    "experimental": {"ladder": "tested", "disposition": "reproduced", "mark": "hatched", "meaning": "Reproduced for the listed cases only; limits are part of the claim."},
+    "observed": {"ladder": "implemented", "disposition": "observed", "mark": "hatched", "meaning": "Seen once in a recorded run; not re-executed."},
+    "contradicted": {"ladder": "documented", "disposition": "contradicted", "mark": "crossed", "meaning": "A recorded run contradicts the stock path; the conflicting observation is preserved."},
+    "unverified": {"ladder": "documented", "disposition": "not_reexecuted", "mark": "outline", "meaning": "No recorded qualification. Not refutation."},
+    "unknown": {"ladder": null, "disposition": null, "mark": "outline", "meaning": "The fact was not observable in the recorded environment."}
+  },
+  "referenceConfiguration": {
+    "evidence": ["CLC-001-gm200-baseline", "CLC-006-pytorch-cu130-maxwell", "CLC-025-sm52-operator-training"],
+    "gpu": "GM200 Maxwell, compute capability 5.2",
+    "cards": 3,
+    "system": "Linux x86_64",
+    "python": "3.10.12",
+    "pytorch": "2.14.0 with the CUDA 13.0 wheel",
+    "driver": "NVIDIA 580.178.04",
+    "compiler": "LLVM/Clang 23.1.4",
+    "headers": "CUDA 12.4 development files"
+  },
+  "facts": [
+    {"id": "fact.reference-cards", "value": 3, "label": "Reference cards", "evidence": ["CLC-001-gm200-baseline"]},
+    {"id": "fact.native-operations", "value": 6, "label": "Native operations", "evidence": ["CLC-019-operator-runtime-coverage-inventory", "CLC-025-sm52-operator-training"]},
+    {"id": "fact.universal-claims", "value": 0, "label": "Claims of universal support", "evidence": []},
+    {"id": "fact.training-steps", "value": 7, "label": "SGD steps verified", "evidence": ["CLC-025-sm52-operator-training"]},
+    {"id": "fact.latency-gpu2-ms", "value": 2.360, "label": "Median step latency, GPU 2", "unit": "ms", "evidence": ["CLC-025-sm52-operator-training"]},
+    {"id": "fact.latency-gpu1-ms", "value": 7.296, "label": "Median step latency, GPU 1", "unit": "ms", "evidence": ["CLC-025-sm52-operator-training"]},
+    {"id": "fact.peak-bytes", "value": 67180032, "label": "Peak allocated memory", "unit": "bytes", "evidence": ["CLC-025-sm52-operator-training"]},
+    {"id": "fact.fallback-limit-mib", "value": 64, "label": "Fallback input and output limit", "unit": "MiB", "evidence": ["CLC-025-sm52-operator-training"]}
+  ],
+  "capabilities": [
+    {"id": "cap.inventory", "title": "GPU inventory and profile checks", "state": "available", "evidence": ["CLC-001-target-inventory-audit", "CLC-014-installed-cli-workflow"]},
+    {"id": "cap.launcher", "title": "CUDA 13 process launcher", "state": "experimental", "evidence": ["CLC-005-runtime-version-facade", "CLC-010-packaged-launcher-sm52"]},
+    {"id": "cap.native-kernels", "title": "Native Maxwell operator kernels", "state": "experimental", "evidence": ["CLC-007-pytorch-aten-add-sm52", "CLC-009-pytorch-fp32-mlp-sm52", "CLC-025-sm52-operator-training"]},
+    {"id": "cap.cpu-fallback", "title": "CPU fallback and training slice", "state": "experimental", "evidence": ["CLC-025-sm52-operator-training"]},
+    {"id": "cap.stock-mm", "title": "Stock float32 matmul on the official wheel", "state": "contradicted", "evidence": ["CLC-009-stock-mm-cublas-arch-mismatch"]},
+    {"id": "cap.stock-relu", "title": "Stock ReLU on the official wheel", "state": "contradicted", "evidence": ["CLC-009-stock-relu-no-kernel-image"]}
+  ],
+  "layers": [
+    {"id": "layer.application", "title": "Application contract", "state": "unverified", "label": "Target"},
+    {"id": "layer.interposition", "title": "Process interposition", "state": "available", "label": "Built", "evidence": ["CLC-005-runtime-version-facade"]},
+    {"id": "layer.routing", "title": "Kernel and fallback routing", "state": "experimental", "label": "Partial", "evidence": ["CLC-025-sm52-operator-training"]},
+    {"id": "layer.runtime", "title": "Runtime, libraries, hardware", "state": "unverified", "label": "Open work"}
+  ],
+  "hardware": [
+    {"id": "hw.geforce-980", "family": "GeForce GTX 980 Ti, 980, 970, 960, 950", "cc": "5.2", "state": "unverified"},
+    {"id": "hw.geforce-980m", "family": "GeForce GTX 980M, 970M, 965M, 910M", "cc": "5.2", "state": "unverified"},
+    {"id": "hw.gm200-reference", "family": "GM200 Maxwell reference GPU", "cc": "5.2", "state": "experimental", "label": "Reference device", "evidence": ["CLC-001-gm200-baseline", "CLC-025-sm52-operator-training"]},
+    {"id": "hw.tesla-m", "family": "Tesla M40, M60", "cc": "5.2", "state": "unverified"},
+    {"id": "hw.quadro-m", "family": "Quadro M6000 (including 24GB), M5000, M4000, M2000", "cc": "5.2", "state": "unverified"},
+    {"id": "hw.quadro-mobile", "family": "Quadro M5500M, M2200, M620", "cc": "5.2", "state": "unverified"}
+  ],
+  "roadmap": [
+    {"id": "road.discovery", "title": "Truthful discovery", "state": "available", "label": "In place", "evidence": ["CLC-014-installed-cli-workflow"]},
+    {"id": "road.operators", "title": "Grow the operator set", "state": "experimental", "label": "In progress", "evidence": ["CLC-025-sm52-operator-training"]},
+    {"id": "road.libraries", "title": "Broaden libraries and training", "state": "experimental", "label": "Partial", "evidence": ["CLC-025-sm52-operator-training"]},
+    {"id": "road.qualify", "title": "Qualify cards and workloads", "state": "unverified", "label": "Not verified"}
+  ],
+  "presence": [
+    {"id": "presence.public-access", "title": "Public accessibility", "state": "available", "evidence": ["CLC-026-final-live-publication-audit", "CLC-028-live-route-audit"]},
+    {"id": "presence.bing", "title": "Bing Webmaster Tools", "state": "available", "evidence": ["CLC-027-bing-site-verification", "CLC-027-bing-sitemap-success"]},
+    {"id": "presence.google", "title": "Google Search Console", "state": "observed", "evidence": ["CLC-027-google-site-verification", "CLC-027-google-sitemap-submission", "CLC-027-google-url-inspection"]},
+    {"id": "presence.analytics", "title": "Analytics event receipt", "state": "observed", "evidence": ["CLC-027-ga4-consented-event", "CLC-027-live-consent-rejection"]},
+    {"id": "presence.reach", "title": "Discovery and engagement", "state": "unknown", "evidence": []}
+  ],
+  "negativeResults": ["CLC-004-llvm-host-cxx-headers", "CLC-004-llvm-release-zstd-window", "CLC-005-runtime-static-link-interposition", "CLC-006-pytorch-cu130-sm52-kernel-image", "CLC-009-stock-mm-cublas-arch-mismatch", "CLC-009-stock-relu-no-kernel-image"],
+  "hypotheses": {"source": "docs/research/RESEARCH_PROGRAM.md", "ids": ["H1", "H2", "H3", "H4", "H5", "H6"]}
+}

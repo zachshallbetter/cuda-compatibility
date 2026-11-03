@@ -1,0 +1,142 @@
+{
+  "access": "available",
+  "context": "public static site, no viewer identity, no access tiers",
+  "dependencies": [
+    "site/data/site-canon.json",
+    "records/evidence.jsonl",
+    "records/negative-results.jsonl",
+    "cuda-compatibility/site-surface-resolver@1"
+  ],
+  "explanation": "members are the canon entries in the listed sections, in canon order; eligibility is unknown for unverified and unknown states, never ineligible; nothing is excluded by access because the site has no access tiers; ordering follows the canon file; priority is not assigned by this resolver",
+  "fingerprint": "3c9486c6470d66ad1022ed8831ccad55b932fafeebc2edd04f4a4403d6820ba9",
+  "format": "1",
+  "members": [
+    {
+      "basis": [
+        {
+          "evidence": [],
+          "kind": "declared",
+          "source": "site/data/site-canon.json#hardware"
+        }
+      ],
+      "disposition": "not_reexecuted",
+      "eligibility": "unknown",
+      "group": "hardware",
+      "ladder": "documented",
+      "role": "unknown",
+      "state": "unverified",
+      "subject": "hw.geforce-980"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [],
+          "kind": "declared",
+          "source": "site/data/site-canon.json#hardware"
+        }
+      ],
+      "disposition": "not_reexecuted",
+      "eligibility": "unknown",
+      "group": "hardware",
+      "ladder": "documented",
+      "role": "unknown",
+      "state": "unverified",
+      "subject": "hw.geforce-980m"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-001-gm200-baseline",
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#hardware"
+        }
+      ],
+      "disposition": "reproduced",
+      "eligibility": "eligible",
+      "group": "hardware",
+      "ladder": "tested",
+      "role": "supporting",
+      "state": "experimental",
+      "subject": "hw.gm200-reference"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [],
+          "kind": "declared",
+          "source": "site/data/site-canon.json#hardware"
+        }
+      ],
+      "disposition": "not_reexecuted",
+      "eligibility": "unknown",
+      "group": "hardware",
+      "ladder": "documented",
+      "role": "unknown",
+      "state": "unverified",
+      "subject": "hw.tesla-m"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [],
+          "kind": "declared",
+          "source": "site/data/site-canon.json#hardware"
+        }
+      ],
+      "disposition": "not_reexecuted",
+      "eligibility": "unknown",
+      "group": "hardware",
+      "ladder": "documented",
+      "role": "unknown",
+      "state": "unverified",
+      "subject": "hw.quadro-m"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [],
+          "kind": "declared",
+          "source": "site/data/site-canon.json#hardware"
+        }
+      ],
+      "disposition": "not_reexecuted",
+      "eligibility": "unknown",
+      "group": "hardware",
+      "ladder": "documented",
+      "role": "unknown",
+      "state": "unverified",
+      "subject": "hw.quadro-mobile"
+    }
+  ],
+  "operations": [],
+  "profile": "collection",
+  "purpose": "compare",
+  "rendererNeutral": true,
+  "resolutionId": "sss:cuda-compatibility/site/gpu-catalog",
+  "sourceState": "site/data/site-canon.json@sha256:eafc52d7d88a4adbba3f4d0afd7175dbdf71c8d8a17b87badccbf0b539208d36",
+  "subject": "nvidia-legacy-tiers",
+  "trace": {
+    "candidates": 6,
+    "excluded": [],
+    "grouping": "by canon section",
+    "included": [
+      "hw.geforce-980",
+      "hw.geforce-980m",
+      "hw.gm200-reference",
+      "hw.tesla-m",
+      "hw.quadro-m",
+      "hw.quadro-mobile"
+    ],
+    "inputs": [
+      "hardware"
+    ],
+    "ordering": "canon order",
+    "transformations": [
+      "eligibility from state",
+      "role from state"
+    ]
+  }
+}

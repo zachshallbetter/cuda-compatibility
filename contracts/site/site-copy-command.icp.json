@@ -1,0 +1,51 @@
+{
+  "format": "1",
+  "contractId": "icp:cuda-compatibility/site/copy-command",
+  "intent": "Visitor copies one install or check command to the clipboard.",
+  "participants": [
+    "visitor",
+    "site page script"
+  ],
+  "boundary": "Starts on the copy control; ends when the clipboard write resolves or fails. Nothing persists.",
+  "state": "declared",
+  "actions": {
+    "available": [
+      "copy",
+      "select-text"
+    ],
+    "authorized": [
+      "copy",
+      "select-text"
+    ],
+    "enabled": [
+      "copy",
+      "select-text"
+    ],
+    "exposed": [
+      "copy"
+    ]
+  },
+  "checks": [
+    "navigator.clipboard.writeText is present and the document is focused"
+  ],
+  "transition": "ready -> copied | failed | unavailable ; failed -> text-selected ; unavailable -> text-selected",
+  "effect": {
+    "class": "ephemeral",
+    "target": "system clipboard"
+  },
+  "invariants": [
+    "The command text on the page is the exact text copied",
+    "A failed copy never reports success",
+    "The outcome is announced as text, not colour alone",
+    "The page element records its outcome class in data-outcome so the declared classes can be checked against behaviour"
+  ],
+  "authorization": null,
+  "recovery": {
+    "plan": "On failure the control reads 'Copy failed' and the executable recovery is 'Select command', which selects the command text so the visitor can copy it with the keyboard.",
+    "reversibleBeforeCommit": true
+  },
+  "receipt": null,
+  "closure": {
+    "status": "open"
+  }
+}

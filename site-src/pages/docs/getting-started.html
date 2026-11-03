@@ -1,0 +1,94 @@
+<section class="band">
+<div class="wrap">
+<p class="sheet">Documentation, sheet 03 / 10</p>
+<h1 class="disp">Install CUDA Compatibility for an older NVIDIA GPU</h1>
+<p class="lede">Install the package into the same Python environment as the CUDA-enabled PyTorch wheel. The launcher builds a process-local adapter and starts your script as a child process; it does not install or replace the system driver.</p>
+</div>
+</section>
+<!-- content -->
+<section id="req" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">A</span><h2 class="h2">Requirements</h2><span class="plane" aria-hidden="true"></span></div>
+<ul class="list">
+<li>Linux x86_64.</li>
+<li>All visible GPUs must report compute capability 5.2.</li>
+<li>Python 3.10 or newer; the tested environment uses Python 3.10.12.</li>
+<li>Official PyTorch 2.14.0 CUDA 13.0 wheel in the active environment.</li>
+<li>LLVM/Clang 23.1.4 with NVPTX support.</li>
+<li>CUDA 12.4 development headers, a working driver interface, <code>g++</code>, and C++ headers.</li>
+</ul>
+<p class="soft body measure">The package bundles no NVIDIA toolkit files, runtime libraries, headers, or drivers. The current launcher uses user-installed CUDA 12.4 development headers with the existing driver stack.</p>
+</section>
+
+<section id="steps" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">B</span><h2 class="h2">Four steps</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="stack-36">
+<div class="step">
+<span class="num">1</span>
+<div class="stack">
+<h3>Clone the project and create an environment</h3>
+<copy-command class="block"><pre><code>git clone https://github.com/zachshallbetter/cuda-compatibility.git
+cd cuda-compatibility
+python3 -m venv .venv
+. .venv/bin/activate</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></copy-command>
+<p class="soft body">If you already have a dedicated environment containing the target PyTorch wheel, activate it instead. The command must use that same interpreter.</p>
+</div>
+</div>
+<div class="step">
+<span class="num">2</span>
+<div class="stack">
+<h3>Install the package</h3>
+<copy-command class="block"><pre><code>python -m pip install .</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></copy-command>
+<p class="soft body">For development, use <code>python -m pip install -e .</code>. In a virtual or Conda environment, the command is installed into that environment’s <code>bin/</code> directory. Avoid system-wide <code>sudo pip</code> installs.</p>
+<div class="note"><h3>Distribution status</h3><p class="small">No CUDA Compatibility package is currently published on PyPI. Install from the GitHub checkout using the steps above; <code>pip install cuda-legacy-compat</code> is not a supported installation command.</p></div>
+</div>
+</div>
+<div class="step">
+<span class="num">3</span>
+<div class="stack">
+<h3>Check the machine</h3>
+<copy-command class="block"><pre><code>cuda-legacy inspect
+cuda-legacy profiles show pytorch-2.14-cu130
+cuda-legacy doctor --llvm-root /path/to/LLVM-23.1.4</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></copy-command>
+<p class="soft body"><code>doctor</code> checks prerequisites; “ready” is not a workload certification. Pass <code>--cuda-root</code> when development headers are not under <code>/usr/local/cuda-12.4</code>.</p>
+</div>
+</div>
+<div class="step">
+<span class="num">4</span>
+<div class="stack">
+<h3>Launch a script</h3>
+<copy-command class="block"><pre><code>cuda-legacy run \
+  --llvm-root /path/to/LLVM-23.1.4 \
+  --cuda-root /usr/local/cuda-12.4 \
+  -- path/to/app.py --your-option value</code></pre><button type="button" class="copy" aria-label="Copy this command">Copy</button></copy-command>
+<div class="note y">
+<svg role="img" aria-label="Caution" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 5 41 39H3z"></path><path d="M22 17v11M22 32v3"></path></svg>
+<h3>Trusted scripts only</h3>
+<p class="small">The adapter is opt-in and affects only the child Python process. It sets <code>LD_PRELOAD</code> and a Python startup hook, builds temporary bridge and kernel files, and removes those files when the child exits. Use the launcher only with scripts you trust.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tested" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">C</span><h2 class="h2">Tested configuration</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="tb">
+<div><span>System</span><span>Linux x86_64</span></div>
+<div><span>Python</span><span>3.10.12</span></div>
+<div><span>PyTorch</span><span>2.14.0 with CUDA 13.0</span></div>
+<div><span>Driver</span><span>NVIDIA R580</span></div>
+<div><span>GPU</span><span>GM200 Maxwell, sm_52</span></div>
+<div><span>Compiler</span><span>LLVM/Clang 23.1.4</span></div>
+<div><span>Headers</span><span>CUDA 12.4 development files</span></div>
+</div>
+<p class="soft body">Hardware and workload claims are described on the <a href="@/docs/compatibility.html">support matrix</a>. This configuration is the one recorded in <a href="https://github.com/zachshallbetter/cuda-compatibility/blob/codex/cuda-compat-publication/records/evidence.jsonl"><code>CLC-025-sm52-operator-training</code></a>; “ready” from <code>doctor</code> is a prerequisite check, not a certification.</p>
+</section>
+<div class="stack">
+<div class="dim"><span>General notes, all sheets</span></div>
+<ol class="gn">
+<li>Marks: filled is reproduced on the reference configuration; hatched is reproduced for the listed cases only; crossed is contradicted with the observation kept; outline is unverified or unknown. Every mark names its record.</li>
+<li>Unverified means no record exists and is not refutation. Unknown means the fact was not observable in the recorded environment.</li>
+<li>Commands are shown and copyable. Nothing runs from a sheet; selected is not executed.</li>
+<li>Yellow marks attention and is always bounded by an ink line. Blue marks a reproduced state. No meaning is carried by colour alone; each state has a mark shape and a text label.</li>
+</ol>
+</div>

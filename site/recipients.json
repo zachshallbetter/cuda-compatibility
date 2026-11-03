@@ -1,0 +1,8 @@
+{
+  "protocol": "rcp:protocol/recipient-contract 0.1.0",
+  "projects": [
+    {"project": "cuda-legacy-compat", "hasRecipient": false, "status": "primitive"}
+  ],
+  "aggregate": "0 of 1 projects have a named recipient. 1 does not.",
+  "note": "RCP section 8: recipient names, relations, and needs are never published. A segment such as 'owners of sm_52 cards' is not a recipient under section 3."
+}

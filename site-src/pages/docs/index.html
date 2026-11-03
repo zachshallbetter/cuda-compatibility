@@ -1,0 +1,69 @@
+<section class="band">
+<div class="wrap">
+<p class="sheet">Documentation, sheet 02 / 10</p>
+<h1 class="disp">Documentation</h1>
+<p class="lede">Start with setup, then check the support matrix before running an application.</p>
+<p class="mute body measure">The prototype covers selected PyTorch operations on Linux <code>sm_52</code> devices. It does not make arbitrary CUDA 13 software compatible.</p>
+</div>
+</section>
+<!-- content -->
+<section id="where-to-start" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">A</span><h2 class="h2">Where to start</h2><span class="plane" aria-hidden="true"></span><span class="sheet">Index</span></div>
+<div class="cards">
+<a class="card" href="@/docs/getting-started.html"><span class="cut" aria-hidden="true">03</span><h3>Install and run</h3><p>Prepare the Python environment, verify prerequisites, and launch one application process.</p><span class="go">Getting started</span></a>
+<a class="card" href="@/docs/compatibility.html"><span class="cut" aria-hidden="true">04</span><h3>Support matrix</h3><p>Check native GPU kernels, CPU fallback paths, GPU scope, and unsupported cases.</p><span class="go">Review compatibility</span></a>
+<a class="card" href="@/docs/architecture.html"><span class="cut" aria-hidden="true">05</span><h3>How it works</h3><p>Follow the runtime facade, compiler, driver bridge, PyTorch dispatcher, and fallback routes.</p><span class="go">Read the architecture</span></a>
+<a class="card" href="@/docs/cli.html"><span class="cut" aria-hidden="true">06</span><h3>Command line</h3><p>Look up commands, options, exit codes, and common setup errors.</p><span class="go">Open the CLI reference</span></a>
+<a class="card" href="@/docs/research.html"><span class="cut" aria-hidden="true">07</span><h3>Research and tests</h3><p>Inspect what was tested, how results were compared, and what remains unknown.</p><span class="go">Review the evidence</span></a>
+<a class="card" href="@/gpu-catalog.html"><span class="cut" aria-hidden="true">08</span><h3>Legacy GPU catalog</h3><p>Browse NVIDIA compute-capability tiers and see the project’s current hardware gate.</p><span class="go">Explore GPU families</span></a>
+<a class="card" href="@/docs/discovery.html"><span class="cut" aria-hidden="true">09</span><h3>Search and AI discovery</h3><p>See how crawl access, sitemap, and agent index work, and what remains unobserved.</p><span class="go">Review discovery status</span></a>
+<a class="card" href="@/docs/privacy.html"><span class="cut" aria-hidden="true">10</span><h3>Privacy and measurement</h3><p>How optional analytics work, what is measured, and how search measurement is connected.</p><span class="go">Read the privacy guide</span></a>
+</div>
+</section>
+
+<section id="before-you-install" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">B</span><h2 class="h2">Before you install</h2><span class="plane" aria-hidden="true"></span></div>
+<div class="grid-2">
+<div class="note y">
+<h3>Tested run path</h3>
+<p class="small">Linux x86_64, Python 3.10.12, PyTorch 2.14.0 with CUDA 13.0, LLVM/Clang 23.1.4, CUDA 12.4 development headers, a working NVIDIA driver, and only visible <code>sm_52</code> GPUs. Other setups are not yet qualified.</p>
+</div>
+<div class="note">
+<h3>Read the documentation as a support contract</h3>
+<p class="small">“Available,” “experimental,” “contradicted,” “unverified,” and “unknown” are separate evidence states, each backed by a named record or by the absence of one. Unverified means no record; unknown means the fact was not observable in the recorded environment. A profile match or a successful CUDA version query does not certify an application. Check the exact operation, dtype, shape, library path, and device before relying on a result.</p>
+</div>
+</div>
+</section>
+
+<section id="search" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">C</span><h2 class="h2">Search the sheets</h2><span class="plane" aria-hidden="true"></span></div>
+<site-search>
+<form role="search" action="@/docs/index.html" method="get" data-root="@/">
+<label class="visually-hidden" for="q">Search every sheet</label>
+<input type="search" id="q" name="q" placeholder="Operator, GPU, record id, command" autocomplete="off" spellcheck="false">
+<button type="submit">Search</button>
+</form>
+<p class="status small mute">Searches the section index built with the site. Without script, this form opens the documentation index.</p>
+<ol aria-label="Matching sections"></ol>
+</site-search>
+</section>
+
+<section id="search-and-assistant-access" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">D</span><h2 class="h2">Search and assistant access</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="body measure">The site publishes <a href="https://zachshallbetter.github.io/cuda-compatibility/robots.txt">crawler preferences</a> and a <a href="https://zachshallbetter.github.io/cuda-compatibility/sitemap.xml">page sitemap</a>. Search and user-requested retrieval crawlers are allowed; selected model-training crawlers are disallowed. Robots rules are voluntary crawler instructions, not access control, and they do not guarantee fetching, indexing, or citations. See the <a href="https://developers.openai.com/api/docs/bots">OpenAI crawler guidance</a>, <a href="https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic crawler guidance</a>, and <a href="https://docs.perplexity.ai/guides/bots">Perplexity crawler guidance</a>.</p>
+</section>
+
+<section id="asking-for-support" class="section">
+<div class="sec"><span class="cut" aria-hidden="true">E</span><h2 class="h2">Asking for support</h2><span class="plane" aria-hidden="true"></span></div>
+<p class="soft body measure">Include the tool version, OS, Python, PyTorch, and CUDA versions, GPU compute capability, the failing operation, and a small reproducer. Do not attach model weights, secrets, or private input data.</p>
+<div class="cluster small"><a href="https://zachshallbetter.github.io/cuda-compatibility/llms.txt">Agent-readable documentation index</a><a href="https://zachshallbetter.github.io/cuda-compatibility/sitemap.xml">Page sitemap</a><a href="@/docs/privacy.html">Privacy and measurement</a><a href="https://github.com/zachshallbetter/cuda-compatibility">Source repository</a></div>
+</section>
+<div class="stack">
+<div class="dim"><span>General notes, all sheets</span></div>
+<ol class="gn">
+<li>Marks: filled is reproduced on the reference configuration; hatched is reproduced for the listed cases only; crossed is contradicted with the observation kept; outline is unverified or unknown. Every mark names its record.</li>
+<li>Unverified means no record exists and is not refutation. Unknown means the fact was not observable in the recorded environment.</li>
+<li>Commands are shown and copyable. Nothing runs from a sheet; selected is not executed.</li>
+<li>Yellow marks attention and is always bounded by an ink line. Blue marks a reproduced state. No meaning is carried by colour alone; each state has a mark shape and a text label.</li>
+</ol>
+</div>

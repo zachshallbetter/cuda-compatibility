@@ -1,0 +1,307 @@
+{
+  "access": "available",
+  "context": "public static site, no viewer identity, no access tiers",
+  "dependencies": [
+    "site/data/site-canon.json",
+    "records/evidence.jsonl",
+    "records/negative-results.jsonl",
+    "cuda-compatibility/site-surface-resolver@1"
+  ],
+  "explanation": "members are the canon entries in the listed sections, in canon order; eligibility is unknown for unverified and unknown states, never ineligible; nothing is excluded by access because the site has no access tiers; ordering follows the canon file; priority is not assigned by this resolver",
+  "fingerprint": "c12039c810d1ee9ab9a6245f0b2ad045d5555a7603a21fefdfbedad807e4a99f",
+  "format": "1",
+  "members": [
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-001-target-inventory-audit",
+            "CLC-014-installed-cli-workflow"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#capabilities"
+        }
+      ],
+      "disposition": "reproduced",
+      "eligibility": "eligible",
+      "group": "capabilities",
+      "ladder": "tested",
+      "role": "primary",
+      "state": "available",
+      "subject": "cap.inventory"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-005-runtime-version-facade",
+            "CLC-010-packaged-launcher-sm52"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#capabilities"
+        }
+      ],
+      "disposition": "reproduced",
+      "eligibility": "eligible",
+      "group": "capabilities",
+      "ladder": "tested",
+      "role": "supporting",
+      "state": "experimental",
+      "subject": "cap.launcher"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-007-pytorch-aten-add-sm52",
+            "CLC-009-pytorch-fp32-mlp-sm52",
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#capabilities"
+        }
+      ],
+      "disposition": "reproduced",
+      "eligibility": "eligible",
+      "group": "capabilities",
+      "ladder": "tested",
+      "role": "supporting",
+      "state": "experimental",
+      "subject": "cap.native-kernels"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#capabilities"
+        }
+      ],
+      "disposition": "reproduced",
+      "eligibility": "eligible",
+      "group": "capabilities",
+      "ladder": "tested",
+      "role": "supporting",
+      "state": "experimental",
+      "subject": "cap.cpu-fallback"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-009-stock-mm-cublas-arch-mismatch"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#capabilities"
+        }
+      ],
+      "disposition": "contradicted",
+      "eligibility": "eligible",
+      "group": "capabilities",
+      "ladder": "documented",
+      "role": "warning",
+      "state": "contradicted",
+      "subject": "cap.stock-mm"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-009-stock-relu-no-kernel-image"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#capabilities"
+        }
+      ],
+      "disposition": "contradicted",
+      "eligibility": "eligible",
+      "group": "capabilities",
+      "ladder": "documented",
+      "role": "warning",
+      "state": "contradicted",
+      "subject": "cap.stock-relu"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-001-gm200-baseline"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#facts"
+        }
+      ],
+      "disposition": null,
+      "eligibility": "eligible",
+      "group": "facts",
+      "ladder": null,
+      "role": "evidence",
+      "state": null,
+      "subject": "fact.reference-cards"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-019-operator-runtime-coverage-inventory",
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#facts"
+        }
+      ],
+      "disposition": null,
+      "eligibility": "eligible",
+      "group": "facts",
+      "ladder": null,
+      "role": "evidence",
+      "state": null,
+      "subject": "fact.native-operations"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [],
+          "kind": "declared",
+          "source": "site/data/site-canon.json#facts"
+        }
+      ],
+      "disposition": null,
+      "eligibility": "eligible",
+      "group": "facts",
+      "ladder": null,
+      "role": "evidence",
+      "state": null,
+      "subject": "fact.universal-claims"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#facts"
+        }
+      ],
+      "disposition": null,
+      "eligibility": "eligible",
+      "group": "facts",
+      "ladder": null,
+      "role": "evidence",
+      "state": null,
+      "subject": "fact.training-steps"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#facts"
+        }
+      ],
+      "disposition": null,
+      "eligibility": "eligible",
+      "group": "facts",
+      "ladder": null,
+      "role": "evidence",
+      "state": null,
+      "subject": "fact.latency-gpu2-ms"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#facts"
+        }
+      ],
+      "disposition": null,
+      "eligibility": "eligible",
+      "group": "facts",
+      "ladder": null,
+      "role": "evidence",
+      "state": null,
+      "subject": "fact.latency-gpu1-ms"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#facts"
+        }
+      ],
+      "disposition": null,
+      "eligibility": "eligible",
+      "group": "facts",
+      "ladder": null,
+      "role": "evidence",
+      "state": null,
+      "subject": "fact.peak-bytes"
+    },
+    {
+      "basis": [
+        {
+          "evidence": [
+            "CLC-025-sm52-operator-training"
+          ],
+          "kind": "observed",
+          "source": "site/data/site-canon.json#facts"
+        }
+      ],
+      "disposition": null,
+      "eligibility": "eligible",
+      "group": "facts",
+      "ladder": null,
+      "role": "evidence",
+      "state": null,
+      "subject": "fact.fallback-limit-mib"
+    }
+  ],
+  "operations": [],
+  "profile": "comparison",
+  "purpose": "compare",
+  "rendererNeutral": true,
+  "resolutionId": "sss:cuda-compatibility/site/docs/compatibility",
+  "sourceState": "site/data/site-canon.json@sha256:eafc52d7d88a4adbba3f4d0afd7175dbdf71c8d8a17b87badccbf0b539208d36",
+  "subject": "operator-support",
+  "trace": {
+    "candidates": 14,
+    "excluded": [],
+    "grouping": "by canon section",
+    "included": [
+      "cap.inventory",
+      "cap.launcher",
+      "cap.native-kernels",
+      "cap.cpu-fallback",
+      "cap.stock-mm",
+      "cap.stock-relu",
+      "fact.reference-cards",
+      "fact.native-operations",
+      "fact.universal-claims",
+      "fact.training-steps",
+      "fact.latency-gpu2-ms",
+      "fact.latency-gpu1-ms",
+      "fact.peak-bytes",
+      "fact.fallback-limit-mib"
+    ],
+    "inputs": [
+      "capabilities",
+      "facts"
+    ],
+    "ordering": "canon order",
+    "transformations": [
+      "eligibility from state",
+      "role from state"
+    ]
+  }
+}

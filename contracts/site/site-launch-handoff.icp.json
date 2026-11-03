@@ -1,0 +1,50 @@
+{
+  "format": "1",
+  "contractId": "icp:cuda-compatibility/site/launch-handoff",
+  "intent": "Visitor takes the `cuda-legacy run` command from the site to run in their own shell. The site declares the boundary of what it can claim about that run.",
+  "participants": [
+    "visitor",
+    "their Python environment and GPU host (external)"
+  ],
+  "boundary": "Ends at the copy. Execution, LD_PRELOAD, kernel build, and results happen on the visitor's host under their authority; 'copied' is never evidence of 'ran' or 'succeeded'.",
+  "state": "declared",
+  "actions": {
+    "available": [
+      "copy",
+      "read-caution"
+    ],
+    "authorized": [
+      "copy",
+      "read-caution"
+    ],
+    "enabled": [
+      "copy",
+      "read-caution"
+    ],
+    "exposed": [
+      "copy",
+      "read-caution"
+    ]
+  },
+  "checks": [
+    "The caution (LD_PRELOAD, trusted scripts only) is adjacent to the command and not collapsed"
+  ],
+  "transition": "ready -> copied",
+  "effect": {
+    "class": "handoff",
+    "target": "visitor's shell"
+  },
+  "invariants": [
+    "The site never reports a launch outcome it did not observe",
+    "The tested configuration is stated next to the command"
+  ],
+  "authorization": null,
+  "recovery": {
+    "plan": "None on the site. On the host: cuda-legacy doctor and comparison against a CPU reference, per docs/getting-started.html.",
+    "reversibleBeforeCommit": true
+  },
+  "receipt": null,
+  "closure": {
+    "status": "open"
+  }
+}
