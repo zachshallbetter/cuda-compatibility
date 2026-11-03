@@ -5,10 +5,10 @@
   "validityBasis": "aggregate-source-digest",
   "selectedPaths": [],
   "sourceSelection": {
-    "includedCount": 165,
-    "includedBytes": 1021363,
+    "includedCount": 168,
+    "includedBytes": 1083708,
     "excludedCounts": {
-      "excluded-directory": 1,
+      "excluded-directory": 2,
       "excluded-path": 1,
       "extension": 23
     }
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "79174de42976695090e9c3ae2e6c23952cdc5910",
-        "branch": "codex/site-docs-pages-hardening",
+        "commit": "c0b3bd8910f5815ecd291bf067bd02ac883ada69",
+        "branch": "site-release-branding",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "6b6d8876c2873f67abb8a1741cb9545e7b53bb3194f4ec2c49c9de245347dadc",
+  "aggregateSourceDigest": "f67b2ebe62ebf7ee7ed5469dd420d32d15c269bd4efb21fbbe66b792a3196629",
   "sources": [
     {
       "path": ".agents/rules/ci.md",
@@ -260,8 +260,8 @@
     },
     {
       "path": "PROJECT_PROFILE.json",
-      "bytes": 2370,
-      "sha256": "68fec4ddaae686b9739e64de5a308106c4a08fe9c7ce0f416e9a8cd88cf968ab"
+      "bytes": 2326,
+      "sha256": "e80f35515415f99eb3e6a04999c19d44a4d3451008c5bdef80b1c4e6d45e6ce3"
     },
     {
       "path": "README.md",
@@ -275,8 +275,8 @@
     },
     {
       "path": "bindings/PROJECT_BINDINGS.yaml",
-      "bytes": 2540,
-      "sha256": "c9ffea61ee8832c791490d21f88d5ced78f770fb9d79a4dc911927f0a0bc3d59"
+      "bytes": 2499,
+      "sha256": "216420af58df5f6e5e6105195b3a95e6ccfd20c12c40385fc56328bc4322aaa4"
     },
     {
       "path": "contracts/README.md",
@@ -290,8 +290,8 @@
     },
     {
       "path": "docs/ACP_INTEGRATION.md",
-      "bytes": 16085,
-      "sha256": "142fd1c3cb513c9538a9acd2dca25de142b744c5de83bc972dde5da58e80e2f2"
+      "bytes": 25705,
+      "sha256": "8cf4e081bb07b8d434aba83a03389d73d90dbda4aded5531d821988fa339a761"
     },
     {
       "path": "docs/AGENT_CAPABILITIES.md",
@@ -574,6 +574,11 @@
       "sha256": "2a870190e4a3d208b765054b04de35819570770639e93e16ebb52d4365e8c76c"
     },
     {
+      "path": "schemas/acp-endpoint-registry.schema.json",
+      "bytes": 1224,
+      "sha256": "a391fd2748e5e41baa78dfc5f8f0bbcd6114989af631cad4edb3b7872ba5f009"
+    },
+    {
       "path": "schemas/agent-message.schema.json",
       "bytes": 2269,
       "sha256": "88c346d6ce2cf34d3bba9f35e2ef54e77776707b125b22bbc4ecc910ac33bedc"
@@ -630,13 +635,23 @@
     },
     {
       "path": "scripts/acp-check.py",
-      "bytes": 11196,
-      "sha256": "ef1863692a470634adae144c0b6f3aadfc375543915c7b9c428b6b99f4c9225a"
+      "bytes": 13240,
+      "sha256": "89a859c1bb3013ab74b40c749ba404788f8bfd7345413971ba6ce1042255fb4d"
     },
     {
       "path": "scripts/acp.py",
-      "bytes": 25463,
-      "sha256": "6fca8c5738deb7864a77838d95214cf388a6b80dcfac97fe9446eb0aa83176dd"
+      "bytes": 53681,
+      "sha256": "dece509d99a50bc8e5bdf653dca6fd70156969d3932707312cd85a7127baa400"
+    },
+    {
+      "path": "scripts/acp_endpoint_registry.py",
+      "bytes": 12054,
+      "sha256": "e727c4c9bfe5a262faf59e591dca435585bff5bef04a84362bc3bb574e0c8311"
+    },
+    {
+      "path": "scripts/acp_override.py",
+      "bytes": 8207,
+      "sha256": "23e27d11bd554d3ecf69a42757740be4b0aa91b1fcab6de342462d1d06124d84"
     },
     {
       "path": "scripts/check-protocol-integrity.py",
@@ -685,8 +700,8 @@
     },
     {
       "path": "scripts/validate-bootstrap.py",
-      "bytes": 10780,
-      "sha256": "0d1815d48fc7d82c818c3c4727d9f3d027803a99e6b924d562a5f3e3e4e9a1c4"
+      "bytes": 11843,
+      "sha256": "556d6529aed7dd3c1b4619210910da2b4ef4fafbda16ffe5f548c3c5ae16d0ef"
     },
     {
       "path": "scripts/validate-interaction-contract.py",

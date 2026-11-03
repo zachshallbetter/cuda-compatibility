@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -31,6 +32,7 @@ COMMON = [
     "docs/WORK_GRAPH.md",
     "schemas/agent-message.schema.json",
     "schemas/acp-decision.schema.json",
+    "schemas/acp-endpoint-registry.schema.json",
     "schemas/context-lock.schema.json",
     "schemas/context-sources.schema.json",
     "schemas/formal-resource-manifest.schema.json",
@@ -56,6 +58,8 @@ COMMON = [
     "scripts/reconcile-project.py",
     "scripts/acp-check.py",
     "scripts/acp.py",
+    "scripts/acp_endpoint_registry.py",
+    "scripts/acp_override.py",
     "scripts/validate-protocol-adapters.py",
     "scripts/validate-qualification.py",
     "scripts/validate-interaction-contract.py",
@@ -110,6 +114,14 @@ def validate_acp(profile: dict) -> int:
     if acp.get("failClosed") is not True:
         print("INVALID: authorizationProvider.failClosed must be true", file=sys.stderr)
         return 2
+    endpoint_set = acp.get("gatewayEndpointSet")
+    if endpoint_set is not None and (not isinstance(endpoint_set, str)
+                                     or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,63}", endpoint_set)):
+        print("INVALID: authorizationProvider.gatewayEndpointSet must be a lowercase named set", file=sys.stderr)
+        return 2
+    if endpoint_set is not None and any(key in acp for key in ("gatewayEndpoints", "gatewayUrlEnv", "gatewayTokenEnv")):
+        print("INVALID: endpoint-set profiles cannot also define legacy ACP endpoint selectors", file=sys.stderr)
+        return 2
     if acp.get("authorizedEffectClassesMinimum") not in ("E0", "E1", "E2", "E3"):
         print("INVALID: authorizedEffectClassesMinimum must be E0..E3 (E4 is always governed)", file=sys.stderr)
         return 2
@@ -152,11 +164,16 @@ def validate_acp(profile: dict) -> int:
         return 2
     if acp.get("status") == "bound":
         board_env = ROOT / acp.get("boardEnvFile", ".agents/board.env")
-        if not board_env.exists() or "ACP_GATEWAY_URL=" not in board_env.read_text(encoding="utf-8"):
-            print("INVALID: bound authorizationProvider requires ACP_GATEWAY_URL in " + str(board_env.relative_to(ROOT)), file=sys.stderr)
+        contents = board_env.read_text(encoding="utf-8") if board_env.exists() else ""
+        identity_ok = "ACP_REMOTE_URL=" in contents
+        endpoint_ok = endpoint_set is not None or "ACP_GATEWAY_URL=" in contents
+        if not board_env.exists() or not endpoint_ok or not identity_ok:
+            print("INVALID: bound authorizationProvider requires an endpoint binding and ACP_REMOTE_URL in "
+                  + str(board_env.relative_to(ROOT)), file=sys.stderr)
             return 2
-        if "ACP_GATEWAY_TOKEN=" in board_env.read_text(encoding="utf-8"):
-            print("INVALID: ACP_GATEWAY_TOKEN must never be written to a committed file", file=sys.stderr)
+        if any(line.split("=", 1)[0].strip().startswith(("ACP_GATEWAY_TOKEN", "ACP_POLICY_ADMIN_TOKEN"))
+               for line in contents.splitlines() if "=" in line):
+            print("INVALID: ACP credentials must never be written to a committed file", file=sys.stderr)
             return 2
     return 0
 

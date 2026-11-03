@@ -23,8 +23,7 @@
     "integrationRef": "docs/ACP_INTEGRATION.md",
     "decisionSchema": "schemas/acp-decision.schema.json",
     "actionMap": "contracts/acp-protected-effects.yaml",
-    "gatewayUrlEnv": "ACP_GATEWAY_URL",
-    "gatewayTokenEnv": "ACP_GATEWAY_TOKEN",
+    "gatewayEndpointSet": "production",
     "boardEnvFile": ".agents/board.env",
     "board": {
       "owner": "zachshallbetter",
