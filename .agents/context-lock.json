@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 304,
-    "includedBytes": 3083164,
+    "includedBytes": 3083274,
     "excludedCounts": {
       "extension": 66,
       "generated-or-transient-file": 2,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "9cfc83cbb08dc5fa8ccc7e3b913403e310c903e5",
-        "branch": "chore/agents-0.8.7",
-        "dirty": true,
+        "commit": "aa45e7412ee38c375450e545ac7a331b73fc60b3",
+        "branch": "docs/jm-link",
+        "dirty": false,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "452874b33aff1d7e5f690e8c53ee1e5bcdc5150dc215a08c45faad346b0c8efd",
+  "aggregateSourceDigest": "45c5cbb29b10c2fcaf3b09772e568c1fc8fef56c070b184a21c3cf4115e3eb69",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -1245,8 +1245,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 55171,
-      "sha256": "69ab56aaa4b0abceeea818ae5c226c39b63f3f8b17d596ad0362b6ed231cd8f9"
+      "bytes": 55281,
+      "sha256": "d7338a22b5645646fa2abc9836cca8433d1de2c3d037bf5a3237a72ae08dee10"
     },
     {
       "path": "site/install.sh",
