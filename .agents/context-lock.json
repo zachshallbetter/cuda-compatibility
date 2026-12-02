@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 304,
-    "includedBytes": 3079843,
+    "includedBytes": 3083164,
     "excludedCounts": {
       "extension": 66,
       "generated-or-transient-file": 2,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "815741320e26609521e44191d36ce2150d7e4e61",
-        "branch": "chore/bootstrap-0.8.6",
+        "commit": "9cfc83cbb08dc5fa8ccc7e3b913403e310c903e5",
+        "branch": "chore/agents-0.8.7",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "efecb99250b00f0b315d46de101aaf28664ef2cec94827a862b3b1fcb1de9013",
+  "aggregateSourceDigest": "452874b33aff1d7e5f690e8c53ee1e5bcdc5150dc215a08c45faad346b0c8efd",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -730,8 +730,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 13304,
-      "sha256": "4c4918facb6c95e7be951f9889586da1efbd9684034dbf9291f6c43fa0b71c15"
+      "bytes": 16625,
+      "sha256": "97e39b0a38dd00ce4887272f701dd1587059e87eee7165dd628abcbe71002127"
     },
     {
       "path": "CHANGELOG.md",
