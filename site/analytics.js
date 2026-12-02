@@ -76,6 +76,12 @@
     tag.async = true;
     tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
     document.head.append(tag);
+    // Vercel Web Analytics is cookieless and follows the same opt-out as the Google tag.
+    window.va = window.va || function va() { (window.vaq = window.vaq || []).push(arguments); };
+    const insights = document.createElement("script");
+    insights.defer = true;
+    insights.src = "/_vercel/insights/script.js";
+    document.head.append(insights);
     window.gtag("event", "page_view", {
       page_location: `${location.origin}${location.pathname}`,
       page_path: location.pathname,

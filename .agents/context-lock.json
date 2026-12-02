@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 304,
-    "includedBytes": 3083164,
+    "includedBytes": 3083539,
     "excludedCounts": {
       "extension": 66,
       "generated-or-transient-file": 2,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "9cfc83cbb08dc5fa8ccc7e3b913403e310c903e5",
-        "branch": "chore/agents-0.8.7",
+        "commit": "153fdd1309e0262d9db2979f6f0def10768f855c",
+        "branch": "crawl-fixes",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "452874b33aff1d7e5f690e8c53ee1e5bcdc5150dc215a08c45faad346b0c8efd",
+  "aggregateSourceDigest": "4bbf8a8d716f46d495ead3bd4a5d2d4e4abbb9cc9acea21c97f17782d234c293",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -1160,8 +1160,8 @@
     },
     {
       "path": "site/analytics.js",
-      "bytes": 6067,
-      "sha256": "049d87eadd866e111168192937e5fe2a09df9ce1a88eead11140040a105fff0d"
+      "bytes": 6422,
+      "sha256": "5ec7cfc8e37374cd20a7c332faa1e89a82a55bbff0d4a587f2491db925c3de76"
     },
     {
       "path": "site/articles/pytorch-cuda-13-on-maxwell.html",
@@ -1220,8 +1220,8 @@
     },
     {
       "path": "site/docs/privacy.html",
-      "bytes": 26847,
-      "sha256": "3b1a15d43cd5ff7db3fba3eb93d7dea2d8fb7681c8df9e5318b9f8ce79e08eb8"
+      "bytes": 26867,
+      "sha256": "2014adab57ab796e3767a73a8afe9bb0fe76601c8ed5bbab922d71fb193b7d3e"
     },
     {
       "path": "site/docs/research.html",
