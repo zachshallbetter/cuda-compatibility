@@ -1029,7 +1029,7 @@ Source: https://cudacompat.com/docs/privacy.html
 
 How site analytics work, how to opt out, which interactions are measured, and how to connect the published site to Google Search Console and Bing Webmaster Tools.
 
-The site is a static site served by Vercel. The project does not enable Vercel Web Analytics or analyze request logs. A GA4 web stream is configured, and its tag loads without a prompt unless the browser asks sites not to track or the visitor opts out below.
+The site is a static site served by Vercel. The project uses Vercel Web Analytics, which sets no cookies, and does not analyze request logs. A GA4 web stream is also configured. Both load without a prompt unless the browser asks sites not to track or the visitor opts out below.
 
 By Zach Shallbetter · Sheet 10 of 10 · Updated 3 November 2026
 
