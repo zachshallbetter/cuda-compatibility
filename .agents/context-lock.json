@@ -1,12 +1,12 @@
 {
   "format": "2",
-  "generatorVersion": "0.8.6",
+  "generatorVersion": "0.8.7",
   "root": ".",
   "validityBasis": "aggregate-source-digest",
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 304,
-    "includedBytes": 3079703,
+    "includedBytes": 3079843,
     "excludedCounts": {
       "extension": 66,
       "generated-or-transient-file": 2,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "8ef954fb4aab1db4227d2b443ae947f07bc04216",
+        "commit": "815741320e26609521e44191d36ce2150d7e4e61",
         "branch": "chore/bootstrap-0.8.6",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "3167b799df3d39eaf2c746c000188b93d00181e1bfabb45fdffb25fb0d33c373",
+  "aggregateSourceDigest": "efecb99250b00f0b315d46de101aaf28664ef2cec94827a862b3b1fcb1de9013",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -81,7 +81,7 @@
     {
       "path": ".agents/bootstrap/RELEASE.json",
       "bytes": 17080,
-      "sha256": "d0a65e1d2881e0d99d666be42a766b5f7bfd936abbfefed22214277185a778e5"
+      "sha256": "1b19b96af0cc5bc8aa63800ff366d6781095774838e267a3fb7101b720f2d28b"
     },
     {
       "path": ".agents/bootstrap/docs/AGENT_CAPABILITIES.md",
@@ -270,8 +270,8 @@
     },
     {
       "path": ".agents/bootstrap/scripts/gen-context.py",
-      "bytes": 24212,
-      "sha256": "59b6c13cc55ab54fe441b8a2c9a789b8b58dbd25cc119de2898df7ad625ca58b"
+      "bytes": 24352,
+      "sha256": "773afa1fba03ab330a62c33ad037e5248b8d33762e99c4f65ab3e6c50ea77a1e"
     },
     {
       "path": ".agents/bootstrap/scripts/iepe-adopt.py",
@@ -436,7 +436,7 @@
     {
       "path": ".agents/project/installation.json",
       "bytes": 447,
-      "sha256": "f91fe6dddc35a0888c473f7db1b9806d1d6b8ec5489d44fcc97d27b3db5c8e8e"
+      "sha256": "df69735b74540409a0a01cab98e14f27d6efa8d2260233d0bf03650e72a045f1"
     },
     {
       "path": ".agents/project/intent.md",
