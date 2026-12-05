@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 304,
-    "includedBytes": 3083274,
+    "includedBytes": 3083128,
     "excludedCounts": {
       "extension": 66,
       "generated-or-transient-file": 2,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "aa45e7412ee38c375450e545ac7a331b73fc60b3",
-        "branch": "docs/jm-link",
-        "dirty": false,
+        "commit": "ecb0c41e1c89527e7875d2cbcda7ec4c9e498450",
+        "branch": "docs/readme-pass",
+        "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "45c5cbb29b10c2fcaf3b09772e568c1fc8fef56c070b184a21c3cf4115e3eb69",
+  "aggregateSourceDigest": "af0753743a806e8d576b51f30c8fc9194978ee4793cb26b1d061d6ce91cadcf7",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -725,8 +725,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 806,
-      "sha256": "22de2c26f94f5b07bfede60094417ae83b7be3184d80b450150f76de9bd1e6a8"
+      "bytes": 857,
+      "sha256": "d2fc98e3b93bf9b8828a4f94398175bdea72e48864d9a359865271133a967b76"
     },
     {
       "path": "AGENTS.md",
@@ -750,8 +750,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14028,
-      "sha256": "135ea4b90a22a53237a4671989bb866a2d990a11d72d7b075b8b54eb8fc740ef"
+      "bytes": 13873,
+      "sha256": "1f057391a92cc7c88d0a3865d3845fb0c4cc1c9b7887c2a1e2fbfd4135b9606a"
     },
     {
       "path": "SECURITY.md",
@@ -770,8 +770,8 @@
     },
     {
       "path": "docs/DPP_IMPLEMENTATION.md",
-      "bytes": 35741,
-      "sha256": "51120767f55ca70ccb859dc598682193bda7abecb75cc4d729c2266050b423c3"
+      "bytes": 35723,
+      "sha256": "a6c577caf497ccd2d6e14e27ea09a762ef523e503a195ad91f075d9f4844b1ea"
     },
     {
       "path": "docs/PROJECT_MILESTONES.md",
@@ -780,13 +780,13 @@
     },
     {
       "path": "docs/SITE_PROTOCOL.md",
-      "bytes": 16512,
-      "sha256": "5d788718aee8c37c16f9a4adb5570d813770feed1130dfe89b5d3afb20232487"
+      "bytes": 16456,
+      "sha256": "9157f8711933d355fefb2d7a49c658bd3b5348af9214e177492b5a8036e02cae"
     },
     {
       "path": "docs/WORK_ITEMS.md",
-      "bytes": 126773,
-      "sha256": "bc0022731882036219eaf3db828886761d87cb8cb481ea9588c5a135c0b85970"
+      "bytes": 126743,
+      "sha256": "68dd9eb9bf6a5a29c4c0f985a89d7bdd35e6e7b31328fce80e2914b40321da52"
     },
     {
       "path": "docs/architecture.md",
@@ -1310,8 +1310,8 @@
     },
     {
       "path": "site/vercel.json",
-      "bytes": 1719,
-      "sha256": "e20a5a386cd74ba6acce83fc8339c3b2ef606172231cdccba8521bba270cb96a"
+      "bytes": 1781,
+      "sha256": "c2999578d4386d895d57e73fa80cc1e7606311014d2b808941ad7bd0b3a9552e"
     },
     {
       "path": "src/cuda_legacy_compat/__init__.py",

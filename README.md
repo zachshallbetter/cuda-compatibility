@@ -4,8 +4,6 @@
 
 **Project site:** [CUDA Compatibility](https://cudacompat.com/) · [Zach Shallbetter](https://zachshallbetter.com/) · [GitHub profile](https://github.com/zachshallbetter)
 
-The static project site is in `site/` and is served at https://cudacompat.com/ by the Vercel project `cuda-compatibility` (`www.cudacompat.com` redirects there), whose Root Directory is `site` and which has no build step. Pull requests run the project checks and test suite in GitHub Actions; Vercel builds only `main` from git (`site/vercel.json` sets `deploymentEnabled` to `false` for every other branch), so merging to `main` deploys production and a pull request gets no preview deployment. Fonts, scripts and the hero wireframe are served from `site/` itself, so a page load makes no third-party request except analytics, which never loads for visitors who opt out. After each production deploy, `.github/workflows/indexnow.yml` sends the changed pages to IndexNow. Share cards are rendered by `python3 scripts/build_social_cards.py` (needs Google Chrome and Pillow).
-
 This independent research and implementation project targets software whose toolkit, compiler, or library requirements have moved beyond older cards. The end goal is to install a compatibility toolset on a host and run CUDA 13+ applications on its older GPUs with correct results. PyTorch CUDA 13 is the first target. The current prototype is an opt-in, per-process Python launcher; it is not yet a machine-wide installer and does not make arbitrary CUDA 13 applications compatible.
 
 CUDA is NVIDIA's trademark. CUDA Compatibility is an independent project and is not affiliated with NVIDIA.
@@ -132,10 +130,12 @@ To cite the project, use [`CITATION.cff`](CITATION.cff). Report vulnerabilities 
 ```sh
 make check
 make test
-python3 .agents/bootstrap/scripts/gen-context.py --check
-python3 .agents/bootstrap/scripts/validate-bootstrap.py --check-context
 ```
 
-See [the architecture](docs/architecture.md), the [implementation inventory](docs/architecture/implementation-inventory.md) (what is implemented, experimental or proposed, and how open issues map onto it), [target profiles](docs/compatibility-targets.md), and [roadmap](docs/roadmap.md). Project authority and operating rules are in `.agents/project/intent.md` and `AGENTS.md`.
+See [the architecture](docs/architecture.md), the [implementation inventory](docs/architecture/implementation-inventory.md) (what is implemented, experimental or proposed, and how open issues map onto it), [target profiles](docs/compatibility-targets.md), and [roadmap](docs/roadmap.md). Contributor rules: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Site
+
+The static project site is in `site/` and is served at https://cudacompat.com/ by the Vercel project `cuda-compatibility` (`www.cudacompat.com` redirects there), whose Root Directory is `site` and which has no build step. Pull requests run the project checks and test suite in GitHub Actions; Vercel builds only `main` from git (`site/vercel.json` sets `deploymentEnabled` to `false` for every other branch), so merging to `main` deploys production and a pull request gets no preview deployment. Fonts, scripts and the hero wireframe are served from `site/` itself, so a page load makes no third-party request except analytics, which never loads for visitors who opt out. After each production deploy, `.github/workflows/indexnow.yml` sends the changed pages to IndexNow. Share cards are rendered by `python3 scripts/build_social_cards.py` (needs Google Chrome and Pillow).
 
 Changes to the site follow [the site protocol](docs/SITE_PROTOCOL.md): `make site` regenerates and checks, `make cards` renders the share cards, and `make live-audit` confirms a deploy serves this checkout.
