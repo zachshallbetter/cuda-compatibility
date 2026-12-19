@@ -5,10 +5,10 @@
   "validityBasis": "aggregate-source-digest",
   "selectedPaths": [],
   "sourceSelection": {
-    "includedCount": 313,
-    "includedBytes": 3124710,
+    "includedCount": 317,
+    "includedBytes": 3130890,
     "excludedCounts": {
-      "extension": 66,
+      "extension": 68,
       "generated-or-transient-file": 2,
       "unselected-profile": 10
     }
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "e2bdfbeea1ec48935dd5b898b69db6b37be1afe2",
-        "branch": "chore/bootstrap-0.8.11",
+        "commit": "d110a081fe5cbe2b91bf47e441de6247d443e039",
+        "branch": "docs/readme-projections",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "f5312fa2024b39d7df82f5132054eba155e2ee9dd1e36c639d51e47465311caf",
+  "aggregateSourceDigest": "4b3d16381726da374c7b72d45c155ec647f4014fa88878dfb54109753f0e2f04",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -754,6 +754,16 @@
       "sha256": "642de9b2d50df8a1b44b2de5ec0f4d5213c8d3e483dc68dac6344d322f80ac65"
     },
     {
+      "path": ".github/projections/launcher-flow/extract.py",
+      "bytes": 1269,
+      "sha256": "dd2ddbace58811bcbc48db35792784364325c693a1bf805818db0ff7e1a6470f"
+    },
+    {
+      "path": ".github/projections/launcher-flow/projection.json",
+      "bytes": 333,
+      "sha256": "1d70e3c2e4f6e8a2ae00f6d1c6aa2fa0dfe0dd9c4cc6f91cb28c4ec3fc017823"
+    },
+    {
       "path": ".github/pull_request_template.md",
       "bytes": 446,
       "sha256": "910f362c0891c89cd34929f787dbc16ed155485e21e89e7c2cc07bc6eb9a15c7"
@@ -795,8 +805,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13873,
-      "sha256": "1f057391a92cc7c88d0a3865d3845fb0c4cc1c9b7887c2a1e2fbfd4135b9606a"
+      "bytes": 15011,
+      "sha256": "5a730303ce8c5ce6951456ec6c5da6e268b349bbfa7dfa2c78b04b5f93f38eae"
     },
     {
       "path": "SECURITY.md",
@@ -830,8 +840,8 @@
     },
     {
       "path": "docs/WORK_ITEMS.md",
-      "bytes": 126743,
-      "sha256": "68dd9eb9bf6a5a29c4c0f985a89d7bdd35e6e7b31328fce80e2914b40321da52"
+      "bytes": 128090,
+      "sha256": "22a7437e064ebe295dc21941888c2b18ad07ece04770a796b7920088b5f1e792"
     },
     {
       "path": "docs/architecture.md",
@@ -867,6 +877,16 @@
       "path": "docs/decisions/0001-language-and-first-scope.md",
       "bytes": 1560,
       "sha256": "f266e1017d80f5f718ba78b521f7abb0a69fb880cd5a9c504943949a9409cec9"
+    },
+    {
+      "path": "docs/diagrams/launcher-flow/README.md",
+      "bytes": 836,
+      "sha256": "6ed3984f2eee534f91a20cc6836c24733cc67bad6481681a40a8d13c07d1d914"
+    },
+    {
+      "path": "docs/diagrams/launcher-flow/render.sh",
+      "bytes": 1257,
+      "sha256": "659a898f3f41b21bcdddc1f0404294e76387ba83f48c52fbe3e88c2866ba0d20"
     },
     {
       "path": "docs/dpp/measurement-validation.md",
