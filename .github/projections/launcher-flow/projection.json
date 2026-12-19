@@ -1,0 +1,10 @@
+{
+  "id": "launcher-flow",
+  "title": "How CUDA Compatibility runs a PyTorch operation",
+  "extractor": {
+    "command": ["python3", ".github/projections/launcher-flow/extract.py"],
+    "sources": [".github/projections/launcher-flow/extract.py"]
+  },
+  "renderer": "dag",
+  "presentation": {"rendererOptions": {"colorBy": "kind"}}
+}

@@ -1,14 +1,26 @@
 # CUDA Compatibility
 
-**Run supported newer CUDA workloads on older NVIDIA GPUs.**
+**Run selected PyTorch CUDA 13 workloads on older NVIDIA GPUs.**
+The process-scoped launcher runs supported operations, and the CLI checks a
+host against published CUDA profiles. The research covers compiler, runtime,
+and library compatibility beyond the first PyTorch target.
 
-**Project site:** [CUDA Compatibility](https://cudacompat.com/) · [Zach Shallbetter](https://zachshallbetter.com/) · [GitHub profile](https://github.com/zachshallbetter)
+[![Release](https://img.shields.io/github/v/release/zachshallbetter/cuda-compatibility?label=release&color=4da3ff)](https://github.com/zachshallbetter/cuda-compatibility/releases/latest)
+[![Citation: CITATION.cff](https://img.shields.io/badge/cite-CITATION.cff-0089c6)](CITATION.cff)
+[![Verify project and site](https://github.com/zachshallbetter/cuda-compatibility/actions/workflows/verify.yml/badge.svg)](https://github.com/zachshallbetter/cuda-compatibility/actions/workflows/verify.yml)<br>
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#licensing)
+[![Package: 0.2.22](https://img.shields.io/badge/package-0.2.22-2dd4bf)](pyproject.toml)
+[![Status: experimental research software](https://img.shields.io/badge/status-experimental%20research-4da3ff)](#current-status)
 
-This independent research and implementation project targets software whose toolkit, compiler, or library requirements have moved beyond older cards. The end goal is to install a compatibility toolset on a host and run CUDA 13+ applications on its older GPUs with correct results. PyTorch CUDA 13 is the first target. The current prototype is an opt-in, per-process Python launcher; it is not yet a machine-wide installer and does not make arbitrary CUDA 13 applications compatible.
+> The reference hardware is three GeForce GTX TITAN X cards (Maxwell GM200,
+> `sm_52`) with NVIDIA driver 580.178.04. The CUDA 12.4 vector-add baseline
+> passed on all three. PyTorch CUDA 13 support is experimental and scoped to
+> the [operations and workloads tested](#current-status).
 
-CUDA is NVIDIA's trademark. CUDA Compatibility is an independent project and is not affiliated with NVIDIA.
+[Project site](https://cudacompat.com/) · [Compatibility results](https://cudacompat.com/docs/compatibility.html) · [User guide](docs/user-guide.md)
 
-The first hardware reference is three GTX TITAN X (GM200, `sm_52`) cards on the NVIDIA 580.178.04 driver. A CUDA 12.4 vector-add baseline passed on each GPU. The CLI provides read-only inventory, profile browsing/auditing, launcher diagnostics, and an opt-in PyTorch CUDA 13 launcher whose operator coverage is still experimental.
+CUDA Compatibility is an independent research project by
+[Zach Shallbetter](https://zachshallbetter.com/). CUDA is NVIDIA’s trademark.
 
 ## Install
 
@@ -95,6 +107,17 @@ From a source checkout, a profile can be named by path (`profiles/pytorch-2.14-c
 For the complete install-to-run workflow, diagnostic meanings, exit codes, and troubleshooting steps, see the [user guide](docs/user-guide.md).
 
 `cuda-legacy` is the short command. `cuda-legacy-compat` remains installed as a backward-compatible alias. Install the launcher into the same Python environment as the CUDA-enabled PyTorch wheel; see the user guide for the virtual-environment and user-site paths.
+
+## How the launcher routes an operation
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/launcher-flow/launcher-still.png">
+  <img src="docs/diagrams/launcher-flow/launcher.png" alt="The launcher starts a PyTorch child process. Registered operators take a native Maxwell GPU route, an eligible CPU fallback, or report an unsupported operation.">
+</picture>
+
+Use [`cuda-legacy ops`](docs/user-guide.md) to see which routes the adapter
+implements. [Refresh the diagram](docs/diagrams/launcher-flow/README.md) with
+[GitHub Next Projections](https://github.com/githubnext/projections).
 
 ## Licensing
 
