@@ -6,9 +6,9 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 315,
-    "includedBytes": 3129490,
+    "includedBytes": 3129856,
     "excludedCounts": {
-      "extension": 66,
+      "extension": 67,
       "generated-or-transient-file": 2,
       "unselected-profile": 10
     }
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "f94b248e7ab239217a7bf07b9e92e51f0785d822",
+        "commit": "8aaeb6bd4d6b219f45b43647770e6183450bb909",
         "branch": "test/mixed-fatbin-inventory",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "1507d380c94a065689318a0e9a96ada766222d8e37487daa8bdec499fd08b00a",
+  "aggregateSourceDigest": "cd4bed11a172b8d4f37a42066c1a8936a090c9aa5c012124ee06667e45109768",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -1000,8 +1000,8 @@
     },
     {
       "path": "experiments/fatbin-inventory/README.md",
-      "bytes": 1516,
-      "sha256": "75125c9acf3318cde17c950ce104108bb90d53fb8724f3950c36cf74594f55c2"
+      "bytes": 1882,
+      "sha256": "3c9c68c04770427034d0177e45e918068b6600e3ed136a15b3a9d4e5e877df84"
     },
     {
       "path": "experiments/fatbin-inventory/check.sh",

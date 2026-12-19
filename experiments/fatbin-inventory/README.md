@@ -26,3 +26,12 @@ and [CUDA binary utilities](https://docs.nvidia.com/cuda/archive/12.4.0/cuda-bin
 
 Part of [artifact inventory #37](https://github.com/zachshallbetter/cuda-compatibility/issues/37)
 and [evidence reporting #41](https://github.com/zachshallbetter/cuda-compatibility/issues/41).
+
+## Reference run
+
+On the x86-64 Linux reference host, NVCC 12.4.131 and cuobjdump 12.4.127
+reported one `sm_75.cubin` and one `sm_90.ptx` in the mixed artifact.
+Its SHA-256 was
+`17d3be62f95199e7aee224eb19036581d34e7d15c65ce1fb8cdde31aaec0e3c2`.
+The control had the same native target and `sm_75.ptx`, and the mixed-target
+check rejected it. No kernel was launched.
