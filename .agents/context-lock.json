@@ -5,8 +5,8 @@
   "validityBasis": "aggregate-source-digest",
   "selectedPaths": [],
   "sourceSelection": {
-    "includedCount": 313,
-    "includedBytes": 3124710,
+    "includedCount": 315,
+    "includedBytes": 3129490,
     "excludedCounts": {
       "extension": 66,
       "generated-or-transient-file": 2,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "e2bdfbeea1ec48935dd5b898b69db6b37be1afe2",
-        "branch": "chore/bootstrap-0.8.11",
+        "commit": "f94b248e7ab239217a7bf07b9e92e51f0785d822",
+        "branch": "test/mixed-fatbin-inventory",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "f5312fa2024b39d7df82f5132054eba155e2ee9dd1e36c639d51e47465311caf",
+  "aggregateSourceDigest": "1507d380c94a065689318a0e9a96ada766222d8e37487daa8bdec499fd08b00a",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -830,8 +830,8 @@
     },
     {
       "path": "docs/WORK_ITEMS.md",
-      "bytes": 126743,
-      "sha256": "68dd9eb9bf6a5a29c4c0f985a89d7bdd35e6e7b31328fce80e2914b40321da52"
+      "bytes": 128433,
+      "sha256": "160f8875e69eef37b84385be76e41a18d3daeb9a367aa919b0d7bb7a97440f4d"
     },
     {
       "path": "docs/architecture.md",
@@ -997,6 +997,16 @@
       "path": "examples/sm52-mlp/route_check.py",
       "bytes": 5356,
       "sha256": "ef87beed8df42cc9dc9566ab44f2222d63787fea503ae68560ae407287d8927d"
+    },
+    {
+      "path": "experiments/fatbin-inventory/README.md",
+      "bytes": 1516,
+      "sha256": "75125c9acf3318cde17c950ce104108bb90d53fb8724f3950c36cf74594f55c2"
+    },
+    {
+      "path": "experiments/fatbin-inventory/check.sh",
+      "bytes": 1574,
+      "sha256": "b5e76ecf04b718f7ef15ddbcb4bb05d5746074e115f891c35b4aa232928f2e48"
     },
     {
       "path": "experiments/llvm-nvptx/run_vector_add.sh",
