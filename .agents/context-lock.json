@@ -1,12 +1,12 @@
 {
   "format": "2",
-  "generatorVersion": "0.8.11",
+  "generatorVersion": "0.8.12",
   "root": ".",
   "validityBasis": "aggregate-source-digest",
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 317,
-    "includedBytes": 3130890,
+    "includedBytes": 3142152,
     "excludedCounts": {
       "extension": 68,
       "generated-or-transient-file": 2,
@@ -19,34 +19,34 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "d110a081fe5cbe2b91bf47e441de6247d443e039",
-        "branch": "docs/readme-projections",
+        "commit": "4da1df19c307ea371da46b84a3b306fe170dddc7",
+        "branch": "chore/bootstrap-0.8.12",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "4b3d16381726da374c7b72d45c155ec647f4014fa88878dfb54109753f0e2f04",
+  "aggregateSourceDigest": "313c039cccebaceb65d391f4c30e0ebc6e2f5ec8d0a3dcacdbfd1d4be778027c",
   "sources": [
     {
       "path": ".agents/acp/README.md",
-      "bytes": 47855,
-      "sha256": "320543460b24b92b99c32a3e8ab2dc162721623c2a9a6062309f31f8dfa0f308"
+      "bytes": 49284,
+      "sha256": "fc52a072a88c36dcee8a9ad5544859e335022cdf69473f887f8b9a2c76feaa3f"
     },
     {
       "path": ".agents/acp/lib/acp-check.py",
-      "bytes": 21013,
-      "sha256": "20640e72877438b848888a49e2277333d9722a85b728492f57bdf9f7be17e782"
+      "bytes": 20951,
+      "sha256": "b44453ac4430df2f79dfbf51838e4dfb9002b84eaecb0fac664443c882e2883c"
     },
     {
       "path": ".agents/acp/lib/acp.py",
-      "bytes": 76490,
-      "sha256": "fa5e1a7d07bfdd291a277f5d5bde8e35c2c08237e5155282cd4dbc07c761dbb7"
+      "bytes": 76445,
+      "sha256": "eef904245411425b25244d60568a9f0bb8ce990a476a11aef665b31bf24939fa"
     },
     {
       "path": ".agents/acp/lib/acp_commands.py",
-      "bytes": 116165,
-      "sha256": "e777dec43bc52ca489b0c53693ac714e67824fc773f26fc6636a51e132691627"
+      "bytes": 125037,
+      "sha256": "2f976259208da978a37ee8653bbf6c052e07823a8ada0d60b7752dca3a55f1b6"
     },
     {
       "path": ".agents/acp/lib/acp_endpoint_registry.py",
@@ -81,7 +81,7 @@
     {
       "path": ".agents/bootstrap/RELEASE.json",
       "bytes": 18153,
-      "sha256": "16bd74858979e292dd467c1a8678e7cd61b4120301e13554715b58152548a1a3"
+      "sha256": "56622fb453f64d834daefbdbb9ecd63d45254268850c2743e4b1eba1e42e714e"
     },
     {
       "path": ".agents/bootstrap/docs/AGENT_CAPABILITIES.md",
@@ -165,8 +165,8 @@
     },
     {
       "path": ".agents/bootstrap/docs/README_STANDARD.md",
-      "bytes": 2225,
-      "sha256": "ee6858c8b4bd0af488f1f2067b74ee5877a94a1a4a3a992d95b61052875d622e"
+      "bytes": 3292,
+      "sha256": "cc11b8fce399ab10e49eda21a1c28246ffd82c2b301dfdff2db857947b350439"
     },
     {
       "path": ".agents/bootstrap/docs/RECOVERY.md",
@@ -480,8 +480,8 @@
     },
     {
       "path": ".agents/project/installation.json",
-      "bytes": 449,
-      "sha256": "f2edd6cb987ff8afb80a86cc1994f66a38099519d2673e79addc032905b19f2e"
+      "bytes": 450,
+      "sha256": "4b460f06520c9e0f684033663e9ee164d7b8ccc3e95d3f89bda5d3de701e736a"
     },
     {
       "path": ".agents/project/intent.md",
