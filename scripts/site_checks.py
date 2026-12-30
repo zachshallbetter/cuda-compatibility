@@ -413,9 +413,11 @@ def audit_site(site_root: Path) -> list[str]:
             if parts.scheme or parts.netloc or href.startswith("//"):
                 continue
             target = (page.parent / unquote(parts.path)).resolve() if parts.path else page
+            if parts.path.rsplit("/", 1)[-1] == "index.html":
+                errors.append(f"{label}: local link targets index.html instead of its canonical directory URL: {href}")
             if target.is_dir():
-                if parts.path.endswith("/"):
-                    errors.append(f"{label}: local link targets a directory instead of an explicit index page: {href}")
+                if not parts.path.endswith("/"):
+                    errors.append(f"{label}: local directory link needs a trailing slash: {href}")
                 target = target / "index.html"
             try:
                 target.relative_to(site_root)

@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 317,
-    "includedBytes": 3142152,
+    "includedBytes": 3141039,
     "excludedCounts": {
       "extension": 68,
       "generated-or-transient-file": 2,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "4da1df19c307ea371da46b84a3b306fe170dddc7",
-        "branch": "chore/bootstrap-0.8.12",
+        "commit": "35920840feedebcfeb8a5854b0c591fb975345da",
+        "branch": "fix/canonical-nav",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "313c039cccebaceb65d391f4c30e0ebc6e2f5ec8d0a3dcacdbfd1d4be778027c",
+  "aggregateSourceDigest": "3ed6211261207f773b083fa87f4cf82f1db0bb64feda744166e1669d08e0caa5",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -835,8 +835,8 @@
     },
     {
       "path": "docs/SITE_PROTOCOL.md",
-      "bytes": 16456,
-      "sha256": "9157f8711933d355fefb2d7a49c658bd3b5348af9214e177492b5a8036e02cae"
+      "bytes": 16570,
+      "sha256": "a7e09c29b241ded600b29ae1d7b31b53bf2a0367cedf9c59065759680ab47312"
     },
     {
       "path": "docs/WORK_ITEMS.md",
@@ -1120,8 +1120,8 @@
     },
     {
       "path": "scripts/build_site_meta.py",
-      "bytes": 29732,
-      "sha256": "b2505019f1becca3ef695ee74b4d59503d6811ebcf0f32c32c39192e4d24d00e"
+      "bytes": 29722,
+      "sha256": "b2f3e86e0d72715101824a35d7e240addea6ad56a790880bd4fe252ddf7d98e2"
     },
     {
       "path": "scripts/build_social_cards.py",
@@ -1190,8 +1190,8 @@
     },
     {
       "path": "scripts/site_checks.py",
-      "bytes": 26653,
-      "sha256": "fa93012ebf2e8e5f649e78736f4f977c1ebbd1fa4d865c3f6f0f5036ff55f505"
+      "bytes": 26818,
+      "sha256": "15dba93e4f2ed1b496870964307b3248fe5a27451fa4780d802d71994cfc8fe9"
     },
     {
       "path": "scripts/site_live_audit.py",
@@ -1220,8 +1220,8 @@
     },
     {
       "path": "site/404.html",
-      "bytes": 4045,
-      "sha256": "e0547ed8fea3f069167099c9b1b221b0817470a4bac966fba31cefc7ee6ef229"
+      "bytes": 3965,
+      "sha256": "1016c5cb73046a2f333ea3470ddec51f7ac3d5961fd4b865c71aad9d5c4e935b"
     },
     {
       "path": "site/analytics.js",
@@ -1230,8 +1230,8 @@
     },
     {
       "path": "site/articles/pytorch-cuda-13-on-maxwell.html",
-      "bytes": 20627,
-      "sha256": "8a56db9c9484c5bc68d2c787b8c6e3c0acfdecb56741f2dedd8a996882b238aa"
+      "bytes": 20547,
+      "sha256": "5f23f23e8470e3dc51b9ea390f74f30b5a4d6190af1c57ed9a6006c9d5863ddc"
     },
     {
       "path": "site/assets/fonts/OFL-Archivo.txt",
@@ -1255,48 +1255,48 @@
     },
     {
       "path": "site/docs/architecture.html",
-      "bytes": 24014,
-      "sha256": "e74d92715b2fe5301423401699a66f31c65cf6dae96ec7651c457fb846288097"
+      "bytes": 23940,
+      "sha256": "d3a09ca688f93184a8df423e648eb5d5aaa07758f5c702cdb65947f90165c48d"
     },
     {
       "path": "site/docs/cli.html",
-      "bytes": 22897,
-      "sha256": "49e6d3c3d81a18906cc7a81c5991717143f8bac7820e9ddf461f02dbd5abb33e"
+      "bytes": 22823,
+      "sha256": "e044d514127eca293f345437ee6833c35277378fd15aac33dcb59330f517c59d"
     },
     {
       "path": "site/docs/compatibility.html",
-      "bytes": 35095,
-      "sha256": "328a277d546e68104d6e999dce38df8c3b64ef7b45fcabd4494fb7e267c2ecd1"
+      "bytes": 35021,
+      "sha256": "96962db01fae60e824490a8182524b618e4cd8a747313e81ccb1b75e788702ce"
     },
     {
       "path": "site/docs/discovery.html",
-      "bytes": 25348,
-      "sha256": "34e5952776f0c8bd22f1cad1851c40ad40a2d3feb711e3ca8a7c60c8b4fefab7"
+      "bytes": 25274,
+      "sha256": "00e0f63d8cddb6b11d94b9eb70b1d0226875611e656adeee287b364ec6d156ce"
     },
     {
       "path": "site/docs/getting-started.html",
-      "bytes": 24803,
-      "sha256": "91983e2bfdd3ca47c74f817cb2e286d080597e9c50f8c8c84f6aeace966d889f"
+      "bytes": 24725,
+      "sha256": "4d3f71f7f0c5d789e1cee549e0950d17fcf61376ffd23ee03e9f8b226baeafae"
     },
     {
       "path": "site/docs/index.html",
-      "bytes": 20850,
-      "sha256": "68925e7a1deaf93cf535337ff0203a165c17218f24d7209f559b2324d304fa09"
+      "bytes": 20778,
+      "sha256": "396a2fb08affe7d97c57fd94c8a74e5500d2b9aa727daa7dd478c0349dffa524"
     },
     {
       "path": "site/docs/privacy.html",
-      "bytes": 26847,
-      "sha256": "3b1a15d43cd5ff7db3fba3eb93d7dea2d8fb7681c8df9e5318b9f8ce79e08eb8"
+      "bytes": 26753,
+      "sha256": "5567709f051defd4bb229ddc505ec3e33b1357fdb1c9de5e0ce5877451fe7579"
     },
     {
       "path": "site/docs/research.html",
-      "bytes": 37371,
-      "sha256": "2a7c9ba0a4a152b7cdc9828fa6be82a4d962546bddafb00825f18a5de689a05d"
+      "bytes": 37297,
+      "sha256": "079852c598d24ef72be65ebcc72fe861d8878895ad538d907ef88a1eea52e59f"
     },
     {
       "path": "site/gpu-catalog.html",
-      "bytes": 28750,
-      "sha256": "60d60469254669f7e0a040a703db197ef62a519e608661c72fc4b13ff4c9f07f"
+      "bytes": 28672,
+      "sha256": "a9d066de34af81fe2ed87dc4ebabae4bb000d010c98303de104ca2f04215afda"
     },
     {
       "path": "site/home.css",
@@ -1310,8 +1310,8 @@
     },
     {
       "path": "site/index.html",
-      "bytes": 55281,
-      "sha256": "d7338a22b5645646fa2abc9836cca8433d1de2c3d037bf5a3237a72ae08dee10"
+      "bytes": 55251,
+      "sha256": "1d3e5fdbdb40bfecd2ac3efb70253de9875dcce5d27be6b29848fb50cee904c7"
     },
     {
       "path": "site/install.sh",
@@ -1320,43 +1320,43 @@
     },
     {
       "path": "site/research/attribution-pilot.html",
-      "bytes": 27532,
-      "sha256": "c50abd5af6d299b2b39aaf8f0532741e7783abc5b0bc6d014b1071dfd22d6aec"
+      "bytes": 27452,
+      "sha256": "ac0f12b3cad86b5917d0995be8bd3703b4490198c48d54ecd693b9e51e33c6be"
     },
     {
       "path": "site/research/cuda-12-9-to-13-0-changes.html",
-      "bytes": 27519,
-      "sha256": "79140bf3966970f650bbc305af7532ab79ebb8acbf61425527abaf92083ed6e6"
+      "bytes": 27439,
+      "sha256": "d664edbac2b9710049dd294971811584b21f494b1bbfdcc705c16c4e6086c7b9"
     },
     {
       "path": "site/research/implementation-gap-audit-2026-11.html",
-      "bytes": 31491,
-      "sha256": "45aba09d695111a615bb73332a9fc50a8781676c0c8b12cc43044f5dfe982680"
+      "bytes": 31411,
+      "sha256": "9953ae46c7276ff79af4c8b3280e01bfc256361f00f19c79718e85e84726cd86"
     },
     {
       "path": "site/research/llvm-nvptx.html",
-      "bytes": 20145,
-      "sha256": "122f9962be0dd35293d866e2835538a465a89342126dcc1dcda2314d9e520d74"
+      "bytes": 20065,
+      "sha256": "0a5b5d7afbc25c3f56a48b0c580ec39ed26e3c9506ab07458e4a7513d8ee1198"
     },
     {
       "path": "site/research/maxwell-baseline.html",
-      "bytes": 21281,
-      "sha256": "c71a5afe110002fea3d010da71fbb92cc076f9b56a161ccc3388f9c39e66ec41"
+      "bytes": 21201,
+      "sha256": "2deefe1295dbcc761bc0b1803e70c032d31cfe391a0c70649698180ad12e865e"
     },
     {
       "path": "site/research/pytorch-cu130-maxwell.html",
-      "bytes": 35282,
-      "sha256": "bf08d8b1e1915644cba1a2d6157842ed4f3b7596b429a2cb5a0d01c1e36b1ea7"
+      "bytes": 35202,
+      "sha256": "213693d2b2c333569b9451211bf0a6e261c8d92d15b2314b0383c0f0d1b8d022"
     },
     {
       "path": "site/research/research-program.html",
-      "bytes": 25373,
-      "sha256": "1ed1a5d078539248b29043c3dd8422bb6929dbcf1356ff3e899de5706a1d443c"
+      "bytes": 25293,
+      "sha256": "4b151085919cf22819ee49b5aef89b6e82b8236288f55ca923407d5d8569585b"
     },
     {
       "path": "site/research/runtime-version-facade.html",
-      "bytes": 20526,
-      "sha256": "93ef70ef5726dc17456b87d93196ed382f98729923f684790a70239a2f82e1ad"
+      "bytes": 20446,
+      "sha256": "9642cad0be47f5be63dfc2cdb3c4f2d6c04d88ef55c70b46a1fe424e22e4d9c1"
     },
     {
       "path": "site/robots.txt",
@@ -1580,8 +1580,8 @@
     },
     {
       "path": "tests/test_site_checks.py",
-      "bytes": 15670,
-      "sha256": "8f8a7bb2314cfeed3b962d9170042c01045ab526889fb715468751f33d98d05d"
+      "bytes": 15810,
+      "sha256": "1ead8ae1f8a30f0bd096cb0b6506716736c6b2421fe17f928ddfe543b39e5b2d"
     },
     {
       "path": "tests/test_site_live_audit.py",

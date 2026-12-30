@@ -60,6 +60,7 @@ Every canonical page meets all of these. **Check** is what enforces it: `make ch
 | Byline: author link, sheet number, and `Updated` with `<time datetime>` | `make check` |
 | Visible breadcrumb equal to the `BreadcrumbList` | `make check` |
 | Headings never skip a level. Every table has a name and `scope` on its header cells. A wide table sits in a labelled `role=region` with `tabindex="0"` | `make check` (regions); §6.5 |
+| Internal links to a directory's page use its canonical URL (`/`, `/docs/`), never `index.html` | `make check` |
 | Every link and button has a name. No link text points to two different places. Focus is visible on every control | §6.5 |
 | WCAG 2.2 AA contrast, and targets of at least 24 px | §6.5 |
 | Reads fully without JavaScript. Script only enhances: the hero animation and the copy buttons, which stay hidden until script shows them. The hero falls back to `assets/gm200-wireframe.png` through a `<noscript>` style | §6.4 |
