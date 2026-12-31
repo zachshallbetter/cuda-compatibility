@@ -701,3 +701,16 @@ The first work item is being executed under the user's explicit request to creat
 - **Permissions and effect class:** E1 documentation, diagram code and assets, local verification, and local commit.
 - **Target and budget:** Isolated CUDA Compatibility worktree. No hosted build.
 - **Stop conditions:** The diagram contradicts the documented routes, project checks fail, or publication would require an unapproved hosted effect.
+
+## CLC-290 — Serve and link each index page at one URL
+
+- **Intent:** `/` and `/docs/` are the only addresses for the two index pages, so search engines do not see `index.html` duplicates.
+- **Parent:** CLC-032 DPP alignment; CLC-030 canonical domain.
+- **Status:** Done
+- **Objective:** Redirect `/index.html` and `/docs/index.html` to their canonical URLs, and point every internal link at the canonical form.
+- **Scope:** `site/vercel.json`; links in `site/**`; `scripts/build_site_meta.py`; `scripts/site_checks.py`; `tests/test_site_checks.py`; `docs/SITE_PROTOCOL.md`; `docs/DPP_IMPLEMENTATION.md`; `docs/WORK_ITEMS.md`; `.agents/records/evidence.jsonl`; generated context.
+- **Exclusions:** Page content, support claims, installer and launcher.
+- **Acceptance:** Both `index.html` URLs return one permanent redirect; no page links to `index.html`; the site check enforces it; the live audit passes.
+- **Permissions:** The owner approved each merge to `main`, which deploys production.
+- **Target:** `https://cudacompat.com/`.
+- **Disposition (2026-12-31):** Shipped in #290 and #292, which replaced #291. Evidence: `CLC-290-index-redirects-live`, `CLC-290-canonical-links-live`. The effect on search indexing is not yet observed.
