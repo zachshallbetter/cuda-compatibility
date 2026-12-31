@@ -70,6 +70,8 @@
     }
   ],
   "redirects": [
+    { "source": "/docs/index.html", "destination": "/docs/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
     {
       "source": "/docs",
       "destination": "/docs/",

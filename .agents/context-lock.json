@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 317,
-    "includedBytes": 3142152,
+    "includedBytes": 3142306,
     "excludedCounts": {
       "extension": 68,
       "generated-or-transient-file": 2,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "4da1df19c307ea371da46b84a3b306fe170dddc7",
-        "branch": "chore/bootstrap-0.8.12",
+        "commit": "35920840feedebcfeb8a5854b0c591fb975345da",
+        "branch": "fix/search-canonicals",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "313c039cccebaceb65d391f4c30e0ebc6e2f5ec8d0a3dcacdbfd1d4be778027c",
+  "aggregateSourceDigest": "019c9889986e37111288d46ac41f5bfc5f5a2e2e54d19ff9354af8550cd157d4",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -1375,8 +1375,8 @@
     },
     {
       "path": "site/vercel.json",
-      "bytes": 1781,
-      "sha256": "c2999578d4386d895d57e73fa80cc1e7606311014d2b808941ad7bd0b3a9552e"
+      "bytes": 1935,
+      "sha256": "4fdb6e90605f0de426768ec9860b151b62442a687540a93ab4cd97be30efcc58"
     },
     {
       "path": "src/cuda_legacy_compat/__init__.py",
