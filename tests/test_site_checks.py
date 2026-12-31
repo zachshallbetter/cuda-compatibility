@@ -157,16 +157,17 @@ class SiteDiscoveryChecksTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             site = self.copy_site(directory)
             page = site / "index.html"
-            page.write_text(page.read_text(encoding="utf-8").replace('href="docs/index.html"', 'href="missing.html"', 1), encoding="utf-8")
+            page.write_text(page.read_text(encoding="utf-8").replace('href="docs/"', 'href="missing.html"', 1), encoding="utf-8")
             self.assertTrue(any("broken local link" in error for error in audit_site(site)))
 
-    def test_rejects_directory_links_that_show_file_indexes(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            site = self.copy_site(directory)
-            page = site / "index.html"
-            source = page.read_text(encoding="utf-8").replace('href="docs/index.html"', 'href="docs/"', 1)
-            page.write_text(source, encoding="utf-8")
-            self.assertTrue(any("explicit index page" in error for error in audit_site(site)))
+    def test_rejects_links_that_are_not_the_canonical_directory_url(self) -> None:
+        for href, message in (("docs/index.html", "canonical directory URL"), ("docs", "needs a trailing slash")):
+            with self.subTest(href=href), tempfile.TemporaryDirectory() as directory:
+                site = self.copy_site(directory)
+                page = site / "index.html"
+                source = page.read_text(encoding="utf-8").replace('href="docs/"', f'href="{href}"', 1)
+                page.write_text(source, encoding="utf-8")
+                self.assertTrue(any(message in error for error in audit_site(site)))
 
     def test_rejects_sitemap_that_omits_a_canonical_page(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

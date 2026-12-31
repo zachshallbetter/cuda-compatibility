@@ -347,7 +347,7 @@ f"""<main id="main">
 <article id="article" aria-labelledby="title">
 <header class="band">
 <div class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:18px">
-<nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href="../index.html">Home</a></li><li><a href="../docs/research.html">Research and evidence</a></li><li aria-current="page">{f"Paper {number} / {len(papers):02d}" if paper else "Article"}</li></ol></nav>
+<nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href="../">Home</a></li><li><a href="../docs/research.html">Research and evidence</a></li><li aria-current="page">{f"Paper {number} / {len(papers):02d}" if paper else "Article"}</li></ol></nav>
 <p class="sheet" style="margin:0">{escape(page["eyebrow"])}</p>
 <h1 id="title" class="disp" style="font-size:clamp(36px,4.2vw,58px);max-width:22ch">{escape(h1)}</h1>
 <p class="excerpt" style="margin:0;font-size:20px;line-height:1.45;max-width:60ch;font-weight:500">{escape(page["excerpt"])}</p>
