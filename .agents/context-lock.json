@@ -6,7 +6,7 @@
   "selectedPaths": [],
   "sourceSelection": {
     "includedCount": 317,
-    "includedBytes": 3141193,
+    "includedBytes": 3142616,
     "excludedCounts": {
       "extension": 68,
       "generated-or-transient-file": 2,
@@ -19,14 +19,14 @@
     "repositories": [
       {
         "path": ".",
-        "commit": "9a12b9333999fe2380567b5e22528314580fd131",
-        "branch": null,
+        "commit": "4d5e51c3157e7424fc48b91beb9c4556480edacf",
+        "branch": "records/canonical-urls",
         "dirty": true,
         "remote": "https://github.com/zachshallbetter/cuda-compatibility.git"
       }
     ]
   },
-  "aggregateSourceDigest": "c37b86034e65760e50318f6a1d963cb1fa94716ae3eec5acc7774df070152ca9",
+  "aggregateSourceDigest": "af98a6a91a7ba6c4b6a3c8a76dcc2320fa2a48d067dff0186f408ccb875d721e",
   "sources": [
     {
       "path": ".agents/acp/README.md",
@@ -825,8 +825,8 @@
     },
     {
       "path": "docs/DPP_IMPLEMENTATION.md",
-      "bytes": 35723,
-      "sha256": "a6c577caf497ccd2d6e14e27ea09a762ef523e503a195ad91f075d9f4844b1ea"
+      "bytes": 35906,
+      "sha256": "59dfcd11040cff3f922bd1bcd80a0f1115bef5a7aa61eade6caa034bc622fbeb"
     },
     {
       "path": "docs/PROJECT_MILESTONES.md",
@@ -840,8 +840,8 @@
     },
     {
       "path": "docs/WORK_ITEMS.md",
-      "bytes": 128090,
-      "sha256": "22a7437e064ebe295dc21941888c2b18ad07ece04770a796b7920088b5f1e792"
+      "bytes": 129330,
+      "sha256": "30515f689145dfc21f8546a398da9368b889bc1d162eb2a60f9e6131f290f0f1"
     },
     {
       "path": "docs/architecture.md",
